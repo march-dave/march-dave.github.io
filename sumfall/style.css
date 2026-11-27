@@ -171,6 +171,10 @@ body {
 .btn:hover { background: var(--accent-dark); }
 .btn.secondary { background: #f1f5f9; color: var(--ink); }
 .btn.secondary:hover { background: #e2e8f0; }
+a.btn { display: flex; align-items: center; justify-content: center; text-decoration: none; box-sizing: border-box; }
+.btn.store { background: #0f172a; color: #fff; }
+.btn.store:hover { background: #1e293b; }
+.store-pitch { margin: 14px 0 0; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 13px; line-height: 1.4; color: var(--label); text-align: center; }
 .row { display: flex; gap: 8px; }
 .row .btn { flex: 1; min-width: 0; }
 .go-stats { display: flex; justify-content: center; gap: 32px; }
