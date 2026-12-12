@@ -63,11 +63,16 @@ def check_faq(doc,code):
             if code.startswith('zh-'): assert re.search('[一-鿿]',text)
         assert q.startswith('¿')==(code=='es'),(code,key,q)
         assert len({loc['faq'][key]['answer'] for loc in translations.values()})==len(names),key
+analytics=(root/'analytics.html').read_text()
+verification=(root/'site-tags.html').read_text()
 pages={}
 for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html')]:
     if f.parent.name=='sumfall':continue
+    text=f.read_text()
+    # Every page carries the Google tag once. Only home pages carry the Search Console tag.
+    assert text.count(analytics)==1 and (verification in text)==(f.relative_to(site).parts[0]!='apps'),f
     doc=Audit()
-    doc.feed(f.read_text())
+    doc.feed(text)
     pages[f]=doc
 assert len(pages)==len(languages)*(len(apps)+2),len(pages)
 expected={domain+'/sumfall/'}

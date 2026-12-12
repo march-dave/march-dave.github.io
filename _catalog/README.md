@@ -16,7 +16,8 @@ Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap wit
 - `apps.json` stores Play IDs, screenshot counts, privacy URLs and optional app interface languages. Only set the latter after checking the app resources. Store listing translations and the language of a web page do not establish the languages available in an app.
 - Put complete translated screenshot sets under `apps/assets/shots/<lower-case-code>/` with the same filenames as the default set. The generator checks for every image in a set before switching the whole gallery.
 - For new locales check direction, punctuation, Play language codes and script checks in the generator and verifier. Test the menu and the longest headings on a narrow screen.
-- `site-tags.html` retains existing home page verification and analytics.
+- `site-tags.html` holds the Search Console verification tag, which only the home pages carry.
+- `analytics.html` holds the Google tag (gtag.js). Every generated page includes it, so catalog and guide visits are measured too. Local previews send page views as well: filter the 127.0.0.1 hostname in reports or block the tag while testing.
 - `apps/assets/` holds shared fonts, icons, screenshots, styles and interaction code. Home page overrides live in `css/home.css`.
 - Play detail links identify catalog referrals with `utm_source=diamond_dave` and the app slug as campaign. They do not identify the visitor's previous website.
 

@@ -11,6 +11,7 @@ DOMAIN = 'https://march-dave.github.io'
 origin = DOMAIN + '/apps'
 def read_json(name):
     return json.loads((BASE / f'{name}.json').read_text(encoding='utf8'))
+ANALYTICS = (BASE / 'analytics.html').read_text(encoding='utf8')
 
 languages = read_json('languages')
 CODES = tuple(languages)
@@ -202,7 +203,8 @@ def write(lang, app=None):
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{asset}style.css?v=20"><script src="{asset}site.js?v=20" defer></script>{''.join(map(js,ld))}</head>
+<link rel="stylesheet" href="{asset}style.css?v=20"><script src="{asset}site.js?v=20" defer></script>{''.join(map(js,ld))}
+{ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
 <nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#guide">{tr("guide")}</a><a href="{guide}#faq">{tr("faq")}</a></nav>
@@ -237,7 +239,8 @@ def landing(lang, card):
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=20">
 <script src="/apps/assets/site.js?v=20" defer></script>{js(schema)}
-{(BASE/'site-tags.html').read_text()}</head>
+{(BASE/'site-tags.html').read_text()}
+{ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="/{prefix}"><img src="/apps/assets/mark.svg" width="32" height="32" alt="">TechConsult Pro</a>
 <nav><a href="{catalog}#apps">{tr("apps")}</a><a href="/sumfall/">SumFall 10</a><a href="#services">{tr("services")}</a><a href="#about">{tr("about")}</a><a href="#contact">{tr("contact")}</a></nav>
