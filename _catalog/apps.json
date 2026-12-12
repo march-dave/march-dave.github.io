@@ -1,0 +1,298 @@
+[
+  {
+    "id": "com.armeasuretoolbox",
+    "slug": "ar-measure-toolbox",
+    "title": "AR Measure Toolbox",
+    "name": "AR Measure Toolbox",
+    "privacy": "https://sites.google.com/view/ar-measure-toolbox/home",
+    "count": 3
+  },
+  {
+    "id": "com.atomichabittracker",
+    "slug": "atomic-habit-tracker",
+    "title": "AtomicHabitTracker",
+    "name": "AtomicHabitTracker",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.auralynx",
+    "slug": "auralynx",
+    "title": "Auralynx: Voice & Pulse",
+    "name": "Auralynx",
+    "privacy": "https://sites.google.com/view/diamond-dave/auralynx",
+    "count": 3
+  },
+  {
+    "id": "com.blefinder",
+    "slug": "ble-finder",
+    "title": "BLE Finder: Bluetooth Scanner",
+    "name": "BLE Finder",
+    "privacy": "https://sites.google.com/view/diamond-dave/blefinder",
+    "count": 3
+  },
+  {
+    "id": "com.chefscan",
+    "slug": "chef-scan",
+    "title": "Chef Scan: Photo to Recipe",
+    "name": "Chef Scan",
+    "privacy": "https://chefscan-haiku.ysangy.workers.dev/privacy",
+    "count": 3
+  },
+  {
+    "id": "com.coinflipdeckiderapp",
+    "slug": "coin-flip",
+    "title": "Coin Flip Decider App",
+    "name": "Coin Flip Decider App",
+    "privacy": "https://sites.google.com/view/diamond-dave/react-native-ad-privacy",
+    "count": 2
+  },
+  {
+    "id": "com.coursecompass",
+    "slug": "course-compass",
+    "title": "Course Compass",
+    "name": "Course Compass",
+    "privacy": "https://sites.google.com/view/diamond-dave/coursecompass",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.clapfinder",
+    "slug": "clap-finder",
+    "title": "Clap Finder",
+    "name": "Clap Finder",
+    "privacy": "https://sites.google.com/view/diamond-dave/clapfinder",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.lunacycle",
+    "slug": "lunacycle",
+    "title": "LunaCycle: Period Tracker",
+    "name": "LunaCycle",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.partynaut",
+    "slug": "partynaut",
+    "title": "Partynaut",
+    "name": "Partynaut",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.sweeppulse",
+    "slug": "sweep-pulse",
+    "title": "Sweep Pulse",
+    "name": "Sweep Pulse",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.tunowaveradio",
+    "slug": "tunowave-radio",
+    "title": "TunoWave Radio - World FM Live",
+    "name": "TunoWave Radio",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.diamonddave.wifipulse",
+    "slug": "wifipulse-launcher",
+    "title": "WiFiPulse Launcher",
+    "name": "WiFiPulse Launcher",
+    "privacy": "https://wifipulse-launcher-privacy.diamond-dave.chatgpt.site/privacy-policy",
+    "count": 2
+  },
+  {
+    "id": "com.echonote",
+    "slug": "echonote",
+    "title": "EchoNote",
+    "name": "EchoNote",
+    "privacy": "https://echonote-proxy.ysangy.workers.dev/privacy-policy",
+    "count": 3
+  },
+  {
+    "id": "com.edgeaura",
+    "slug": "vibe-edgeaura",
+    "title": "Vibe EdgeAura",
+    "name": "Vibe EdgeAura",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.flightbeacon",
+    "slug": "flight-beacon",
+    "title": "Flight Beacon",
+    "name": "Flight Beacon",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.magnetometerpro",
+    "slug": "magnetometer",
+    "title": "Magnetometer: Metal Detector",
+    "name": "Magnetometer",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.magnifierpro",
+    "slug": "magnifier-pro",
+    "title": "Magnifier Pro",
+    "name": "Magnifier Pro",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.memorcardygame",
+    "slug": "memory-card-game",
+    "title": "memorycard-game",
+    "name": "memorycard-game",
+    "privacy": "https://sites.google.com/view/diamond-dave/react-native-ad-privacy",
+    "count": 3
+  },
+  {
+    "id": "com.mosquito.detect.compass",
+    "slug": "mosquito-detect-compass",
+    "title": "Mosquito Detect Compass",
+    "name": "Mosquito Detect Compass",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.nimbus.securedns",
+    "slug": "nimbus-securedns",
+    "title": "Nimbus SecureDNS",
+    "name": "Nimbus SecureDNS",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.opendocsatlas",
+    "slug": "opendocs",
+    "title": "OpenDocs: PDF & Office Reader",
+    "name": "OpenDocs",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.pesodollarconverterpro",
+    "slug": "currency-converter",
+    "title": "Global Currency Converter Pro",
+    "name": "Global Currency Converter Pro",
+    "privacy": "https://sites.google.com/view/diamond-dave/react-native-ad-privacy",
+    "count": 3
+  },
+  {
+    "id": "com.prismmonitor",
+    "slug": "prismmonitor",
+    "title": "PrismMonitor",
+    "name": "PrismMonitor",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.quickdockhome",
+    "slug": "quickdock-home",
+    "title": "QuickDock home",
+    "name": "QuickDock home",
+    "privacy": "https://quickdock-home-privacy.diamond-dave.chatgpt.site",
+    "count": 3
+  },
+  {
+    "id": "com.raycraftshapeapp",
+    "slug": "ray-craft",
+    "title": "Ray Craft Flash App",
+    "name": "Ray Craft Flash App",
+    "privacy": "https://sites.google.com/view/diamond-dave/raycraft",
+    "count": 3
+  },
+  {
+    "id": "com.september.dinnerspinner",
+    "slug": "dinner-spinner",
+    "title": "Dinner Spinner App",
+    "name": "Dinner Spinner App",
+    "privacy": "https://sites.google.com/view/diamond-dave/react-native-ad-privacy",
+    "count": 3
+  },
+  {
+    "id": "com.skreela.app",
+    "slug": "skreela",
+    "title": "Skreela: Floating Screenshot",
+    "name": "Skreela",
+    "privacy": "https://sites.google.com/view/diamond-dave/skreela",
+    "count": 3
+  },
+  {
+    "id": "com.smartfartapp",
+    "slug": "fart-app",
+    "title": "Fart app",
+    "name": "Fart app",
+    "privacy": "https://sites.google.com/view/diamond-dave/react-native-ad-privacy",
+    "count": 2
+  },
+  {
+    "id": "com.sonicmask.voice",
+    "slug": "sonic-mask-voice",
+    "title": "Sonic Mask Voice",
+    "name": "Sonic Mask Voice",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.spectrummeter",
+    "slug": "spectrum-meter",
+    "title": "Spectrum Meter",
+    "name": "Spectrum Meter",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.sumfallapp",
+    "slug": "sumfall-10",
+    "title": "SumFall 10",
+    "name": "SumFall 10",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.timebeacon",
+    "slug": "timebeacon",
+    "title": "TimeBeacon",
+    "name": "TimeBeacon",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.torontotransittracker",
+    "slug": "toronto-transit-tracker",
+    "title": "Toronto Transit Tracker",
+    "name": "Toronto Transit Tracker",
+    "privacy": "https://sites.google.com/view/diamond-dave/torontotransittracker",
+    "count": 3
+  },
+  {
+    "id": "com.vibe.deckfuse",
+    "slug": "vibe-deckfuse",
+    "title": "Vibe DeckFuse",
+    "name": "Vibe DeckFuse",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.vibescreen",
+    "slug": "vibe-screen",
+    "title": "Vibe Screen",
+    "name": "Vibe Screen",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  },
+  {
+    "id": "com.vibevolt",
+    "slug": "vibe-volt",
+    "title": "Vibe Volt",
+    "name": "Vibe Volt",
+    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "count": 3
+  }
+]

@@ -1,0 +1,76 @@
+get	Get it on Google Play	Google Play에서 받기	Google Playで入手	Ver en Google Play	Ver no Google Play
+headline	Find your lost<br><em>Bluetooth gear.</em>	잃어버린 블루투스 기기,<br><em>신호로 찾으세요.</em>	Bluetooth機器を<br><em>電波で探そう。</em>	Encuentra tus<br><em>dispositivos Bluetooth.</em>	Encontre seus<br><em>dispositivos Bluetooth.</em>
+lead	Follow the live signal gauge on your Android phone to find nearby earbuds, trackers and other BLE devices.	안드로이드 휴대폰에서 실시간 신호 세기를 보면서 가까이에 있는 이어폰, 스마트 밴드, BLE 태그를 찾아보세요.	Androidの信号ゲージを見ながら、近くのイヤホンやタグ、スマートバンドを探せます。	Sigue la señal en tu Android para encontrar auriculares, pulseras y etiquetas BLE cercanas.	Acompanhe o sinal no Android para encontrar fones, pulseiras e etiquetas BLE por perto.
+explore	Explore BLE Finder	BLE Finder 살펴보기	BLE Finderを見る	Conoce BLE Finder	Conheça o BLE Finder
+how	How it works	사용 방법	使い方	Cómo funciona	Como funciona
+strong	BLE Finder showing a strong signal of 94 out of 100 and a history of recent readings.	강한 신호 94점과 최근 신호 기록을 표시하는 BLE Finder 화면	強い信号（94点）と履歴を表示したBLE Finder	BLE Finder muestra una señal de 94 sobre 100 y su historial.	BLE Finder mostra sinal de 94 em 100 e o histórico.
+find	Finding a device	기기 찾기	機器を探す	Buscar dispositivos	Buscar dispositivos
+signal	Reading the signal	신호 이해하기	電波の読み方	Interpretar la señal	Entender o sinal
+settings	Settings and privacy	설정과 개인정보	設定とプライバシー	Ajustes y privacidad	Configurações e privacidade
+questions	Frequently asked questions	자주 묻는 질문	よくある質問	Preguntas frecuentes	Perguntas frequentes
+shots	Screenshots	앱 화면	スクリーンショット	Capturas de pantalla	Capturas de tela
+close	Close	닫기	閉じる	Cerrar	Fechar
+prev	Previous	이전	前へ	Anterior	Anterior
+next	Next	다음	次へ	Siguiente	Próxima
+zoom	Enlarge	크게 보기	拡大	Ampliar	Ampliar
+scan	Scan nearby	주변 검색	周辺を検索	Busca cerca	Procure por perto
+scanBody	Turn on Bluetooth, allow scanning and tap Start Scan. Look for a device you own in the list.	블루투스와 스캔 권한을 켜고 ‘스캔 시작’을 누르세요. 목록에서 내 기기를 찾으세요.	Bluetoothと検索の権限をオンにしてスキャンを開始し、一覧から自分の機器を探します。	Activa Bluetooth, permite la búsqueda y pulsa Start Scan. Busca tu dispositivo en la lista.	Ative o Bluetooth, permita a busca e toque em Start Scan. Procure seu dispositivo na lista.
+gauge	Watch the gauge	게이지 확인	ゲージを確認	Observa el indicador	Observe o indicador
+gaugeBody	Select your device. Move a few steps and pause. Taller bars over several readings mean a stronger signal.	기기를 선택하고 몇 걸음 이동한 뒤 잠시 멈추세요. 막대가 계속 높아지면 신호가 강해진 것입니다.	機器を選び、数歩進んで止まります。高い棒が続けば電波が強くなっています。	Selecciona tu dispositivo, da unos pasos y detente. Si las barras se mantienen más altas, la señal es más fuerte.	Selecione seu aparelho, dê alguns passos e pare. Se as barras continuarem mais altas, o sinal está mais forte.
+save	Save a familiar name	기기 이름 저장	名前を保存	Guarda un nombre	Salve um nome
+saveBody	After you find it, tap the pencil in the list. Save a label such as “Keys” so you can recognize the device next time.	찾은 뒤에는 목록의 연필 버튼을 누르세요. 다음에도 알아볼 수 있도록 ‘차 열쇠’처럼 이름을 붙여 두세요.	見つけたら一覧の鉛筆をタップし、「鍵」など次回も分かる名前を付けます。	Cuando lo encuentres, toca el lápiz y ponle un nombre fácil de recordar, como «Llaves».	Quando encontrar, toque no lápis e dê um nome fácil de lembrar, como “Chaves”.
+conditions	The device needs power and must be broadcasting a Bluetooth Low Energy signal within range. A closed earbud case can stop the signal. The gauge shows relative strength, so it cannot give an exact distance or a GPS location.	기기가 켜져 있고 블루투스 저전력 신호를 보내고 있어야 합니다. 이어폰 케이스를 닫으면 신호가 끊길 수 있습니다. 게이지는 상대적인 신호 세기를 보여 주므로 정확한 거리나 GPS 위치를 알 수는 없습니다.	機器の電源が入り、範囲内でBluetooth Low Energy信号を発信している必要があります。イヤホンケースを閉じると途切れることがあります。ゲージは相対的な強さを示し、正確な距離やGPS位置は分かりません。	El dispositivo debe estar encendido y emitir Bluetooth de baja energía dentro del alcance. Un estuche cerrado puede bloquear la señal. El indicador muestra intensidad relativa, sin medir la distancia exacta ni la posición GPS.	O aparelho precisa estar ligado e emitir Bluetooth de baixa energia dentro do alcance. Um estojo fechado pode interromper o sinal. O indicador mostra a intensidade relativa, sem medir a distância exata nem a posição GPS.
+guideTitle	How to find a nearby BLE device	근처의 BLE 기기 찾는 방법	近くのBLE機器を探す方法	Cómo encontrar un dispositivo BLE cercano	Como encontrar um dispositivo BLE próximo
+version	Screens from BLE Finder 1.1.4 in English. Labels may differ on your phone.	영어판 BLE Finder 1.1.4의 실제 화면입니다. 버전과 언어에 따라 버튼 이름이 다를 수 있습니다.	BLE Finder 1.1.4 英語版の画面です。表示は言語やバージョンで異なります。	Capturas de BLE Finder 1.1.4 en inglés. Los textos pueden variar.	Telas do BLE Finder 1.1.4 em inglês. Os textos podem variar.
+video	2FR-nsHfqjM	fsz9B60h9gU	2FR-nsHfqjM	2FR-nsHfqjM	2FR-nsHfqjM
+watch	Watch the walkthrough on YouTube	YouTube에서 사용 영상 보기	YouTubeで使い方を見る（英語）	Ver el tutorial en YouTube (en inglés)	Ver tutorial no YouTube (em inglês)
+strength	How strong is the signal?	신호는 얼마나 강할까요?	電波はどのくらい強い？	¿Qué intensidad tiene la señal?	Qual é a intensidade do sinal?
+demo	Try a sample RSSI value. A reading of −55 dBm gives a higher score than −75 dBm. The live app smooths readings as you move. This example uses a single value and never scans your surroundings.	예시 신호 값(RSSI)을 바꿔 보세요. −55 dBm은 −75 dBm보다 강한 신호입니다. 실제 앱은 여러 측정값을 반영하지만 여기서는 한 번의 측정값만 사용합니다. 주변 기기를 검색하지 않습니다.	RSSIの例を動かしてみましょう。−55 dBmは−75 dBmより強い信号です。実際のアプリは複数の値を平滑化します。このデモは一つの値を使い、周囲を検索しません。	Prueba un valor RSSI. −55 dBm da más puntos que −75 dBm. La app suaviza varias lecturas. Este ejemplo usa un solo valor y no busca dispositivos.	Teste um valor de RSSI. −55 dBm vale mais pontos que −75 dBm. O app suaviza várias leituras. Este exemplo usa um único valor e não busca dispositivos.
+sample	Sample signal	예시 신호	信号の例	Señal de ejemplo	Exemplo de sinal
+catalog	Android apps by diamond-dave	diamond-dave 안드로이드 앱 모음	diamond-daveのAndroidアプリ	Apps de Android de diamond-dave	Apps para Android de diamond-dave
+catalogDesc	Browse Android apps by diamond-dave, from BLE Finder and AR Measure Toolbox to live radio, travel tools and games. See screenshots and step-by-step guides.	BLE Finder, AR Measure Toolbox, 인터넷 라디오, 여행 도구, 게임 등 diamond-dave의 안드로이드 앱을 실제 화면과 사용 방법으로 살펴보세요.	BLE FinderやAR Measure Toolbox、ラジオ、旅行、ゲームなどを画面と使い方で紹介します。	Descubre BLE Finder, AR Measure Toolbox, juegos y apps de radio y viajes con capturas y guías de uso.	Conheça BLE Finder, AR Measure Toolbox, jogos e apps de rádio e viagem com capturas de tela e guias.
+search	Search apps	앱 검색	アプリを検索	Buscar apps	Buscar apps
+browse	Explore apps	앱 둘러보기	アプリを探す	Explorar apps	Explorar apps
+categories	Categories	카테고리	カテゴリー	Categorías	Categorias
+empty	No matching apps.	조건에 맞는 앱이 없습니다.	該当するアプリはありません。	No hay resultados.	Nenhum resultado.
+clear	Clear search and filters	검색과 필터 초기화	検索と絞り込みを解除	Borrar búsqueda y filtros	Limpar busca e filtros
+bleTitle	BLE Finder for Android | Find a lost Bluetooth device	BLE Finder | 안드로이드에서 분실한 블루투스 기기 찾기	BLE Finder ｜ Androidで紛失したBluetooth機器を探す	BLE Finder para Android · Encuentra dispositivos Bluetooth perdidos	BLE Finder para Android · Encontre dispositivos Bluetooth perdidos
+bleDesc	Learn how to find nearby earbuds, tags and trackers with BLE Finder for Android. Follow the signal gauge, recognize a device and troubleshoot missed scans.	BLE Finder로 가까운 이어폰, 태그, 스마트 밴드를 찾는 방법을 알아보세요. 실시간 신호 읽는 법과 검색이 안 될 때 확인할 사항을 안내합니다.	BLE Finderで近くのイヤホンやタグを探す方法、信号の見方、表示されない場合の対処法を紹介します。	Encuentra auriculares y etiquetas con BLE Finder para Android. Aprende a interpretar la señal y resolver problemas de búsqueda.	Encontre fones e etiquetas com o BLE Finder para Android. Aprenda a interpretar o sinal e resolver problemas de busca.
+screen	screen	화면	画面	pantalla	tela
+start	Getting started	시작하기	はじめに	Primeros pasos	Primeiros passos
+all	All apps	전체 앱	すべてのアプリ	Todas las apps	Todos os apps
+privacy	Privacy policy	개인정보처리방침	プライバシーポリシー	Política de privacidad	Política de privacidade
+more	More apps	다른 앱	その他のアプリ	Más apps	Mais apps
+skip	Skip to content	본문으로 이동	本文へ移動	Saltar al contenido	Ir para o conteúdo
+apps	Apps	앱	アプリ	Apps	Apps
+guide	BLE Finder guide	BLE Finder 가이드	BLE Finderの使い方	Guía de BLE Finder	Guia do BLE Finder
+faq	FAQ	도움말	よくある質問	Preguntas	Dúvidas
+playGame	Play in your browser	브라우저로 플레이	ブラウザで遊ぶ	Jugar en el navegador	Jogar no navegador
+homeTitle	TechConsult Pro · IT consulting and Android apps	TechConsult Pro · IT 컨설팅과 안드로이드 앱	TechConsult Pro · ITコンサルティングとAndroidアプリ	TechConsult Pro · Consultoría de TI y apps Android	TechConsult Pro · Consultoria de TI e apps Android
+hero	IT consulting &amp;<br><em>Android apps.</em>	IT 컨설팅과<br><em>안드로이드 앱</em>	ITコンサルティングと<br><em>Androidアプリ</em>	Consultoría de TI y<br><em>apps Android.</em>	Consultoria de TI e<br><em>apps Android.</em>
+intro	We build software for businesses and everyday tools for Android. Explore our apps or talk to us about your next project.	기업용 소프트웨어와 일상에 필요한 안드로이드 앱을 만듭니다. 앱을 살펴보거나 준비 중인 프로젝트를 상담해 보세요.	企業向けのソフトウェアと日々の暮らしに役立つアプリを開発しています。アプリのご利用や開発のご相談はこちらから。	Creamos software para empresas y herramientas para el día a día. Explora nuestras apps o cuéntanos tu próximo proyecto.	Criamos software para empresas e ferramentas para o dia a dia. Explore nossos apps ou fale sobre seu próximo projeto.
+services	Services	서비스	サービス	Servicios	Serviços
+contact	Contact	문의하기	お問い合わせ	Contacto	Contato
+featured	Featured apps	추천 앱	おすすめアプリ	Apps destacadas	Apps em destaque
+about	About us	회사 소개	会社紹介	Quiénes somos	Sobre nós
+bio	Since 2010, TechConsult Pro has helped businesses plan cloud migrations, modernize existing software and launch mobile apps. We also publish Android apps on Google Play as diamond-dave.	TechConsult Pro는 2010년부터 기업의 클라우드 이전, 기존 소프트웨어 개선, 모바일 앱 출시를 지원해 왔습니다. Google Play에서는 diamond-dave라는 이름으로 안드로이드 앱을 제공합니다.	TechConsult Proは2010年から、クラウド移行、既存システムの刷新、モバイルアプリの公開を支援しています。Google Playではdiamond-daveとしてAndroidアプリを公開しています。	Desde 2010, TechConsult Pro ayuda a empresas a migrar a la nube, modernizar sistemas y lanzar aplicaciones móviles. Publicamos apps en Google Play como diamond-dave.	Desde 2010, a TechConsult Pro ajuda empresas a migrar para a nuvem, modernizar sistemas e lançar aplicativos. Publicamos apps no Google Play como diamond-dave.
+expertise	Technical expertise	기술 분야	対応技術	Tecnologías	Tecnologias
+cloud	Cloud migration	클라우드 이전	クラウド移行	Migración a la nube	Migração para a nuvem
+cloudBody	Plan a move to AWS, Azure or Google Cloud and review costs and security.	AWS, Azure, Google Cloud 이전을 계획하고 비용과 보안을 점검합니다.	AWS、Azure、Google Cloudへの移行を計画し、コストとセキュリティを確認します。	Planificamos la migración a AWS, Azure o Google Cloud y revisamos costes y seguridad.	Planejamos a migração para AWS, Azure ou Google Cloud e avaliamos custos e segurança.
+mobile	Mobile development	모바일 앱 개발	モバイル開発	Desarrollo móvil	Desenvolvimento móvel
+mobileBody	Design, build and maintain iOS and Android apps from prototype to store release.	시제품부터 스토어 출시와 유지보수까지 iOS 및 안드로이드 앱을 개발합니다.	試作からストア公開、保守までiOS・Androidアプリの開発に対応します。	Diseñamos y mantenemos apps para iOS y Android desde el prototipo hasta la publicación.	Criamos e mantemos apps para iOS e Android, do protótipo à publicação.
+digital	Digital transformation	디지털 전환	デジタル化	Transformación digital	Transformação digital
+digitalBody	Automate repetitive tasks and connect legacy systems to modern tools.	반복 업무를 자동화하고 기존 시스템을 새 도구와 연동합니다.	反復作業を自動化し、既存システムを新しいツールと連携します。	Automatizamos tareas repetitivas y conectamos sistemas antiguos con nuevas herramientas.	Automatizamos tarefas repetitivas e integramos sistemas antigos a novas ferramentas.
+data	Data and analytics	데이터 분석	データ分析	Datos y análisis	Dados e análises
+dataBody	Build data warehouses, dashboards and real-time reports for your team.	팀에 필요한 데이터 웨어하우스, 대시보드, 실시간 보고서를 구축합니다.	データウェアハウス、ダッシュボード、リアルタイムレポートを構築します。	Creamos almacenes de datos, paneles e informes en tiempo real.	Criamos armazéns de dados, painéis e relatórios em tempo real.
+infrastructure	Infrastructure	인프라 관리	インフラ管理	Infraestructura	Infraestrutura
+infrastructureBody	Review network performance, monitor capacity and plan for recovery.	네트워크 성능을 점검하고 용량을 모니터링하며 복구 계획을 수립합니다.	ネットワーク性能の点検、容量の監視、復旧計画の策定を行います。	Revisamos el rendimiento de la red, supervisamos la capacidad y planificamos la recuperación.	Avaliamos o desempenho da rede, monitoramos a capacidade e planejamos a recuperação.
+development	Software development	소프트웨어 개발	ソフトウェア開発	Desarrollo de software	Desenvolvimento de software
+developmentBody	Build custom software, integrate APIs and automate releases.	맞춤형 소프트웨어를 개발하고 API를 연동하며 배포를 자동화합니다.	業務に合わせたソフトウェア開発、API連携、リリースの自動化に対応します。	Desarrollamos software a medida, integramos API y automatizamos despliegues.	Desenvolvemos software sob medida, integramos APIs e automatizamos implantações.
+firstName	First name	이름	名	Nombre	Nome
+lastName	Last name	성	姓	Apellidos	Sobrenome
+email	Email	이메일	メールアドレス	Correo electrónico	E-mail
+company	Company	회사명	会社名	Empresa	Empresa
+service	Select a service	관심 서비스 선택	サービスを選択	Elige un servicio	Escolha um serviço
+message	Message	문의 내용	お問い合わせ内容	Mensaje	Mensagem
+send	Send message	문의 보내기	送信する	Enviar mensaje	Enviar mensagem

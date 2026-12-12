@@ -1,0 +1,256 @@
+"""Generate the TechConsult Pro home pages and diamond-dave catalog. Python 3.10+."""
+import csv
+from html import escape as e
+import json
+from pathlib import Path
+from urllib.parse import urlencode
+
+BASE = Path(__file__).resolve().parent
+SITE = BASE.parent
+OUT = SITE / 'apps'
+DOMAIN = 'https://march-dave.github.io'
+origin = DOMAIN + '/apps'
+CODES = ('en','ko','ja','es','pt-BR')
+NAMES = ('English','한국어','日本語','Español','Português (Brasil)')
+PREFIX = ('','ko/','ja/','es/','pt-br/')
+LANGS = range(len(CODES))
+PLAY = 'https://play.google.com/store/apps/'
+DEVELOPER = PLAY + 'developer?id=diamond-dave'
+CATEGORIES = {
+    'all': ('All apps','전체','すべて','Todas','Todos'),
+    'tools': ('Tools','도구','ツール','Herramientas','Ferramentas'),
+    'daily': ('Everyday','생활','暮らし','Vida diaria','Dia a dia'),
+    'audio': ('Audio','오디오','オーディオ','Audio','Áudio'),
+    'travel': ('Travel','여행','旅行','Viajes','Viagens'),
+    'style': ('Personalization','꾸미기','カスタマイズ','Personalización','Personalização'),
+    'games': ('Games','게임','ゲーム','Juegos','Jogos')
+}
+def rows(name,fields):
+    with (BASE / name).open(encoding='utf8') as f:
+        table = list(csv.reader(f,delimiter='\t'))
+    for r in table:
+        assert len(r)==fields and all(r), (name,r)
+    assert len(set(r[0] for r in table))==len(table)
+    return table
+
+UI = {key:vals for key,*vals in rows('ui.tsv',6)}
+data = json.loads((BASE/'apps.json').read_text())
+by_slug = {app['slug']: app for app in data}
+APPS = []
+for slug, cat, *copy in rows('copy.tsv',12):
+    APPS.append(dict(by_slug[slug], cat=cat, summary=copy[:5], how=copy[5:]))
+assert len({a['slug'] for a in APPS}) == len(APPS) == len(data)
+FAQ = rows('faq.tsv',11)
+BLE = by_slug['ble-finder']
+assert APPS[0]['slug'] == BLE['slug']
+ICONS = {
+'right':'M4 12h16m-7-7 7 7-7 7',
+'out':'M5 19 19 5M6 5h13v13',
+'search':'M21 21l-5-5M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0',
+'globe':'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20',
+'play':'M8 5v14l11-7Z','back':'M20 12H4m7-7-7 7 7 7',
+'bt':'m5 6 13 11-6 5V2l6 5L5 18',
+'buds':'M9 6a3 3 0 1 0-3 3h1v8a1.5 1.5 0 0 0 3 0V6ZM15 6a3 3 0 1 1 3 3h-1v8a1.5 1.5 0 0 1-3 0V6Z',
+'zoom':'M4 10V4h6M20 14v6h-6M4 4l6 6m10 10-6-6',
+'close':'M6 6l12 12M18 6 6 18',
+}
+def icon(name):
+    return f'<svg aria-hidden="true" class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="{ICONS[name]}"/></svg>'
+def js(data):
+    return '<script type="application/ld+json">'+json.dumps(data,ensure_ascii=False).replace('<','\\u003c')+'</script>'
+def path(lang, slug):
+    return PREFIX[lang]+(slug+'/' if slug else '')+'index.html'
+def url(lang, slug):
+    return origin+'/'+path(lang,slug).removesuffix('index.html')
+def play(app, lang):
+    return PLAY+'details?'+urlencode(dict(id=app['id'],hl=CODES[lang].replace('-','_'),utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug']))
+def switch(lang, href):
+    options = ''
+    for n in LANGS:
+        current = ' aria-current="page"' if lang==n else ''
+        options += f'<a lang="{CODES[n]}" hreflang="{CODES[n]}" href="{href(n)}"{current}>{NAMES[n]}</a>'
+    return f'<details class="languages"><summary class="lang">{icon("globe")}{NAMES[lang].split()[0]}</summary><div>{options}</div></details>'
+
+def write(lang, app=None):
+    def tr(key): return UI[key][lang]
+    code = CODES[lang]
+    slug = app['slug'] if app else ''
+    f = path(lang,slug)
+    asset = '/apps/assets/'
+    def link(target='',language=lang):
+        return '/apps/'+path(language,target).removesuffix('index.html')
+    home=link()
+    guide=link('ble-finder')
+    def appicon(a):
+        return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
+    def store(a,secondary=False):
+        return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang))}">{tr("get")} {icon("out")}</a>'
+    def card(a):
+        keywords = a['title']+' '+a['summary'][0]+' '+a['how'][lang]
+        return f"""<article data-group="{a['cat']}" data-keywords="{e(keywords)}">
+<a class="card" href="{link(a['slug'])}">{appicon(a)} {icon('right')}
+<h3>{e(a['name'])}</h3><p>{e(a['summary'][lang])}</p></a></article>"""
+    if not app:
+        landing(lang,card)
+    def hero(main):
+        small = appicon(BLE)+'BLE Finder'
+        title = tr("headline")
+        lead = tr("lead")
+        primary = f'<a class="btn primary" href="{guide}">{tr("explore")} {icon("right")}</a>' if main else store(BLE)
+        secondary = store(BLE,True) if main else f'<a class="btn sub" href="#guide">{tr("how")} ↓</a>'
+        alt=tr("strong")
+        return f"""<section class="hero"><div class="hero-copy">
+<div class="app-label">{small}</div><h1>{title}</h1><p>{lead}</p>
+<div class="actions">{primary}{secondary}</div></div>
+<div class="stage"><div class="orbit" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
+<span class="token blue">{icon('bt')}</span><span class="token mint">{icon('buds')}</span>
+<div class="phone"><img src="{asset}step-02.webp" width="630" height="1120" alt="{alt}"></div></div></section>"""
+    def faq():
+        parts=[(r[1+lang],r[6+lang]) for r in FAQ]
+        sections=[tr("find"),tr("signal"),tr("settings")]
+        html=''
+        for i,(q,a) in enumerate(parts):
+            if i in [0,6,11]:
+                html += '<h3>'+sections[[0,6,11].index(i)]+'</h3>'
+            html+=f'<details id="{FAQ[i][0]}"><summary>{e(q)}</summary><p>{e(a)}</p></details>'
+        return f'<section class="faq" id="faq"><h2>{tr("questions")}</h2>{html}</section>'
+    dialog=f"""<dialog aria-label="{tr("shots")}"><div><button class="close" aria-label="{tr("close")}">{icon('close')}</button>
+<img alt=""><div><button class="prev" aria-label="{tr("prev")}">{icon('back')}</button><output aria-live="polite"></output><button class="next" aria-label="{tr("next")}">{icon('right')}</button></div></div></dialog>"""
+    def zoom(src,alt):
+        return f'<a class="zoom" href="{src}" aria-label="{tr("zoom")} · {e(alt)}"><img src="{src}" loading="lazy" alt="{e(alt)}"><span>{icon("zoom")}</span></a>'
+    def tutorial():
+        steps=[
+        ('01',tr("scan"), tr("scanBody")),
+        ('02',tr("gauge"), tr("gaugeBody")),
+        ('04',tr("save"), tr("saveBody"))]
+        blocks=''.join(f'<figure>{zoom(asset+"step-"+n+".webp","BLE Finder · "+h)}<figcaption><h3><span>0{i}</span>{h}</h3><p>{b}</p></figcaption></figure>' for i,(n,h,b) in enumerate(steps,1))
+        conditions=tr("conditions")
+        return f"""<section class="steps" id="guide"><h2>{tr("guideTitle")}</h2>
+<p>{conditions}</p><div class="gallery">{blocks}</div>
+<p class="version">{tr("version")}</p>
+<a class="watch" href="https://www.youtube.com/watch?v={tr("video")}">{icon('play')}{tr("watch")} {icon('out')}</a></section>"""
+    def demo():
+        return f"""<section class="demo" id="signal">
+<div><h2>{tr("strength")}</h2>
+<p>{tr("demo")}</p>
+<label for="rssiInput">{tr("sample")} <output id="dbm" for="rssiInput">−58 dBm</output></label>
+<input type="range" id="rssiInput" min="-100" max="-40" value="-58" step="1">
+<div class="ends"><span>−100 dBm</span><span>−40 dBm</span></div></div>
+<div class="meter" aria-hidden="true"><div><b>70</b><span> / 100</span></div></div></section>"""
+    ld=[]
+    if not app:
+        title=tr("catalog")
+        description=tr("catalogDesc")
+        categories=''.join(f'<button type="button" data-category="{k}" aria-pressed="{str(k=="all").lower()}">{name[lang]}</button>' for k,name in CATEGORIES.items())
+        cards=''.join(map(card,APPS))
+        label=tr("search")
+        body=hero(True)+f"""<section class="catalog" id="apps">
+<h2>{tr("browse")} <span id="results" aria-live="polite">{len(APPS)}</span></h2>
+<div class="controls" hidden><label>{icon('search')}<input type="search" id="search" placeholder="{label}" aria-label="{label}"></label>
+<div class="filters" role="group" aria-label="{tr("categories")}">{categories}</div></div>
+<div class="cards" id="catalog">{cards}</div>
+<div hidden id="empty">{tr("empty")} <button>{tr("clear")}</button></div></section>"""
+        ld=[{'@context':'https://schema.org','@type':'Organization','name':'diamond-dave','sameAs':DEVELOPER},
+           {'@context':'https://schema.org','@type':'ItemList','itemListElement':[dict({'@type':'ListItem'}, position=i,name=a['title'],url=url(lang,a['slug']) if origin else link(a['slug'])) for i,a in enumerate(APPS,1)]}]
+    else:
+        name=e(app['name'])
+        title=app['name']+' · '+CATEGORIES[app['cat']][lang]+' · diamond-dave'
+        description=app['summary'][lang]
+        if slug=='ble-finder':
+            title=tr("bleTitle")
+            description=tr("bleDesc")
+            body=hero(False)+tutorial()+demo()+faq()
+        else:
+            gallery=''.join(zoom(f'{asset}shots/{slug}-{i}.webp',f'{name} · {tr("screen")} {i}') for i in range(1,app['count']+1))
+            body=f"""<section class="product"><div class="product-text">{appicon(app)}
+<p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
+<p class="intro">{e(app['summary'][lang])}</p>{store(app)}
+<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p></div>
+<div class="screens">{gallery}</div></section>"""
+        if slug=='sumfall-10':
+            body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
+        related=sorted([a for a in APPS if a['slug']!=slug],key=lambda a:a['cat']!=app['cat'])[:4]
+        body=f'<a class="back" href="{home}#apps">{icon("back")} {tr("all")}</a>'+body+f"""
+<div class="legal"><a href="{e(app['privacy'])}">{name} · {tr("privacy")} {icon('out')}</a></div>
+<section class="related"><h2>{tr("more")}</h2><div class="cards">{''.join(map(card,related))}</div></section>{dialog}"""
+        base=url(0,'')+'assets/' if origin else asset
+        ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+f'shots/{slug}-{i}.webp' for i in range(1,app['count']+1)]}]
+    head=''
+    if origin:
+        head=f'<link rel="canonical" href="{e(url(lang,slug))}"><meta property="og:url" content="{e(url(lang,slug))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
+        head+=''.join(f'<link rel="alternate" hreflang="{lc}" href="{e(url(n,slug))}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+    root=OUT/f
+    root.parent.mkdir(parents=True,exist_ok=True)
+    root.write_text(f"""<!doctype html>
+<html lang="{code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title><meta name="description" content="{e(description)}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">
+{head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="{asset}style.css"><script src="{asset}site.js" defer></script>{''.join(map(js,ld))}</head>
+<body><a class="skip" href="#main">{tr("skip")}</a>
+<header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
+<nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#guide">{tr("guide")}</a><a href="{guide}#faq">{tr("faq")}</a></nav>
+<div class="links">{switch(lang,lambda n: link(slug,n))}
+<a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
+<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
+
+def landing(lang, card):
+    def tr(key): return UI[key][lang]
+    code = CODES[lang]
+    prefix = PREFIX[lang]
+    catalog = '/apps/'+prefix
+    canonical = DOMAIN+'/'+prefix
+    langs = ''.join(f'<link rel="alternate" hreflang="{lc}" href="{DOMAIN}/{PREFIX[n]}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+    services = ['cloud','mobile','digital','data','infrastructure','development']
+    service_text = ''.join(f'<div><h3>{tr(k)}</h3><p>{tr(k+"Body")}</p></div>' for k in services)
+    options = ''.join(f'<option value="{k}">{tr(k)}</option>' for k in services)
+    fields = ''.join(f'<label for="{k}">{tr(k)}{" *" if k!="company" else ""}<input id="{k}" name="{k}" type="{kind}" autocomplete="{auto}" {"required" if k!="company" else ""}></label>'
+                     for k,kind,auto in [('firstName','text','given-name'),('lastName','text','family-name'),('email','email','email'),('company','text','organization')])
+    featured = ''.join(card(a) for a in APPS[:4])
+    art = ''.join(f'<a href="{catalog}{slug}/" aria-label="{e(by_slug[slug]["name"])}"><img src="/apps/assets/icons/{slug}.webp" width="110" height="110" alt=""></a>'
+                  for slug in ('chef-scan','flight-beacon','course-compass','tunowave-radio','ble-finder','ar-measure-toolbox','sumfall-10','echonote','vibe-edgeaura'))
+    schema = {'@context':'https://schema.org','@type':'Organization','name':'TechConsult Pro','url':DOMAIN+'/'}
+    output = SITE / prefix / 'index.html'
+    output.parent.mkdir(exist_ok=True)
+    output.write_text(f"""<!doctype html>
+<html lang="{code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{tr('homeTitle')}</title><meta name="description" content="{tr('intro')}">
+<link rel="canonical" href="{canonical}">{langs}
+<meta property="og:title" content="{tr('homeTitle')}"><meta property="og:description" content="{tr('intro')}">
+<meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
+<link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/apps/assets/style.css"><link rel="stylesheet" href="/css/home.css">
+<script src="/apps/assets/site.js" defer></script>{js(schema)}
+{(BASE/'site-tags.html').read_text()}</head>
+<body><a class="skip" href="#main">{tr("skip")}</a>
+<header><div class="wrap"><a class="brand" href="/{prefix}"><img src="/apps/assets/mark.svg" width="32" height="32" alt="">TechConsult Pro</a>
+<nav><a href="{catalog}#apps">{tr("apps")}</a><a href="/sumfall/">SumFall 10</a><a href="#services">{tr("services")}</a><a href="#about">{tr("about")}</a><a href="#contact">{tr("contact")}</a></nav>
+{switch(lang,lambda n: '/'+PREFIX[n])}</div></header>
+<main id="main" class="wrap">
+<section class="hero" id="home"><div class="hero-copy"><h1>{tr("hero")}</h1><p>{tr("intro")}</p>
+<div class="actions"><a class="btn primary" href="{catalog}#apps">{tr("browse")} {icon("right")}</a><a class="btn sub" href="#contactForm">{tr("contact")} {icon("out")}</a></div></div>
+<div class="art"><div>{art}</div></div></section>
+<section id="mobile-apps"><div class="row-title"><h2>{tr("featured")}</h2><a class="watch" href="{catalog}#apps">{tr("all")} ({len(APPS)}) {icon("right")}</a></div>
+<div class="cards">{featured}</div>
+<div class="quick"><a href="{catalog}ble-finder/#guide">{tr("guide")} {icon("right")}</a><a href="/sumfall/">SumFall 10 · {tr("playGame")} {icon("right")}</a><a href="{DEVELOPER}">Google Play {icon("out")}</a></div></section>
+<section id="services"><h2>{tr("services")}</h2><div class="services">{service_text}</div></section>
+<section id="about"><div><h2>{tr("about")}</h2><p>{tr("bio")}</p></div>
+<div id="expertise"><h3>{tr("expertise")}</h3><p>AWS · Azure · Google Cloud · IBM Cloud<br>Python · Java · C# · TypeScript · Go · Rust · SQL<br>React Native · Flutter · Docker · Kubernetes<br>GitLab CI/CD · Jenkins · Terraform · Ansible</p></div></section>
+<section id="contact"><div><h2>{tr("contact")}</h2><a class="watch" href="tel:+16468835297">+1 (646) 883-5297</a></div>
+<div id="contactForm"><form id="contactFormSubmit" action="https://formspree.io/f/mjkrrewo" method="POST">
+{fields}<label class="wide" for="service">{tr("service")}<select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></label>
+<label class="wide" for="message">{tr("message")} *<textarea id="message" name="message" rows="5" required></textarea></label>
+<button type="submit" class="btn primary wide" id="submitBtn">{tr("send")} {icon("right")}</button></form></div></section></main>
+<footer><div class="wrap"><strong>© TechConsult Pro</strong><a href="{catalog}">diamond-dave</a><a href="#services">{tr("services")}</a><a href="#contact">{tr("contact")}</a></div></footer>
+</body></html>""",encoding='utf8')
+
+locations = [DOMAIN+'/sumfall/']
+for lang in LANGS:
+    write(lang)
+    locations.extend([DOMAIN+'/'+PREFIX[lang],url(lang,'')])
+    for app in APPS:
+        write(lang,app)
+        locations.append(url(lang,app['slug']))
+items = ''.join(f'  <url><loc>{e(loc)}</loc></url>\n' for loc in sorted(locations))
+(SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+'</urlset>\n')
+print(f'{len(APPS)} apps, {len(CODES)} languages, {len(locations)} sitemap entries')

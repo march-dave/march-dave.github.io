@@ -1,0 +1,50 @@
+#home h1{margin:0 0 24px}
+.art{display:grid;place-items:center;position:relative;isolation:isolate}
+.art:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(closest-side,#3972cd77,transparent)}
+.art>div{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,33px);transform:translateX(-5%) rotate(-11deg)}
+.art a{display:block;width:clamp(73px,7.2vw,100px);aspect-ratio:1;position:relative;transition:transform .2s}
+.art img{display:block;width:100%;height:100%;border-radius:24%;box-shadow:0 2px 0 #ffffff55,0 5px 0 #103461,0 16px 26px #020b2799}
+.art a:nth-child(5){transform:scale(1.19)}
+.art a:hover,.art a:focus-visible{transform:translateY(-6px) scale(1.12)}
+main>section+section{margin-top:clamp(40px,5vw,74px)}
+.row-title,.quick,.quick a{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.row-title a{margin:0}.quick{margin-top:24px;font-size:15px;font-weight:670;justify-content:flex-start;gap:15px 36px}
+.quick a{gap:6px;color:var(--blue)}
+.quick a:hover,.watch:hover{text-decoration:underline}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:30px}
+.services div{border-top:2px solid #cdd9f5;padding-top:20px}
+.services h3,#about h2,#expertise h3{margin-bottom:12px}
+#about,#contact{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:start}
+#about{background:#0d1f43;border-radius:24px;padding:5%;color:white}
+#about p{color:#d0dcf4;line-height:1.8}
+#expertise h3{color:var(--mint)}
+#contact{grid-template-columns:1fr 2fr;padding:0 4%}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+form label{font-size:15px;font-weight:650}
+form :is(input,select,textarea){display:block;margin-top:5px;background:white;color:var(--ink);border:1px solid #ccd3e1;line-height:1.4;font-family:inherit;font-size:16px;font-weight:450;border-radius:12px;width:100%;padding:12px;resize:vertical}
+form .wide{grid-column:1/-1}
+form .btn.primary{background:var(--ink);color:white}
+form .btn:hover{background:var(--blue)}
+@media(max-width:1100px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  nav{gap:16px}
+}
+@media(max-width:960px){nav{display:none}.art>div{gap:20px}.services{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){
+  .art{height:clamp(268px,69vw,358px)}
+  .art>div{transform:rotate(-9deg);gap:clamp(16px,4vw,24px)}
+  .art a{width:clamp(56px,15vw,77px)}
+  #home h1{margin-bottom:14px}
+  #contact,#about{grid-template-columns:100%;gap:22px}
+  #about{padding:26px 21px}#contact{padding:0}
+  #contact .watch{margin-top:12px}
+  .quick{display:grid;font-size:14px}.quick a{justify-content:start}
+  .row-title h2{font-size:25px}
+  .services{gap:23px}
+  header .wrap{height:auto;flex-wrap:wrap;gap:0;padding:14px 0}
+  nav{display:flex;order:3;width:100%;justify-content:space-between;font-size:14px;gap:10px}
+  nav a{padding:5px 0}nav a[href="#about"]{display:none}
+}
+@media(min-width:721px) and (max-width:960px){nav{display:flex}nav a[href="#about"],nav a[href="/sumfall/"]{display:none}}
+@media(max-width:510px){.services,.cards,form{grid-template-columns:100%}.quick a{font-size:13px}}
+@media(max-width:370px){nav{font-size:12px}}
