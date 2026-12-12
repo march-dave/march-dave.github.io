@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Toate",
+    "tools": "Instrumente",
+    "daily": "Zi de zi",
+    "audio": "Audio",
+    "travel": "Călătorii",
+    "style": "Personalizare",
+    "games": "Jocuri"
+  },
+  "ui": {
+    "get": "Vezi în Google Play",
+    "headline": "Regăsește-ți<br><em>dispozitivele Bluetooth.</em>",
+    "lead": "Urmărește semnalul pe Android ca să găsești căști, brățări și etichete BLE din apropiere.",
+    "explore": "Descoperă BLE Finder",
+    "how": "Cum funcționează",
+    "strong": "BLE Finder cu semnal de 94 din 100 și istoric",
+    "find": "Găsirea unui dispozitiv",
+    "signal": "Citirea semnalului",
+    "settings": "Setări și confidențialitate",
+    "questions": "Întrebări frecvente",
+    "shots": "Capturi de ecran",
+    "close": "Închide",
+    "prev": "Înapoi",
+    "next": "Înainte",
+    "zoom": "Mărește",
+    "scan": "Scanează în jur",
+    "scanBody": "Activează Bluetooth, permite scanarea și apasă Start Scan.",
+    "gauge": "Urmărește indicatorul",
+    "gaugeBody": "Alege dispozitivul și fă câțiva pași. Barele care rămân mai înalte indică un semnal mai puternic.",
+    "save": "Salvează un nume",
+    "saveBody": "Apasă creionul și scrie un nume ușor de recunoscut, de exemplu „Chei”.",
+    "conditions": "Dispozitivul trebuie să fie pornit și să emită BLE în raza telefonului. O carcasă închisă poate opri semnalul. Indicatorul nu arată distanța exactă sau poziția GPS.",
+    "guideTitle": "Cum găsești dispozitive BLE în apropiere",
+    "version": "Imagini din BLE Finder 1.1.4 în engleză. Textele pot varia.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Vezi ghidul în engleză pe YouTube",
+    "strength": "Cât de puternic este semnalul?",
+    "demo": "Încearcă o valoare RSSI. −55 dBm dă mai multe puncte decât −75 dBm. Aplicația netezește variațiile. Simularea folosește o singură valoare și nu scanează dispozitive.",
+    "sample": "Semnal simulat",
+    "catalog": "Aplicații Android de la diamond-dave",
+    "catalogDesc": "Descoperă instrumente, radio și jocuri Android cu imagini și ghiduri.",
+    "search": "Caută aplicații",
+    "browse": "Vezi aplicațiile",
+    "categories": "Categorii",
+    "empty": "Niciun rezultat.",
+    "clear": "Șterge căutarea și filtrele",
+    "bleTitle": "BLE Finder pentru Android · Găsește dispozitive Bluetooth",
+    "bleDesc": "Află cum găsești căști și etichete, citești semnalul și rezolvi problemele de scanare.",
+    "screen": "ecran",
+    "start": "Primii pași",
+    "all": "Toate aplicațiile",
+    "privacy": "Politica de confidențialitate",
+    "more": "Alte aplicații",
+    "skip": "Salt la conținut",
+    "apps": "Aplicații",
+    "guide": "Ghid BLE Finder",
+    "faq": "Întrebări",
+    "playGame": "Joacă în browser",
+    "homeTitle": "TechConsult Pro · Consultanță IT și aplicații Android",
+    "hero": "Consultanță IT și<br><em>aplicații Android.</em>",
+    "intro": "Creăm software pentru firme și instrumente de zi cu zi. Vezi aplicațiile sau discută cu noi despre proiectul tău.",
+    "services": "Servicii",
+    "contact": "Contact",
+    "featured": "Aplicații recomandate",
+    "about": "Despre noi",
+    "bio": "Din 2010, TechConsult Pro ajută firmele să migreze în cloud, să modernizeze sistemele și să lanseze aplicații. Publicăm în Google Play sub numele diamond-dave.",
+    "expertise": "Competențe tehnice",
+    "cloud": "Migrare în cloud",
+    "cloudBody": "Planificăm trecerea la AWS, Azure sau Google Cloud și evaluăm costurile și securitatea.",
+    "mobile": "Aplicații mobile",
+    "mobileBody": "Dezvoltăm și întreținem aplicații iOS și Android de la prototip la lansare.",
+    "digital": "Transformare digitală",
+    "digitalBody": "Automatizăm sarcinile repetitive și conectăm sistemele existente.",
+    "data": "Analiza datelor",
+    "dataBody": "Construim depozite de date, panouri și rapoarte în timp real.",
+    "infrastructure": "Infrastructură",
+    "infrastructureBody": "Monitorizăm performanța rețelei și capacitatea și planificăm recuperarea.",
+    "development": "Dezvoltare software",
+    "developmentBody": "Creăm software la comandă, integrăm API-uri și automatizăm lansările.",
+    "firstName": "Prenume",
+    "lastName": "Nume",
+    "email": "E-mail",
+    "company": "Companie",
+    "service": "Alege un serviciu",
+    "message": "Mesaj",
+    "send": "Trimite mesajul",
+    "appLanguages": "Limbile aplicației"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Găsește dispozitive Bluetooth din apropiere.",
+      "how": "Alege dispozitivul și compară semnalul după câțiva pași."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Estimează distanțe cu camera.",
+      "how": "Marchează puncte în ARCore. În modul Lite calibrează în același plan. Verifică dimensiunile importante cu rigla."
+    },
+    "flight-beacon": {
+      "summary": "Urmărește avioanele de deasupra ta.",
+      "how": "Atinge un avion pe hartă pentru datele disponibile."
+    },
+    "tunowave-radio": {
+      "summary": "Ascultă radio în direct din toată lumea.",
+      "how": "Caută după țară sau gen și setează temporizatorul. Necesită internet."
+    },
+    "clap-finder": {
+      "summary": "Găsește telefonul fluierând sau bătând din palme.",
+      "how": "Activează întâi detectarea și reglează microfonul."
+    },
+    "opendocs": {
+      "summary": "Citește PDF-uri, foi de calcul și documente Office.",
+      "how": "Deschide fișierul și regăsește-l în istoric."
+    },
+    "chef-scan": {
+      "summary": "Transformă fotografia unui preparat în rețetă.",
+      "how": "Verifică măsurile și ingredientele ascunse înainte de salvare."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Explorează sunetele înalte pe o busolă.",
+      "how": "Rotește telefonul și compară vârfurile. Jocul nu confirmă prezența țânțarilor."
+    },
+    "magnetometer": {
+      "summary": "Observă câmpul magnetic.",
+      "how": "Compară valorile și graficul. Senzorul nu detectează toate metalele."
+    },
+    "magnifier-pro": {
+      "summary": "Mărește scrisul mic.",
+      "how": "Reglează mărirea și îngheață imaginea."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Planifică trasee TTC în Toronto.",
+      "how": "Alege stația și verifică anunțurile. Aplicație independentă de TTC și primărie."
+    },
+    "echonote": {
+      "summary": "Înregistrează și rezumă note vocale.",
+      "how": "Transcrie și alege limba. Verifică numele și cifrele."
+    },
+    "spectrum-meter": {
+      "summary": "Compară temperatura de culoare.",
+      "how": "Îndreaptă camera spre aceeași suprafață neutră. Estimarea depinde de cameră."
+    },
+    "course-compass": {
+      "summary": "Verifică direcția cu busola sau GPS.",
+      "how": "Fără senzor de busolă, deplasează-te afară pentru estimarea direcției."
+    },
+    "lunacycle": {
+      "summary": "Ține calendarul menstrual pe telefon.",
+      "how": "Notează datele și simptomele. Predicțiile sunt estimări, iar datele rămân pe telefon."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Urmărește obiceiurile zilnice.",
+      "how": "Bifează sarcinile și compară seriile în calendar."
+    },
+    "timebeacon": {
+      "summary": "Numără zilele până la un eveniment.",
+      "how": "Alege data, culoarea și un memento."
+    },
+    "wifipulse-launcher": {
+      "summary": "Verifică semnalul Wi-Fi, viteza și latența.",
+      "how": "Compară două camere. Viteza Wi-Fi poate diferi de viteza internetului."
+    },
+    "skreela": {
+      "summary": "Fă poze sau înregistrări ale ecranului.",
+      "how": "Alege modul cu butonul flotant și permite captura."
+    },
+    "sweep-pulse": {
+      "summary": "Verifică fișierele și bateria.",
+      "how": "Scanează un dosar și selectează doar fișierele de șters."
+    },
+    "prismmonitor": {
+      "summary": "Monitorizează bateria, procesorul și memoria.",
+      "how": "Compară graficele înainte și după lansarea unei aplicații."
+    },
+    "nimbus-securedns": {
+      "summary": "Alege un serviciu DNS prin HTTPS.",
+      "how": "Criptează cererile DNS. IP-ul public rămâne același."
+    },
+    "currency-converter": {
+      "summary": "Convertește peste 160 de monede.",
+      "how": "Introdu suma. Cursul real poate diferi."
+    },
+    "auralynx": {
+      "summary": "Compară vocea și mișcările.",
+      "how": "Citește o frază și compară tonul și gesturile. Nu determină emoții sau sinceritate."
+    },
+    "sonic-mask-voice": {
+      "summary": "Adaugă efecte la înregistrări sau text.",
+      "how": "Încearcă ecoul sau vocea robotică și salvează rezultatul."
+    },
+    "vibe-deckfuse": {
+      "summary": "Mixează două melodii cu efecte.",
+      "how": "Încarcă două piese și glisează pentru tranziție."
+    },
+    "quickdock-home": {
+      "summary": "Configurează ecranul de pornire cu pictograme mari.",
+      "how": "Alege aplicațiile și dimensiunea textului."
+    },
+    "vibe-edgeaura": {
+      "summary": "Luminează marginile fundalului.",
+      "how": "Alege imaginea și reglează strălucirea."
+    },
+    "vibe-screen": {
+      "summary": "Testează imagini de fundal.",
+      "how": "Verifică previzualizarea pe ecranul de pornire sau blocare."
+    },
+    "vibe-volt": {
+      "summary": "Personalizează ecranul de încărcare.",
+      "how": "Alege tema și compară sesiunile."
+    },
+    "ray-craft": {
+      "summary": "Folosește lanterna sau afișează culori și text.",
+      "how": "Scrie un mesaj scurt sau alege o culoare."
+    },
+    "dinner-spinner": {
+      "summary": "Învârte roata pentru o idee de cină.",
+      "how": "Setează preferințele și verifică ingredientele."
+    },
+    "partynaut": {
+      "summary": "Joacă în grup pe un telefon.",
+      "how": "Adaugă jucători și dă telefonul mai departe după fiecare probă."
+    },
+    "sumfall-10": {
+      "summary": "Elimină blocurile cu suma zece.",
+      "how": "Caută perechi precum 6 și 4."
+    },
+    "memory-card-game": {
+      "summary": "Găsește perechile de cărți.",
+      "how": "Întoarce două cărți și memorează pozițiile."
+    },
+    "coin-flip": {
+      "summary": "Decide aruncând o monedă.",
+      "how": "Atribuie opțiuni și atinge moneda."
+    },
+    "fart-app": {
+      "summary": "Redă un sunet amuzant.",
+      "how": "Reglează volumul și atinge butonul."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Pot găsi o cască acasă?",
+      "answer": "Începe unde ai folosit-o ultima dată. Trebuie să emită BLE. Carcasa închisă sau o conexiune activă poate opri emisia."
+    },
+    "fitness": {
+      "question": "Va apărea brățara sau eticheta mea?",
+      "answer": "Testează de aproape. E nevoie de un semnal BLE compatibil, sigla Bluetooth nu e suficientă."
+    },
+    "off": {
+      "question": "Dacă bateria e descărcată?",
+      "answer": "Fără semnal nu poți scana dispozitivul. Verifică ultima poziție în aplicația producătorului."
+    },
+    "pair": {
+      "question": "Trebuie să asociez dispozitivul?",
+      "answer": "Nu. Activează Bluetooth. Aplicația recepționează fără conectare."
+    },
+    "missing": {
+      "question": "De ce lipsește dispozitivul?",
+      "answer": "Verifică permisiunile, apropie-te și reactivează-l. Bluetooth clasic nu e suficient."
+    },
+    "name": {
+      "question": "Cum identific un dispozitiv fără nume?",
+      "answer": "Apropie-l și îndepărtează-l comparând semnalul și ID-ul. Puterea nu indică proprietarul."
+    },
+    "rssi": {
+      "question": "Ce înseamnă RSSI?",
+      "answer": "Indică puterea semnalului primit. −50 dBm este mai puternic decât −80 dBm."
+    },
+    "distance": {
+      "question": "94 de puncte înseamnă 94 cm?",
+      "answer": "Nu. Scara de 100 indică puterea relativă."
+    },
+    "direction": {
+      "question": "Încotro merg?",
+      "answer": "Fă câțiva pași și oprește-te. Continuă dacă barele rămân mai înalte. Altfel revino."
+    },
+    "fluctuations": {
+      "question": "De ce variază semnalul când stau pe loc?",
+      "answer": "Pereții și corpul afectează recepția. Păstrează unghiul și compară mai multe citiri."
+    },
+    "gps": {
+      "question": "Pot vedea o hartă sau porni soneria?",
+      "answer": "Nu. Aplicația folosește doar semnalul apropiat, fără GPS sau sonerie."
+    },
+    "permissions": {
+      "question": "De ce cere Android permisiuni?",
+      "answer": "De la Android 12 sunt necesare dispozitivele din apropiere. Până la Android 11 se poate cere locația. Aplicația nu citește coordonate GPS."
+    },
+    "background": {
+      "question": "Pot scana în fundal?",
+      "answer": "Scanarea se suspendă. Revino în aplicație pentru a continua."
+    },
+    "saved": {
+      "question": "Pot numi cheile?",
+      "answer": "Apasă creionul. Numele rămâne local. Repetă dacă se schimbă adresa Bluetooth."
+    },
+    "delete": {
+      "question": "Cum șterg numele?",
+      "answer": "Șterge toate numele din setări. Golirea listei elimină doar rezultatele actuale."
+    },
+    "price": {
+      "question": "Trebuie cont sau abonament?",
+      "answer": "Nu. Scanarea, indicatorul și numele sunt gratuite, cu reclame. Vezi politica de confidențialitate."
+    }
+  }
+}

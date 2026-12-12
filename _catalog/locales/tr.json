@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Tümü",
+    "tools": "Araçlar",
+    "daily": "Günlük",
+    "audio": "Ses",
+    "travel": "Seyahat",
+    "style": "Kişiselleştirme",
+    "games": "Oyunlar"
+  },
+  "ui": {
+    "get": "Google Play’de aç",
+    "headline": "Kaybolan Bluetooth<br><em>cihazını bul.</em>",
+    "lead": "Android telefonunda sinyali takip ederek yakındaki kulaklıkları, bileklikleri ve BLE etiketlerini bul.",
+    "explore": "BLE Finder’ı keşfet",
+    "how": "Nasıl çalışır?",
+    "strong": "BLE Finder’da 100 üzerinden 94 puan ve sinyal geçmişi",
+    "find": "Cihaz bulma",
+    "signal": "Sinyali okuma",
+    "settings": "Ayarlar ve gizlilik",
+    "questions": "Sık sorulan sorular",
+    "shots": "Ekran görüntüleri",
+    "close": "Kapat",
+    "prev": "Önceki",
+    "next": "Sonraki",
+    "zoom": "Büyüt",
+    "scan": "Yakını tara",
+    "scanBody": "Bluetooth’u aç, taramaya izin ver ve Start Scan düğmesine dokun.",
+    "gauge": "Göstergeyi izle",
+    "gaugeBody": "Cihazını seç, birkaç adım at ve dur. Çubuklar daha yüksekte kalırsa sinyal güçlenmiştir.",
+    "save": "Ad kaydet",
+    "saveBody": "Kaleme dokun ve “Anahtarlar” gibi kolay tanınan bir ad yaz.",
+    "conditions": "Cihaz açık olmalı ve menzil içinde BLE sinyali yaymalıdır. Kapalı kulaklık kutusu sinyali kesebilir. Gösterge kesin mesafeyi veya GPS konumunu vermez.",
+    "guideTitle": "Yakındaki BLE cihazlarını bulma",
+    "version": "BLE Finder 1.1.4 İngilizce ekranları. Etiketler değişebilir.",
+    "video": "2FR-nsHfqjM",
+    "watch": "İngilizce anlatımı YouTube’da izle",
+    "strength": "Sinyal ne kadar güçlü?",
+    "demo": "Bir RSSI değeri dene. −55 dBm, −75 dBm’den daha yüksek puan verir. Uygulama ölçümlerdeki dalgalanmayı azaltır. Bu örnek tarama yapmadan tek bir değer kullanır.",
+    "sample": "Örnek sinyal",
+    "catalog": "diamond-dave Android uygulamaları",
+    "catalogDesc": "Android araçlarını, radyoları ve oyunları ekran görüntüleri ve kılavuzlarla keşfet.",
+    "search": "Uygulama ara",
+    "browse": "Uygulamaları keşfet",
+    "categories": "Kategoriler",
+    "empty": "Sonuç yok.",
+    "clear": "Aramayı ve filtreleri temizle",
+    "bleTitle": "Android için BLE Finder · Bluetooth cihazlarını bul",
+    "bleDesc": "Kulaklık ve etiket bulmayı, sinyali okumayı ve tarama sorunlarını gidermeyi öğren.",
+    "screen": "ekran",
+    "start": "Başlarken",
+    "all": "Tüm uygulamalar",
+    "privacy": "Gizlilik politikası",
+    "more": "Diğer uygulamalar",
+    "skip": "İçeriğe geç",
+    "apps": "Uygulamalar",
+    "guide": "BLE Finder rehberi",
+    "faq": "SSS",
+    "playGame": "Tarayıcıda oyna",
+    "homeTitle": "TechConsult Pro · BT danışmanlığı ve Android uygulamaları",
+    "hero": "BT danışmanlığı ve<br><em>Android uygulamaları</em>",
+    "intro": "İşletmeler için yazılımlar ve günlük araçlar geliştiriyoruz. Uygulamalarımızı keşfedin veya projenizi konuşalım.",
+    "services": "Hizmetler",
+    "contact": "İletişim",
+    "featured": "Öne çıkan uygulamalar",
+    "about": "Hakkımızda",
+    "bio": "TechConsult Pro 2010’dan beri şirketlerin buluta geçmesine, sistemlerini yenilemesine ve uygulama yayımlamasına yardımcı oluyor. Google Play’de diamond-dave adını kullanıyoruz.",
+    "expertise": "Teknik uzmanlık",
+    "cloud": "Buluta geçiş",
+    "cloudBody": "AWS, Azure veya Google Cloud’a geçişi planlıyor, maliyet ve güvenliği inceliyoruz.",
+    "mobile": "Mobil geliştirme",
+    "mobileBody": "Prototipten yayına kadar iOS ve Android uygulamaları geliştiriyor ve bakımını yapıyoruz.",
+    "digital": "Dijital dönüşüm",
+    "digitalBody": "Tekrarlanan işleri otomatikleştiriyor ve eski sistemleri bağlıyoruz.",
+    "data": "Veri analizi",
+    "dataBody": "Veri ambarları, panolar ve anlık raporlar hazırlıyoruz.",
+    "infrastructure": "Altyapı",
+    "infrastructureBody": "Ağ performansını ve kapasiteyi izliyor, kurtarma planlıyoruz.",
+    "development": "Yazılım geliştirme",
+    "developmentBody": "Özel yazılım geliştiriyor, API entegrasyonu ve sürüm otomasyonu sağlıyoruz.",
+    "firstName": "Ad",
+    "lastName": "Soyad",
+    "email": "E-posta",
+    "company": "Şirket",
+    "service": "Hizmet seçin",
+    "message": "Mesaj",
+    "send": "Mesaj gönder",
+    "appLanguages": "Uygulama dilleri"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Yakındaki Bluetooth cihazlarını bul.",
+      "how": "Cihazını seç ve birkaç adım sonra sinyali karşılaştır."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Kamerayla mesafe tahmin et.",
+      "how": "ARCore ile noktaları işaretle. Lite modunda aynı düzlemde kalibre et. Önemli ölçüleri cetvelle doğrula."
+    },
+    "flight-beacon": {
+      "summary": "Üzerinden geçen uçakları gör.",
+      "how": "Mevcut uçuş bilgileri için haritada bir uçağa dokun."
+    },
+    "tunowave-radio": {
+      "summary": "Dünyadan canlı radyolar dinle.",
+      "how": "Ülke veya türe göre ara ve uyku zamanlayıcısını ayarla. İnternet gerekir."
+    },
+    "clap-finder": {
+      "summary": "Alkış veya ıslıkla telefonu bul.",
+      "how": "Algılamayı önceden aç ve mikrofon hassasiyetini ayarla."
+    },
+    "opendocs": {
+      "summary": "PDF, tablo ve Office belgelerini oku.",
+      "how": "Dosya aç ve son kullanılanlardan tekrar eriş."
+    },
+    "chef-scan": {
+      "summary": "Yemek fotoğrafını tarife dönüştür.",
+      "how": "Kaydetmeden önce miktarları ve görünmeyen malzemeleri kontrol et."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Tiz sesleri pusulada incele.",
+      "how": "Telefonu çevir ve zirveleri karşılaştır. Eğlence amaçlıdır, sivrisinek varlığını doğrulamaz."
+    },
+    "magnetometer": {
+      "summary": "Manyetik alanı izle.",
+      "how": "Ölçümü grafikle karşılaştır. Sensör tüm metalleri algılamaz."
+    },
+    "magnifier-pro": {
+      "summary": "Küçük yazıları büyüt.",
+      "how": "Yakınlaştır ve görüntüyü dondur."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Toronto’da TTC yolculuğu planla.",
+      "how": "Durak seç ve duyurulara bak. Uygulama TTC ve belediyeden bağımsızdır."
+    },
+    "echonote": {
+      "summary": "Sesli notları kaydet ve özetle.",
+      "how": "Metne dönüştür ve dil seç. İsimleri ve sayıları kontrol et."
+    },
+    "spectrum-meter": {
+      "summary": "Işıkların renk sıcaklığını karşılaştır.",
+      "how": "Aynı nötr yüzeye odaklan. Tahmin kameraya bağlıdır."
+    },
+    "course-compass": {
+      "summary": "Pusula veya GPS ile yönünü bul.",
+      "how": "Pusula yoksa yön tahmini için açık havada hareket et."
+    },
+    "lunacycle": {
+      "summary": "Adet döngünü telefonda takip et.",
+      "how": "Tarih ve belirtileri kaydet. Öngörüler tahminidir, kayıtlar telefonda kalır."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Günlük alışkanlıklarını izle.",
+      "how": "Tamamlananları işaretle ve takvimde serileri karşılaştır."
+    },
+    "timebeacon": {
+      "summary": "Etkinliğe kalan günleri say.",
+      "how": "Tarih, renk ve hatırlatıcı seç."
+    },
+    "wifipulse-launcher": {
+      "summary": "Wi-Fi sinyali, hız ve gecikmeyi ölç.",
+      "how": "İki odayı karşılaştır. İnternet ve Wi-Fi hızları farklı olabilir."
+    },
+    "skreela": {
+      "summary": "Ekran görüntüsü veya videosu al.",
+      "how": "Yüzen düğmeyle modu seç ve kayda izin ver."
+    },
+    "sweep-pulse": {
+      "summary": "Dosyaları ve pili incele.",
+      "how": "Klasörü tara ve yalnızca silmek istediğin dosyaları seç."
+    },
+    "prismmonitor": {
+      "summary": "Pil, işlemci ve belleği izle.",
+      "how": "Uygulama açmadan önce ve sonra grafikleri karşılaştır."
+    },
+    "nimbus-securedns": {
+      "summary": "HTTPS üzerinden DNS kullan.",
+      "how": "DNS sorgularını şifrele. Genel IP adresin değişmez."
+    },
+    "currency-converter": {
+      "summary": "160’tan fazla para birimini dönüştür.",
+      "how": "Tutarı gir. Gerçek kur farklı olabilir."
+    },
+    "auralynx": {
+      "summary": "Sesi ve hareketi karşılaştır.",
+      "how": "Bir cümle oku ve ses perdesiyle el hareketini incele. Duygu veya doğruluk tespiti yapmaz."
+    },
+    "sonic-mask-voice": {
+      "summary": "Ses kaydına veya metne efekt ekle.",
+      "how": "Yankı veya robot sesini dene ve sonucu kaydet."
+    },
+    "vibe-deckfuse": {
+      "summary": "İki parçayı efektlerle karıştır.",
+      "how": "Her kanala bir parça yükle ve geçiş sürgüsünü kaydır."
+    },
+    "quickdock-home": {
+      "summary": "Büyük simgelerle ana ekran oluştur.",
+      "how": "Uygulama seç ve yazı boyutunu ayarla."
+    },
+    "vibe-edgeaura": {
+      "summary": "Duvar kâğıdının kenarlarını aydınlat.",
+      "how": "Resim seç ve parıltıyı ayarla."
+    },
+    "vibe-screen": {
+      "summary": "Duvar kâğıtlarını önizle.",
+      "how": "Ana ekran veya kilit ekranına uygulamadan önce kontrol et."
+    },
+    "vibe-volt": {
+      "summary": "Şarj ekranını kişiselleştir.",
+      "how": "Tema seç ve şarj oturumlarını karşılaştır."
+    },
+    "ray-craft": {
+      "summary": "Feneri kullan veya renk ve metin göster.",
+      "how": "Kısa mesaj yaz ya da tek renk seç."
+    },
+    "dinner-spinner": {
+      "summary": "Akşam yemeği için çarkı çevir.",
+      "how": "Tercihlerini belirle ve tarifin malzemelerine bak."
+    },
+    "partynaut": {
+      "summary": "Tek telefonda grup oyunları oyna.",
+      "how": "Oyuncuları ekle ve her turda telefonu devret."
+    },
+    "sumfall-10": {
+      "summary": "Toplamı on eden blokları kaldır.",
+      "how": "6 ve 4 gibi çiftler ara."
+    },
+    "memory-card-game": {
+      "summary": "Eşleşen kartları bul.",
+      "how": "İki kart aç ve yerlerini hatırla."
+    },
+    "coin-flip": {
+      "summary": "Yazı tura ile karar ver.",
+      "how": "İki yüz için seçenek belirle ve paraya dokun."
+    },
+    "fart-app": {
+      "summary": "Komik bir ses çal.",
+      "how": "Medya sesini ayarla ve düğmeye dokun."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Evde tek kulaklığı bulabilir miyim?",
+      "answer": "Son kullandığın yerden başla. BLE sinyali yayması gerekir. Kapalı kutu veya başka bir bağlantı yayını durdurabilir."
+    },
+    "fitness": {
+      "question": "Bilekliğim veya etiketim görünür mü?",
+      "answer": "Yakından dene. Uyumlu BLE sinyali gerekir, Bluetooth logosu tek başına yetmez."
+    },
+    "off": {
+      "question": "Pil bittiyse ne olur?",
+      "answer": "Sinyal yoksa tarama işe yaramaz. Üreticinin uygulamasında son konuma bak."
+    },
+    "pair": {
+      "question": "Eşleştirmem gerekir mi?",
+      "answer": "Hayır. Bluetooth’u aç. Uygulama bağlanmadan sinyali dinler."
+    },
+    "missing": {
+      "question": "Cihaz neden görünmüyor?",
+      "answer": "İzinleri kontrol et, yaklaş ve cihazı uyandır. Klasik Bluetooth tek başına yetmez."
+    },
+    "name": {
+      "question": "İsimsiz cihazı nasıl tanırım?",
+      "answer": "Yaklaştırıp uzaklaştırarak kimlik ve sinyali karşılaştır. Güç tek başına sahibini göstermez."
+    },
+    "rssi": {
+      "question": "RSSI nedir?",
+      "answer": "Alınan sinyalin gücüdür. −50 dBm, −80 dBm’den güçlüdür."
+    },
+    "distance": {
+      "question": "94 puan 94 cm mi demek?",
+      "answer": "Hayır. 100 üzerinden puan göreli gücü gösterir."
+    },
+    "direction": {
+      "question": "Hangi yöne gitmeliyim?",
+      "answer": "Birkaç adım at ve dur. Çubuklar yüksek kalırsa devam et, düşerse geri dön."
+    },
+    "fluctuations": {
+      "question": "Dururken sinyal neden değişiyor?",
+      "answer": "Duvarlar ve bedenin sinyali etkiler. Açıyı koru ve birkaç ölçümü karşılaştır."
+    },
+    "gps": {
+      "question": "Harita veya sesle bulabilir miyim?",
+      "answer": "Hayır. GPS haritası veya zil yoktur. Yalnızca menzildeki sinyaller algılanır."
+    },
+    "permissions": {
+      "question": "Android neden izin istiyor?",
+      "answer": "Android 12 ve sonrasında yakındaki cihazlar izni gerekir. Android 11 ve öncesinde konum istenebilir. Uygulama GPS koordinatlarını okumaz."
+    },
+    "background": {
+      "question": "Arka planda tarayabilir miyim?",
+      "answer": "Tarama duraklar. Devam etmek için uygulamaya dön."
+    },
+    "saved": {
+      "question": "Anahtarlarıma ad verebilir miyim?",
+      "answer": "Kaleme dokun. Ad bu telefonda kalır. Bluetooth adresi değişirse tekrarla."
+    },
+    "delete": {
+      "question": "Adları nasıl silerim?",
+      "answer": "Ayarlardan tüm adları sil. Listeyi temizlemek yalnızca mevcut sonuçları kaldırır."
+    },
+    "price": {
+      "question": "Hesap veya abonelik gerekiyor mu?",
+      "answer": "Hayır. Tarama, gösterge ve adlar reklamlarla ücretsizdir. Gizlilik politikasına bak."
+    }
+  }
+}

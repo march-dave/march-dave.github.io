@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Semua",
+    "tools": "Alat",
+    "daily": "Harian",
+    "audio": "Audio",
+    "travel": "Perjalanan",
+    "style": "Personalisasi",
+    "games": "Gim"
+  },
+  "ui": {
+    "get": "Buka Google Play",
+    "headline": "Temukan kembali<br><em>perangkat Bluetooth.</em>",
+    "lead": "Ikuti kekuatan sinyal di Android untuk mencari earbud, gelang, dan tag BLE di sekitar Anda.",
+    "explore": "Jelajahi BLE Finder",
+    "how": "Cara kerja",
+    "strong": "Sinyal 94 dari 100 dan riwayat BLE Finder",
+    "find": "Mencari perangkat",
+    "signal": "Membaca sinyal",
+    "settings": "Setelan dan privasi",
+    "questions": "Pertanyaan umum",
+    "shots": "Tangkapan layar",
+    "close": "Tutup",
+    "prev": "Sebelumnya",
+    "next": "Berikutnya",
+    "zoom": "Perbesar",
+    "scan": "Pindai sekitar",
+    "scanBody": "Aktifkan Bluetooth, izinkan pemindaian, lalu ketuk Start Scan.",
+    "gauge": "Pantau indikator",
+    "gaugeBody": "Pilih perangkat, melangkah sebentar lalu berhenti. Batang yang tetap lebih tinggi menandakan sinyal menguat.",
+    "save": "Simpan nama",
+    "saveBody": "Ketuk ikon pensil dan beri nama yang mudah dikenali, misalnya “Kunci”.",
+    "conditions": "Perangkat harus menyala dan memancarkan BLE dalam jangkauan. Wadah earbud tertutup dapat menghentikan sinyal. Indikator tidak menunjukkan jarak pasti atau lokasi GPS.",
+    "guideTitle": "Cara menemukan perangkat BLE terdekat",
+    "version": "Tampilan BLE Finder 1.1.4 dalam bahasa Inggris. Teks dapat berbeda.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Tonton panduan bahasa Inggris di YouTube",
+    "strength": "Seberapa kuat sinyalnya?",
+    "demo": "Coba nilai RSSI. −55 dBm menghasilkan skor lebih tinggi daripada −75 dBm. Aplikasi memperhalus beberapa pembacaan. Demo ini memakai satu nilai tanpa memindai perangkat.",
+    "sample": "Contoh sinyal",
+    "catalog": "Aplikasi Android dari diamond-dave",
+    "catalogDesc": "Jelajahi alat, radio, dan gim Android beserta gambar dan panduannya.",
+    "search": "Cari aplikasi",
+    "browse": "Jelajahi aplikasi",
+    "categories": "Kategori",
+    "empty": "Tidak ada hasil.",
+    "clear": "Hapus pencarian dan filter",
+    "bleTitle": "BLE Finder untuk Android · Cari perangkat Bluetooth",
+    "bleDesc": "Pelajari cara menemukan earbud dan tag, membaca sinyal, serta mengatasi kendala pemindaian.",
+    "screen": "layar",
+    "start": "Mulai menggunakan",
+    "all": "Semua aplikasi",
+    "privacy": "Kebijakan privasi",
+    "more": "Aplikasi lain",
+    "skip": "Lewati ke konten",
+    "apps": "Aplikasi",
+    "guide": "Panduan BLE Finder",
+    "faq": "Tanya jawab",
+    "playGame": "Main di peramban",
+    "homeTitle": "TechConsult Pro · Konsultasi TI dan aplikasi Android",
+    "hero": "Konsultasi TI dan<br><em>aplikasi Android.</em>",
+    "intro": "Kami membuat perangkat lunak bisnis dan alat sehari-hari. Jelajahi aplikasi atau diskusikan proyek Anda.",
+    "services": "Layanan",
+    "contact": "Kontak",
+    "featured": "Aplikasi pilihan",
+    "about": "Tentang kami",
+    "bio": "Sejak 2010 TechConsult Pro membantu bisnis beralih ke cloud, memperbarui sistem, dan meluncurkan aplikasi. Kami menerbitkan aplikasi di Google Play dengan nama diamond-dave.",
+    "expertise": "Keahlian teknis",
+    "cloud": "Migrasi cloud",
+    "cloudBody": "Rencanakan migrasi ke AWS, Azure, atau Google Cloud serta tinjau biaya dan keamanan.",
+    "mobile": "Aplikasi seluler",
+    "mobileBody": "Buat dan rawat aplikasi iOS dan Android dari prototipe hingga rilis.",
+    "digital": "Transformasi digital",
+    "digitalBody": "Otomatiskan tugas berulang dan hubungkan sistem lama.",
+    "data": "Analisis data",
+    "dataBody": "Bangun gudang data, dasbor, dan laporan waktu nyata.",
+    "infrastructure": "Infrastruktur",
+    "infrastructureBody": "Pantau kinerja jaringan dan kapasitas serta rencanakan pemulihan.",
+    "development": "Pengembangan perangkat lunak",
+    "developmentBody": "Buat solusi khusus, integrasikan API, dan otomatisasi rilis.",
+    "firstName": "Nama depan",
+    "lastName": "Nama belakang",
+    "email": "Email",
+    "company": "Perusahaan",
+    "service": "Pilih layanan",
+    "message": "Pesan",
+    "send": "Kirim pesan",
+    "appLanguages": "Bahasa aplikasi"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Cari perangkat Bluetooth di sekitar.",
+      "how": "Pilih perangkat dan bandingkan sinyal setelah beberapa langkah."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Perkirakan jarak dengan kamera.",
+      "how": "Tandai titik dengan ARCore. Dalam mode Lite, kalibrasikan pada bidang yang sama. Periksa ukuran penting dengan penggaris."
+    },
+    "flight-beacon": {
+      "summary": "Lihat pesawat di atas Anda.",
+      "how": "Ketuk pesawat di peta untuk melihat data yang tersedia."
+    },
+    "tunowave-radio": {
+      "summary": "Dengarkan radio langsung dari seluruh dunia.",
+      "how": "Cari menurut negara atau genre dan atur pewaktu tidur. Perlu internet."
+    },
+    "clap-finder": {
+      "summary": "Cari ponsel dengan tepuk tangan atau siulan.",
+      "how": "Aktifkan deteksi terlebih dahulu dan atur sensitivitas mikrofon."
+    },
+    "opendocs": {
+      "summary": "Baca PDF, lembar kerja, dan dokumen Office.",
+      "how": "Buka berkas lalu temukan lagi di riwayat."
+    },
+    "chef-scan": {
+      "summary": "Ubah foto makanan menjadi resep.",
+      "how": "Periksa takaran dan bahan yang tidak terlihat sebelum menyimpan."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Amati suara frekuensi tinggi pada kompas.",
+      "how": "Putar ponsel dan bandingkan puncak. Hiburan ini tidak memastikan keberadaan nyamuk."
+    },
+    "magnetometer": {
+      "summary": "Pantau perubahan medan magnet.",
+      "how": "Bandingkan bacaan dan grafik. Sensor tidak mendeteksi semua logam."
+    },
+    "magnifier-pro": {
+      "summary": "Perbesar tulisan kecil.",
+      "how": "Atur perbesaran dan bekukan gambar."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Rencanakan perjalanan TTC di Toronto.",
+      "how": "Pilih halte dan periksa pengumuman. Aplikasi independen dari TTC dan pemerintah kota."
+    },
+    "echonote": {
+      "summary": "Rekam dan rangkum catatan suara.",
+      "how": "Transkripsikan lalu pilih bahasa. Periksa nama dan angka."
+    },
+    "spectrum-meter": {
+      "summary": "Bandingkan suhu warna cahaya.",
+      "how": "Bidik permukaan netral yang sama. Perkiraan bergantung pada kamera."
+    },
+    "course-compass": {
+      "summary": "Periksa arah dengan kompas atau GPS.",
+      "how": "Tanpa sensor kompas, bergeraklah di luar ruangan untuk memperkirakan arah."
+    },
+    "lunacycle": {
+      "summary": "Catat siklus haid di ponsel.",
+      "how": "Masukkan tanggal dan gejala. Prediksi berupa perkiraan dan catatan tetap di perangkat."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Pantau kebiasaan harian.",
+      "how": "Tandai kegiatan selesai dan lihat rentetan hari di kalender."
+    },
+    "timebeacon": {
+      "summary": "Hitung mundur menuju acara.",
+      "how": "Pilih tanggal, warna, dan pengingat."
+    },
+    "wifipulse-launcher": {
+      "summary": "Cek sinyal, kecepatan, dan latensi Wi-Fi.",
+      "how": "Bandingkan dua ruangan. Kecepatan Wi-Fi dan internet bisa berbeda."
+    },
+    "skreela": {
+      "summary": "Ambil gambar atau rekam layar.",
+      "how": "Pilih mode lewat tombol melayang dan berikan izin."
+    },
+    "sweep-pulse": {
+      "summary": "Periksa berkas dan baterai.",
+      "how": "Pindai folder dan pilih hanya berkas yang ingin dihapus."
+    },
+    "prismmonitor": {
+      "summary": "Pantau baterai, CPU, dan memori.",
+      "how": "Bandingkan grafik sebelum dan sesudah membuka aplikasi."
+    },
+    "nimbus-securedns": {
+      "summary": "Pilih penyedia DNS melalui HTTPS.",
+      "how": "Aktifkan enkripsi kueri DNS. IP publik tetap sama."
+    },
+    "currency-converter": {
+      "summary": "Konversi lebih dari 160 mata uang.",
+      "how": "Masukkan jumlah. Kurs transaksi bisa berbeda."
+    },
+    "auralynx": {
+      "summary": "Bandingkan suara dan gerakan.",
+      "how": "Baca kalimat dan bandingkan nada serta gerak tangan. Hasil tidak menentukan emosi atau kejujuran."
+    },
+    "sonic-mask-voice": {
+      "summary": "Tambahkan efek suara pada rekaman atau teks.",
+      "how": "Coba gema atau suara robot lalu simpan."
+    },
+    "vibe-deckfuse": {
+      "summary": "Campur dua lagu dengan efek.",
+      "how": "Muat satu lagu di tiap dek lalu geser crossfader."
+    },
+    "quickdock-home": {
+      "summary": "Buat layar utama dengan ikon besar.",
+      "how": "Pilih aplikasi dan atur ukuran teks."
+    },
+    "vibe-edgeaura": {
+      "summary": "Terangi tepi wallpaper.",
+      "how": "Pilih gambar dan sesuaikan cahaya."
+    },
+    "vibe-screen": {
+      "summary": "Pratinjau wallpaper.",
+      "how": "Periksa tampilan layar utama atau layar kunci."
+    },
+    "vibe-volt": {
+      "summary": "Sesuaikan layar pengisian daya.",
+      "how": "Pilih tema dan bandingkan sesi terakhir."
+    },
+    "ray-craft": {
+      "summary": "Gunakan senter atau tampilkan warna dan teks.",
+      "how": "Masukkan pesan singkat atau pilih satu warna."
+    },
+    "dinner-spinner": {
+      "summary": "Putar roda untuk memilih makan malam.",
+      "how": "Atur selera dan periksa bahan resep."
+    },
+    "partynaut": {
+      "summary": "Bermain bersama di satu ponsel.",
+      "how": "Tambahkan pemain dan bergantian menyelesaikan tantangan."
+    },
+    "sumfall-10": {
+      "summary": "Hapus blok yang berjumlah sepuluh.",
+      "how": "Cari pasangan seperti 6 dan 4."
+    },
+    "memory-card-game": {
+      "summary": "Temukan pasangan kartu.",
+      "how": "Balik dua kartu dan ingat posisinya."
+    },
+    "coin-flip": {
+      "summary": "Tentukan pilihan dengan koin.",
+      "how": "Tetapkan pilihan tiap sisi lalu ketuk koin."
+    },
+    "fart-app": {
+      "summary": "Putar suara lucu.",
+      "how": "Atur volume media lalu ketuk tombol."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Bisakah saya menemukan earbud di rumah?",
+      "answer": "Mulai dari lokasi pemakaian terakhir. Earbud harus memancarkan BLE. Wadah tertutup atau koneksi aktif bisa menghentikannya."
+    },
+    "fitness": {
+      "question": "Apakah gelang atau tag saya akan muncul?",
+      "answer": "Uji dari dekat. Perlu sinyal BLE yang cocok, logo Bluetooth saja tidak menjamin."
+    },
+    "off": {
+      "question": "Bagaimana jika baterai habis?",
+      "answer": "Tanpa sinyal, pemindaian tidak bisa menemukannya. Periksa lokasi terakhir di aplikasi produsen."
+    },
+    "pair": {
+      "question": "Perlu memasangkan perangkat?",
+      "answer": "Tidak. Aktifkan Bluetooth. Aplikasi menerima sinyal tanpa tersambung."
+    },
+    "missing": {
+      "question": "Mengapa perangkat tidak muncul?",
+      "answer": "Periksa izin, mendekat, dan bangunkan perangkat. Bluetooth klasik saja tidak cukup."
+    },
+    "name": {
+      "question": "Bagaimana mengenali perangkat tanpa nama?",
+      "answer": "Dekatkan dan jauhkan perangkat sambil membandingkan ID dan sinyal. Kekuatan sinyal tidak menunjukkan pemilik."
+    },
+    "rssi": {
+      "question": "Apa itu RSSI?",
+      "answer": "Indikator kekuatan sinyal yang diterima. −50 dBm lebih kuat daripada −80 dBm."
+    },
+    "distance": {
+      "question": "Apakah 94 berarti 94 cm?",
+      "answer": "Tidak. Skala 100 menunjukkan kekuatan relatif."
+    },
+    "direction": {
+      "question": "Ke arah mana saya berjalan?",
+      "answer": "Melangkah lalu berhenti. Jika batang tetap lebih tinggi, lanjutkan. Jika turun, kembali dan coba arah lain."
+    },
+    "fluctuations": {
+      "question": "Mengapa sinyal berubah saat diam?",
+      "answer": "Dinding dan tubuh memengaruhi penerimaan. Pertahankan sudut dan bandingkan beberapa bacaan."
+    },
+    "gps": {
+      "question": "Bisa melihat peta atau membunyikan perangkat?",
+      "answer": "Tidak. Hanya sinyal sekitar yang terdeteksi, tanpa GPS atau dering."
+    },
+    "permissions": {
+      "question": "Mengapa Android meminta izin?",
+      "answer": "Android 12 ke atas memerlukan izin perangkat sekitar. Hingga Android 11, izin lokasi mungkin diperlukan. Aplikasi tidak membaca koordinat GPS."
+    },
+    "background": {
+      "question": "Bisakah pemindaian berjalan di latar belakang?",
+      "answer": "Pemindaian dijeda. Buka kembali aplikasi untuk melanjutkan."
+    },
+    "saved": {
+      "question": "Bisakah saya menamai kunci?",
+      "answer": "Ketuk pensil. Nama disimpan di ponsel ini. Ulangi jika alamat Bluetooth berubah."
+    },
+    "delete": {
+      "question": "Bagaimana menghapus nama?",
+      "answer": "Hapus semua nama di setelan. Mengosongkan daftar hanya menghapus hasil terkini."
+    },
+    "price": {
+      "question": "Perlu akun atau langganan?",
+      "answer": "Tidak. Pemindaian, indikator, dan nama gratis dengan iklan. Lihat kebijakan privasi."
+    }
+  }
+}

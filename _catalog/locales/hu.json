@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Mind",
+    "tools": "Eszközök",
+    "daily": "Mindennapok",
+    "audio": "Hang",
+    "travel": "Utazás",
+    "style": "Személyre szabás",
+    "games": "Játékok"
+  },
+  "ui": {
+    "get": "Megnyitás a Google Playen",
+    "headline": "Keresd meg a<br><em>Bluetooth-eszközöd!</em>",
+    "lead": "Kövesd a jelet Androidon, hogy megtaláld a közeli fülhallgatót, karkötőt vagy BLE-jeladót.",
+    "explore": "A BLE Finder bemutatása",
+    "how": "Használat",
+    "strong": "A BLE Finder 94 pontot mutat a 100-ból és a korábbi értékeket",
+    "find": "Eszközkeresés",
+    "signal": "A jel értelmezése",
+    "settings": "Beállítások és adatvédelem",
+    "questions": "Gyakori kérdések",
+    "shots": "Képernyőképek",
+    "close": "Bezárás",
+    "prev": "Előző",
+    "next": "Következő",
+    "zoom": "Nagyítás",
+    "scan": "Keresés a közelben",
+    "scanBody": "Kapcsold be a Bluetooth-t, engedélyezd a keresést és nyomd meg a Start Scan gombot.",
+    "gauge": "Figyeld a jelzőt",
+    "gaugeBody": "Válaszd ki az eszközt, lépj párat, majd állj meg. A tartósan magasabb oszlopok erősebb jelet mutatnak.",
+    "save": "Név mentése",
+    "saveBody": "Koppints a ceruzára és adj meg egy nevet, például „Kulcs”.",
+    "conditions": "A bekapcsolt eszköznek hatótávon belül BLE-jelet kell adnia. A zárt tok megszakíthatja a jelet. A kijelző nem mutat pontos távolságot vagy GPS-helyzetet.",
+    "guideTitle": "Közeli BLE-eszköz keresése",
+    "version": "A BLE Finder 1.1.4 angol képernyői. A feliratok eltérhetnek.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Angol útmutató a YouTube-on",
+    "strength": "Milyen erős a jel?",
+    "demo": "Próbálj ki egy RSSI-értéket. −55 dBm több pontot ér, mint −75 dBm. Az alkalmazás simítja a méréseket. A példa egy értékkel dolgozik, eszközkeresés nélkül.",
+    "sample": "Mintajel",
+    "catalog": "A diamond-dave Android-alkalmazásai",
+    "catalogDesc": "Fedezd fel az eszközöket, rádiót és játékokat képekkel és útmutatókkal.",
+    "search": "Alkalmazás keresése",
+    "browse": "Alkalmazások",
+    "categories": "Kategóriák",
+    "empty": "Nincs találat.",
+    "clear": "Keresés és szűrők törlése",
+    "bleTitle": "BLE Finder Androidra · Bluetooth-eszköz keresése",
+    "bleDesc": "Fülhallgatók és jeladók keresése, a jelerősség értelmezése és a keresési hibák megoldása.",
+    "screen": "képernyő",
+    "start": "Első lépések",
+    "all": "Összes alkalmazás",
+    "privacy": "Adatvédelmi tájékoztató",
+    "more": "További alkalmazások",
+    "skip": "Ugrás a tartalomra",
+    "apps": "Appok",
+    "guide": "BLE Finder útmutató",
+    "faq": "GYIK",
+    "playGame": "Játék böngészőben",
+    "homeTitle": "TechConsult Pro · IT-tanácsadás és Android-alkalmazások",
+    "hero": "IT-tanácsadás és<br><em>Android-appok.</em>",
+    "intro": "Üzleti szoftvereket és mindennapi eszközöket készítünk. Nézd meg alkalmazásainkat, vagy mesélj a tervedről.",
+    "services": "Szolgáltatások",
+    "contact": "Kapcsolat",
+    "featured": "Kiemelt alkalmazások",
+    "about": "Rólunk",
+    "bio": "A TechConsult Pro 2010 óta segíti a cégek felhőbe költözését, rendszereik korszerűsítését és alkalmazásaik kiadását. A Google Playen diamond-dave néven szerepelünk.",
+    "expertise": "Szakterületek",
+    "cloud": "Felhőbe költözés",
+    "cloudBody": "AWS, Azure vagy Google Cloud migráció tervezése, költségek és biztonság ellenőrzése.",
+    "mobile": "Mobilfejlesztés",
+    "mobileBody": "iOS- és Android-appok készítése és karbantartása a prototípustól a kiadásig.",
+    "digital": "Digitalizáció",
+    "digitalBody": "Ismétlődő feladatok automatizálása és régi rendszerek összekapcsolása.",
+    "data": "Adatelemzés",
+    "dataBody": "Adattárházak, irányítópultok és valós idejű jelentések készítése.",
+    "infrastructure": "Infrastruktúra",
+    "infrastructureBody": "Hálózati teljesítmény és kapacitás figyelése, helyreállítás tervezése.",
+    "development": "Szoftverfejlesztés",
+    "developmentBody": "Egyedi szoftverek, API-integráció és automatizált kiadások.",
+    "firstName": "Keresztnév",
+    "lastName": "Vezetéknév",
+    "email": "E-mail",
+    "company": "Cég",
+    "service": "Szolgáltatás választása",
+    "message": "Üzenet",
+    "send": "Üzenet küldése",
+    "appLanguages": "Az alkalmazás nyelvei"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Közeli Bluetooth-eszközök keresése.",
+      "how": "Válaszd ki az eszközt és pár lépés után hasonlítsd össze a jelet."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Távolságbecslés kamerával.",
+      "how": "Jelölj pontokat az ARCore segítségével. Lite módban azonos síkon kalibrálj. A fontos méreteket ellenőrizd vonalzóval."
+    },
+    "flight-beacon": {
+      "summary": "Nézd meg, milyen gépek repülnek feletted.",
+      "how": "Koppints a gépre az elérhető adatokért."
+    },
+    "tunowave-radio": {
+      "summary": "Élő rádió a világ minden tájáról.",
+      "how": "Keress ország vagy műfaj szerint, állíts be időzítőt. Internet szükséges."
+    },
+    "clap-finder": {
+      "summary": "Telefonkeresés tapssal vagy füttyszóval.",
+      "how": "Előre kapcsold be az érzékelést és állítsd be a mikrofont."
+    },
+    "opendocs": {
+      "summary": "PDF-ek, táblázatok és Office-fájlok olvasása.",
+      "how": "Nyiss meg egy fájlt, majd keresd az előzményekben."
+    },
+    "chef-scan": {
+      "summary": "Ételképből szerkeszthető recept.",
+      "how": "Mentés előtt ellenőrizd a mennyiségeket és a nem látható összetevőket."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Magas hangok vizsgálata iránytűn.",
+      "how": "Forgasd a telefont és figyeld a csúcsokat. A játék nem igazolja szúnyog jelenlétét."
+    },
+    "magnetometer": {
+      "summary": "Mágneses tér követése.",
+      "how": "Hasonlítsd össze a mérést a grafikonnal. Nem minden fém érzékelhető."
+    },
+    "magnifier-pro": {
+      "summary": "Apró betűk nagyítása.",
+      "how": "Nagyíts és rögzítsd a képet."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Útvonaltervezés a torontói TTC hálózatán.",
+      "how": "Ellenőrizd a megállót és a híreket. A TTC-től és a várostól független app."
+    },
+    "echonote": {
+      "summary": "Hangjegyzetek rögzítése és összefoglalása.",
+      "how": "Átírás után válassz nyelvet. Ellenőrizd a neveket és számokat."
+    },
+    "spectrum-meter": {
+      "summary": "Színhőmérsékletek összevetése.",
+      "how": "Ugyanazt a semleges felületet célozd meg. A becslés kamerafüggő."
+    },
+    "course-compass": {
+      "summary": "Irány meghatározása iránytűvel vagy GPS-szel.",
+      "how": "Iránytű nélkül mozogj a szabadban a becsléshez."
+    },
+    "lunacycle": {
+      "summary": "Ciklusnaptár a telefonon.",
+      "how": "Jegyezd fel a dátumokat és tüneteket. Az előrejelzés becslés, a napló helyben marad."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Napi szokások követése.",
+      "how": "Jelöld a teljesítést és nézd meg a sorozatokat a naptárban."
+    },
+    "timebeacon": {
+      "summary": "Visszaszámlálás eseményekig.",
+      "how": "Adj meg dátumot, színt és emlékeztetőt."
+    },
+    "wifipulse-launcher": {
+      "summary": "Wi-Fi-jel, sebesség és késleltetés mérése.",
+      "how": "Hasonlíts össze két szobát. Az internet és a Wi-Fi sebessége eltérhet."
+    },
+    "skreela": {
+      "summary": "Képernyőképek és videók készítése.",
+      "how": "Válassz módot a lebegő gombbal és engedélyezd a felvételt."
+    },
+    "sweep-pulse": {
+      "summary": "Fájlok és akkumulátor ellenőrzése.",
+      "how": "Vizsgálj át egy mappát és csak a törlendő fájlokat jelöld ki."
+    },
+    "prismmonitor": {
+      "summary": "Akkumulátor, processzor és memória figyelése.",
+      "how": "Hasonlítsd össze a grafikonokat egy app indítása előtt és után."
+    },
+    "nimbus-securedns": {
+      "summary": "DNS használata HTTPS-en át.",
+      "how": "Titkosítsd a DNS-kéréseket. A nyilvános IP-címed nem változik."
+    },
+    "currency-converter": {
+      "summary": "Több mint 160 pénznem átváltása.",
+      "how": "Írd be az összeget. A tényleges árfolyam eltérhet."
+    },
+    "auralynx": {
+      "summary": "Hang és mozgás összevetése.",
+      "how": "Olvass fel egy mondatot és figyeld a hangmagasságot és a mozdulatokat. Nem állapít meg érzelmeket vagy őszinteséget."
+    },
+    "sonic-mask-voice": {
+      "summary": "Hangeffektek felvételhez vagy szöveghez.",
+      "how": "Próbáld ki a visszhangot vagy a robothangot és mentsd el."
+    },
+    "vibe-deckfuse": {
+      "summary": "Két szám keverése effektekkel.",
+      "how": "Tölts be két számot és mozgasd az átúsztató csúszkát."
+    },
+    "quickdock-home": {
+      "summary": "Nagy csempés kezdőképernyő.",
+      "how": "Válassz appokat és betűméretet."
+    },
+    "vibe-edgeaura": {
+      "summary": "Világító háttérképszélek.",
+      "how": "Válassz képet és állítsd be a fényt."
+    },
+    "vibe-screen": {
+      "summary": "Háttérképek kipróbálása.",
+      "how": "Nézd meg az előnézetet a kezdőképernyőn vagy a zárolási képernyőn."
+    },
+    "vibe-volt": {
+      "summary": "Töltési képernyő testreszabása.",
+      "how": "Válassz témát és hasonlítsd össze a töltéseket."
+    },
+    "ray-craft": {
+      "summary": "Zseblámpa, színek és szöveg.",
+      "how": "Írj rövid üzenetet vagy válassz színt."
+    },
+    "dinner-spinner": {
+      "summary": "Vacsoraötlet a szerencsekerékről.",
+      "how": "Add meg az ízlésedet és nézd át a hozzávalókat."
+    },
+    "partynaut": {
+      "summary": "Társasjátékok egy telefonon.",
+      "how": "Adj hozzá játékosokat és add tovább a telefont."
+    },
+    "sumfall-10": {
+      "summary": "Tízet kiadó blokkok eltüntetése.",
+      "how": "Keress párokat, például 6 és 4."
+    },
+    "memory-card-game": {
+      "summary": "Keresd a párokat.",
+      "how": "Fordíts fel két kártyát és jegyezd meg a helyüket."
+    },
+    "coin-flip": {
+      "summary": "Dönts pénzfeldobással.",
+      "how": "Rendelj egy választást mindkét oldalhoz és koppints az érmére."
+    },
+    "fart-app": {
+      "summary": "Vicces hang lejátszása.",
+      "how": "Állítsd be a hangerőt és nyomd meg a gombot."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Megtalálhatok otthon egy fülhallgatót?",
+      "answer": "Kezdd ott, ahol utoljára használtad. BLE-jelet kell adnia. Zárt tokban vagy csatlakoztatva leállhat a jeladás."
+    },
+    "fitness": {
+      "question": "Látszik a karkötőm vagy jeladóm?",
+      "answer": "Próbáld ki közelről. Kompatibilis BLE-jel kell, a Bluetooth-logó kevés."
+    },
+    "off": {
+      "question": "Mi van, ha lemerült?",
+      "answer": "Jel nélkül nincs élő keresés. Nézd meg a gyártó appjában az utolsó helyet."
+    },
+    "pair": {
+      "question": "Kell párosítás?",
+      "answer": "Nem. Kapcsold be a Bluetooth-t. Az app csatlakozás nélkül figyel."
+    },
+    "missing": {
+      "question": "Miért hiányzik az eszköz?",
+      "answer": "Ellenőrizd az engedélyeket, menj közelebb és ébreszd fel. A klasszikus Bluetooth önmagában kevés."
+    },
+    "name": {
+      "question": "Hogyan azonosítok egy névtelen eszközt?",
+      "answer": "Mozgasd közelebb és távolabb, figyeld az azonosítót és a jelet. Az erősség nem azonosít tulajdonost."
+    },
+    "rssi": {
+      "question": "Mi az RSSI?",
+      "answer": "A vett jel erőssége. −50 dBm erősebb, mint −80 dBm."
+    },
+    "distance": {
+      "question": "94 pont 94 centimétert jelent?",
+      "answer": "Nem. A százas skála relatív erősséget mutat."
+    },
+    "direction": {
+      "question": "Merre menjek?",
+      "answer": "Lépj párat és állj meg. Ha az oszlopok magasabbak maradnak, folytasd. Ha csökkennek, fordulj vissza."
+    },
+    "fluctuations": {
+      "question": "Miért ingadozik a jel álló helyzetben?",
+      "answer": "A falak és a tested befolyásolják. Tartsd azonos szögben a telefont és figyelj több mérést."
+    },
+    "gps": {
+      "question": "Van térkép vagy csengetés?",
+      "answer": "Nincs GPS-térkép vagy csengetés. Csak hatótávon belül működik."
+    },
+    "permissions": {
+      "question": "Miért kér engedélyt az Android?",
+      "answer": "Android 12-től a közeli eszközökhöz kell engedély. Android 11-ig helyengedély is kellhet. Az app nem olvas GPS-koordinátákat."
+    },
+    "background": {
+      "question": "Fut a keresés a háttérben?",
+      "answer": "Szünetel. Térj vissza az appba a folytatáshoz."
+    },
+    "saved": {
+      "question": "Elnevezhetem a kulcsomat?",
+      "answer": "Koppints a ceruzára. A név helyben marad. Új Bluetooth-címnél ismételd meg."
+    },
+    "delete": {
+      "question": "Hogyan törlöm a neveket?",
+      "answer": "A beállításokban töröld az összes nevet. A lista ürítése csak a találatokat törli."
+    },
+    "price": {
+      "question": "Kell fiók vagy előfizetés?",
+      "answer": "Nem. A keresés, a jelző és a nevek ingyenesek, reklámokkal. Lásd az adatvédelmi tájékoztatót."
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Tất cả",
+    "tools": "Công cụ",
+    "daily": "Hằng ngày",
+    "audio": "Âm thanh",
+    "travel": "Du lịch",
+    "style": "Cá nhân hóa",
+    "games": "Trò chơi"
+  },
+  "ui": {
+    "get": "Xem trên Google Play",
+    "headline": "Tìm lại thiết bị<br><em>Bluetooth của bạn</em>",
+    "lead": "Theo dõi tín hiệu trên Android để tìm tai nghe, vòng đeo tay và thẻ BLE ở gần.",
+    "explore": "Khám phá BLE Finder",
+    "how": "Cách dùng",
+    "strong": "BLE Finder hiển thị tín hiệu 94 trên 100 và lịch sử đo",
+    "find": "Tìm thiết bị",
+    "signal": "Đọc tín hiệu",
+    "settings": "Cài đặt và quyền riêng tư",
+    "questions": "Câu hỏi thường gặp",
+    "shots": "Ảnh màn hình",
+    "close": "Đóng",
+    "prev": "Trước",
+    "next": "Sau",
+    "zoom": "Phóng to",
+    "scan": "Quét xung quanh",
+    "scanBody": "Bật Bluetooth, cho phép quét rồi nhấn Start Scan và tìm thiết bị trong danh sách.",
+    "gauge": "Quan sát chỉ báo",
+    "gaugeBody": "Chọn thiết bị, đi vài bước rồi dừng. Nếu các cột vẫn cao hơn thì tín hiệu mạnh hơn.",
+    "save": "Lưu tên",
+    "saveBody": "Nhấn biểu tượng bút chì và đặt tên dễ nhớ như “Chìa khóa”.",
+    "conditions": "Thiết bị phải bật và phát tín hiệu BLE trong phạm vi thu. Hộp tai nghe đóng có thể làm mất tín hiệu. Chỉ báo không cho biết khoảng cách chính xác hay vị trí GPS.",
+    "guideTitle": "Cách tìm thiết bị BLE ở gần",
+    "version": "Ảnh BLE Finder 1.1.4 bằng tiếng Anh. Nhãn có thể khác.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Xem hướng dẫn tiếng Anh trên YouTube",
+    "strength": "Tín hiệu mạnh đến đâu?",
+    "demo": "Thử thay đổi RSSI. −55 dBm cho điểm cao hơn −75 dBm. Ứng dụng làm mượt nhiều lần đo. Ví dụ này dùng một giá trị và không quét thiết bị.",
+    "sample": "Tín hiệu mẫu",
+    "catalog": "Ứng dụng Android của diamond-dave",
+    "catalogDesc": "Khám phá công cụ, radio và trò chơi Android qua hình ảnh và hướng dẫn.",
+    "search": "Tìm ứng dụng",
+    "browse": "Khám phá ứng dụng",
+    "categories": "Danh mục",
+    "empty": "Không có kết quả.",
+    "clear": "Xóa tìm kiếm và bộ lọc",
+    "bleTitle": "BLE Finder cho Android · Tìm thiết bị Bluetooth",
+    "bleDesc": "Tìm hiểu cách tìm tai nghe và thẻ, đọc tín hiệu và xử lý lỗi quét.",
+    "screen": "màn hình",
+    "start": "Bắt đầu",
+    "all": "Mọi ứng dụng",
+    "privacy": "Chính sách quyền riêng tư",
+    "more": "Ứng dụng khác",
+    "skip": "Đến nội dung",
+    "apps": "Ứng dụng",
+    "guide": "Hướng dẫn BLE Finder",
+    "faq": "Hỏi đáp",
+    "playGame": "Chơi trên trình duyệt",
+    "homeTitle": "TechConsult Pro · Tư vấn CNTT và ứng dụng Android",
+    "hero": "Tư vấn CNTT và<br><em>ứng dụng Android</em>",
+    "intro": "Chúng tôi tạo phần mềm doanh nghiệp và công cụ hằng ngày. Hãy xem ứng dụng hoặc trao đổi về dự án của bạn.",
+    "services": "Dịch vụ",
+    "contact": "Liên hệ",
+    "featured": "Ứng dụng nổi bật",
+    "about": "Giới thiệu",
+    "bio": "Từ năm 2010, TechConsult Pro hỗ trợ doanh nghiệp chuyển lên đám mây, nâng cấp hệ thống và ra mắt ứng dụng. Chúng tôi phát hành trên Google Play với tên diamond-dave.",
+    "expertise": "Chuyên môn kỹ thuật",
+    "cloud": "Di chuyển lên đám mây",
+    "cloudBody": "Lập kế hoạch chuyển sang AWS, Azure hoặc Google Cloud và đánh giá chi phí, bảo mật.",
+    "mobile": "Ứng dụng di động",
+    "mobileBody": "Phát triển và bảo trì ứng dụng iOS, Android từ bản mẫu đến phát hành.",
+    "digital": "Chuyển đổi số",
+    "digitalBody": "Tự động hóa việc lặp lại và kết nối hệ thống cũ.",
+    "data": "Phân tích dữ liệu",
+    "dataBody": "Xây dựng kho dữ liệu, bảng điều khiển và báo cáo thời gian thực.",
+    "infrastructure": "Hạ tầng",
+    "infrastructureBody": "Theo dõi hiệu suất mạng, dung lượng và lập kế hoạch phục hồi.",
+    "development": "Phát triển phần mềm",
+    "developmentBody": "Tạo phần mềm theo yêu cầu, tích hợp API và tự động hóa phát hành.",
+    "firstName": "Tên",
+    "lastName": "Họ",
+    "email": "Email",
+    "company": "Công ty",
+    "service": "Chọn dịch vụ",
+    "message": "Tin nhắn",
+    "send": "Gửi tin nhắn",
+    "appLanguages": "Ngôn ngữ ứng dụng"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Tìm thiết bị Bluetooth ở gần.",
+      "how": "Chọn thiết bị và so sánh tín hiệu sau vài bước."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Ước tính khoảng cách bằng camera.",
+      "how": "Đánh dấu điểm với ARCore. Ở chế độ Lite, hiệu chỉnh trên cùng mặt phẳng. Kiểm tra số đo quan trọng bằng thước."
+    },
+    "flight-beacon": {
+      "summary": "Xem máy bay phía trên bạn.",
+      "how": "Chạm vào máy bay trên bản đồ để xem dữ liệu hiện có."
+    },
+    "tunowave-radio": {
+      "summary": "Nghe radio trực tiếp khắp thế giới.",
+      "how": "Tìm theo quốc gia hoặc thể loại và hẹn giờ ngủ. Cần internet."
+    },
+    "clap-finder": {
+      "summary": "Tìm điện thoại bằng tiếng vỗ tay hoặc huýt sáo.",
+      "how": "Bật nhận diện trước và chỉnh độ nhạy micrô."
+    },
+    "opendocs": {
+      "summary": "Đọc PDF, bảng tính và tài liệu Office.",
+      "how": "Mở tệp rồi tìm lại trong lịch sử."
+    },
+    "chef-scan": {
+      "summary": "Tạo công thức từ ảnh món ăn.",
+      "how": "Kiểm tra lượng và nguyên liệu không thấy trong ảnh trước khi lưu."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Quan sát âm tần cao trên la bàn.",
+      "how": "Xoay điện thoại và so sánh đỉnh. Trò giải trí này không xác nhận có muỗi."
+    },
+    "magnetometer": {
+      "summary": "Theo dõi biến động từ trường.",
+      "how": "So sánh số đo với biểu đồ. Cảm biến không phát hiện mọi kim loại."
+    },
+    "magnifier-pro": {
+      "summary": "Phóng to chữ nhỏ.",
+      "how": "Chỉnh độ phóng đại và giữ hình để đọc."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Lên lộ trình TTC tại Toronto.",
+      "how": "Chọn trạm và xem thông báo. Ứng dụng độc lập với TTC và chính quyền thành phố."
+    },
+    "echonote": {
+      "summary": "Ghi âm và tóm tắt ghi chú.",
+      "how": "Chuyển thành văn bản rồi chọn ngôn ngữ. Kiểm tra tên và số."
+    },
+    "spectrum-meter": {
+      "summary": "So sánh nhiệt độ màu ánh sáng.",
+      "how": "Hướng camera vào cùng bề mặt trung tính. Ước tính tùy thuộc camera."
+    },
+    "course-compass": {
+      "summary": "Xem hướng bằng la bàn hoặc GPS.",
+      "how": "Nếu không có la bàn, di chuyển ngoài trời để ước tính hướng."
+    },
+    "lunacycle": {
+      "summary": "Ghi chu kỳ kinh nguyệt trên điện thoại.",
+      "how": "Nhập ngày và triệu chứng. Dự đoán chỉ là ước tính, dữ liệu lưu trên máy."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Theo dõi thói quen hằng ngày.",
+      "how": "Đánh dấu hoàn thành và xem chuỗi ngày trên lịch."
+    },
+    "timebeacon": {
+      "summary": "Đếm ngược đến sự kiện.",
+      "how": "Chọn ngày, màu và lời nhắc."
+    },
+    "wifipulse-launcher": {
+      "summary": "Kiểm tra tín hiệu, tốc độ và độ trễ Wi-Fi.",
+      "how": "So sánh hai phòng. Tốc độ Wi-Fi có thể khác tốc độ internet."
+    },
+    "skreela": {
+      "summary": "Chụp hoặc quay màn hình.",
+      "how": "Chọn chế độ bằng nút nổi và cấp quyền."
+    },
+    "sweep-pulse": {
+      "summary": "Kiểm tra tệp và pin.",
+      "how": "Quét thư mục và chỉ chọn tệp muốn xóa."
+    },
+    "prismmonitor": {
+      "summary": "Theo dõi pin, CPU và bộ nhớ.",
+      "how": "So sánh biểu đồ trước và sau khi mở ứng dụng."
+    },
+    "nimbus-securedns": {
+      "summary": "Chọn DNS qua HTTPS.",
+      "how": "Bật mã hóa truy vấn DNS. IP công khai không đổi."
+    },
+    "currency-converter": {
+      "summary": "Quy đổi hơn 160 loại tiền.",
+      "how": "Nhập số tiền. Tỷ giá thực tế có thể khác."
+    },
+    "auralynx": {
+      "summary": "So sánh giọng nói và chuyển động.",
+      "how": "Đọc một câu và so sánh cao độ cùng cử động tay. Không xác định cảm xúc hay sự trung thực."
+    },
+    "sonic-mask-voice": {
+      "summary": "Thêm hiệu ứng cho bản ghi hoặc văn bản.",
+      "how": "Thử tiếng vang hoặc giọng rô-bốt rồi lưu."
+    },
+    "vibe-deckfuse": {
+      "summary": "Trộn hai bản nhạc với hiệu ứng.",
+      "how": "Tải hai bài và di chuyển thanh chuyển âm."
+    },
+    "quickdock-home": {
+      "summary": "Tạo màn hình chính với biểu tượng lớn.",
+      "how": "Chọn ứng dụng và chỉnh cỡ chữ."
+    },
+    "vibe-edgeaura": {
+      "summary": "Làm sáng viền hình nền.",
+      "how": "Chọn ảnh và điều chỉnh ánh sáng."
+    },
+    "vibe-screen": {
+      "summary": "Xem trước hình nền.",
+      "how": "Kiểm tra màn hình chính hoặc màn hình khóa trước khi áp dụng."
+    },
+    "vibe-volt": {
+      "summary": "Tùy chỉnh màn hình sạc.",
+      "how": "Chọn chủ đề và so sánh các lần sạc."
+    },
+    "ray-craft": {
+      "summary": "Dùng đèn pin hoặc hiện màu và chữ.",
+      "how": "Nhập tin ngắn hoặc chọn một màu."
+    },
+    "dinner-spinner": {
+      "summary": "Quay vòng để chọn bữa tối.",
+      "how": "Đặt sở thích và xem nguyên liệu."
+    },
+    "partynaut": {
+      "summary": "Chơi theo nhóm trên một điện thoại.",
+      "how": "Thêm người chơi và chuyền máy sau mỗi thử thách."
+    },
+    "sumfall-10": {
+      "summary": "Xóa các khối có tổng bằng mười.",
+      "how": "Tìm cặp như 6 và 4."
+    },
+    "memory-card-game": {
+      "summary": "Tìm cặp thẻ giống nhau.",
+      "how": "Lật hai thẻ và nhớ vị trí."
+    },
+    "coin-flip": {
+      "summary": "Tung đồng xu để quyết định.",
+      "how": "Gán lựa chọn cho hai mặt rồi chạm đồng xu."
+    },
+    "fart-app": {
+      "summary": "Phát âm thanh vui nhộn.",
+      "how": "Chỉnh âm lượng rồi nhấn nút."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Có thể tìm một bên tai nghe ở nhà không?",
+      "answer": "Bắt đầu ở nơi dùng lần cuối. Tai nghe cần phát BLE. Hộp đóng hoặc kết nối khác có thể làm ngừng phát."
+    },
+    "fitness": {
+      "question": "Vòng đeo tay hoặc thẻ có hiện không?",
+      "answer": "Thử ở gần. Cần tín hiệu BLE tương thích, chỉ có logo Bluetooth chưa đủ."
+    },
+    "off": {
+      "question": "Nếu hết pin thì sao?",
+      "answer": "Không thể quét khi mất tín hiệu. Kiểm tra vị trí cuối trong ứng dụng của nhà sản xuất."
+    },
+    "pair": {
+      "question": "Có cần ghép đôi không?",
+      "answer": "Không. Bật Bluetooth. Ứng dụng nhận tín hiệu mà không kết nối."
+    },
+    "missing": {
+      "question": "Vì sao không thấy thiết bị?",
+      "answer": "Kiểm tra quyền, đến gần và đánh thức thiết bị. Chỉ Bluetooth cổ điển là chưa đủ."
+    },
+    "name": {
+      "question": "Làm sao nhận ra thiết bị không tên?",
+      "answer": "Đưa thiết bị lại gần rồi ra xa và đối chiếu ID với tín hiệu. Độ mạnh không cho biết chủ sở hữu."
+    },
+    "rssi": {
+      "question": "RSSI là gì?",
+      "answer": "Chỉ số cường độ tín hiệu thu được. −50 dBm mạnh hơn −80 dBm."
+    },
+    "distance": {
+      "question": "94 điểm có nghĩa là 94 cm không?",
+      "answer": "Không. Thang 100 cho biết cường độ tương đối."
+    },
+    "direction": {
+      "question": "Nên đi hướng nào?",
+      "answer": "Đi vài bước rồi dừng. Nếu các cột vẫn cao hơn thì đi tiếp, nếu thấp hơn hãy quay lại."
+    },
+    "fluctuations": {
+      "question": "Vì sao đứng yên mà tín hiệu thay đổi?",
+      "answer": "Tường và cơ thể ảnh hưởng đến tín hiệu. Giữ nguyên góc và so sánh nhiều lần đo."
+    },
+    "gps": {
+      "question": "Có bản đồ hoặc chuông không?",
+      "answer": "Không. Chỉ tìm trong phạm vi thu, không có GPS hay chuông."
+    },
+    "permissions": {
+      "question": "Vì sao Android yêu cầu quyền?",
+      "answer": "Từ Android 12 cần quyền thiết bị ở gần. Đến Android 11 có thể cần quyền vị trí. Ứng dụng không đọc tọa độ GPS."
+    },
+    "background": {
+      "question": "Có quét khi chạy nền không?",
+      "answer": "Quét tạm dừng. Trở lại ứng dụng để tiếp tục."
+    },
+    "saved": {
+      "question": "Có thể đặt tên cho chìa khóa không?",
+      "answer": "Nhấn bút chì. Tên chỉ lưu trên máy. Có thể cần đặt lại khi địa chỉ Bluetooth thay đổi."
+    },
+    "delete": {
+      "question": "Xóa tên bằng cách nào?",
+      "answer": "Xóa tất cả tên trong cài đặt. Xóa danh sách chỉ xóa kết quả hiện tại."
+    },
+    "price": {
+      "question": "Có cần tài khoản hay đăng ký không?",
+      "answer": "Không. Quét, chỉ báo và lưu tên miễn phí, có quảng cáo. Xem chính sách quyền riêng tư."
+    }
+  }
+}

@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "全部",
+    "tools": "工具",
+    "daily": "生活",
+    "audio": "音訊",
+    "travel": "旅行",
+    "style": "個人化",
+    "games": "遊戲"
+  },
+  "ui": {
+    "get": "在 Google Play 獲取",
+    "headline": "跟隨訊號，<br><em>找回藍牙裝置。</em>",
+    "lead": "透過Android手機上的即時訊號強度，尋找附近的耳機、手環和低功耗藍牙標籤。",
+    "explore": "瞭解 BLE Finder",
+    "how": "使用方法",
+    "strong": "BLE Finder 顯示訊號強度為 94 分及近期記錄",
+    "find": "尋找裝置",
+    "signal": "瞭解訊號",
+    "settings": "設定與隱私",
+    "questions": "常見問題",
+    "shots": "應用程式截圖",
+    "close": "關閉",
+    "prev": "上一張",
+    "next": "下一張",
+    "zoom": "放大",
+    "scan": "掃描附近裝置",
+    "scanBody": "打開藍牙並允許掃描，點選 Start Scan，在清單中尋找自己的裝置。",
+    "gauge": "觀察訊號",
+    "gaugeBody": "選取裝置，走幾步再停下。如果柱形持續變高，說明訊號增強了。",
+    "save": "儲存名稱",
+    "saveBody": "點選鉛筆圖示，輸入容易辨認的名稱，例如「鑰匙」。",
+    "conditions": "裝置必須已開機並在範圍內傳送低功耗藍牙訊號。關閉耳機盒可能會中斷訊號。讀數表示相對強度，無法提供精確距離或 GPS 位置。",
+    "guideTitle": "如何尋找附近的低功耗藍牙裝置",
+    "version": "截圖來自英文版 BLE Finder 1.1.4，按鈕名稱可能有所不同。",
+    "video": "2FR-nsHfqjM",
+    "watch": "在 YouTube 觀看英文教學",
+    "strength": "訊號有多強？",
+    "demo": "試著調整 RSSI。−55 dBm 的分數高於 −75 dBm。應用程式會平滑處理多次讀數，此示範僅使用一個示例值，不掃描周圍裝置。",
+    "sample": "模擬訊號",
+    "catalog": "diamond-dave Android 應用程式",
+    "catalogDesc": "查看Android 工具、網路電台和遊戲的截圖與使用指南。",
+    "search": "搜尋應用程式",
+    "browse": "瀏覽應用程式",
+    "categories": "分類",
+    "empty": "沒有匹配的應用程式。",
+    "clear": "清除搜尋和篩選條件",
+    "bleTitle": "Android版 BLE Finder · 尋找遺失的藍牙裝置",
+    "bleDesc": "瞭解如何尋找附近的耳機和標籤、判斷訊號強度並解決掃描問題。",
+    "screen": "畫面",
+    "start": "快速入門",
+    "all": "全部應用程式",
+    "privacy": "隱私權政策",
+    "more": "更多應用程式",
+    "skip": "跳至正文",
+    "apps": "應用程式",
+    "guide": "BLE Finder 指南",
+    "faq": "常見問題",
+    "playGame": "在瀏覽器中玩",
+    "homeTitle": "TechConsult Pro · IT 咨詢與Android 應用程式",
+    "hero": "IT 咨詢與<br><em>Android 應用程式</em>",
+    "intro": "我們開發企業軟體和日常實用工具。歡迎瀏覽應用程式或與我們討論您的專案。",
+    "services": "服務",
+    "contact": "聯繫我們",
+    "featured": "精選應用程式",
+    "about": "關於我們",
+    "bio": "自 2010 年起，TechConsult Pro 為企業提供雲端移轉、軟體升級和行動應用程式發佈支援。我們以 diamond-dave 的名義在 Google Play 發佈應用程式。",
+    "expertise": "技術專長",
+    "cloud": "雲端移轉",
+    "cloudBody": "規劃遷移至 AWS、Azure 或 Google Cloud，評估成本與安全性。",
+    "mobile": "行動應用程式開發",
+    "mobileBody": "從原型到發佈，開發和維護 iOS 與Android 應用程式。",
+    "digital": "數位轉型",
+    "digitalBody": "自動處理重複任務，讓現有系統與新工具互通。",
+    "data": "資料分析",
+    "dataBody": "構建資料倉庫、儀表板和即時報告。",
+    "infrastructure": "基礎設施",
+    "infrastructureBody": "監控網路性能與容量，制定恢復計劃。",
+    "development": "軟體開發",
+    "developmentBody": "客製化軟體，整合 API 並自動發佈。",
+    "firstName": "名",
+    "lastName": "姓",
+    "email": "電子郵件",
+    "company": "公司",
+    "service": "選擇服務",
+    "message": "留言",
+    "send": "傳送留言",
+    "appLanguages": "應用程式支援的語言"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "根據訊號尋找附近的藍牙裝置。",
+      "how": "選擇自己的裝置，走幾步後比較訊號變化。"
+    },
+    "ar-measure-toolbox": {
+      "summary": "用相機估算距離與路徑長度。",
+      "how": "用 ARCore 標記各點。精簡模式下用同一平面的已知長度校准。重要尺寸請用尺子復核。"
+    },
+    "flight-beacon": {
+      "summary": "查看上空飛過的飛機。",
+      "how": "點選地圖上的飛機，查看可用的航班資訊。"
+    },
+    "tunowave-radio": {
+      "summary": "收聽世界各地的網路電台。",
+      "how": "按國家或類型搜尋，收藏電台並設定睡眠定時器。需要聯網。"
+    },
+    "clap-finder": {
+      "summary": "拍手或吹口哨找手機。",
+      "how": "提前打開檢測功能並調整麥克風靈敏度。"
+    },
+    "opendocs": {
+      "summary": "閱讀 PDF、電子錶格和 Office 文檔。",
+      "how": "選擇檔案，之後可從最近記錄中重新打開。"
+    },
+    "chef-scan": {
+      "summary": "把餐點照片變成可編輯的食譜。",
+      "how": "儲存前請檢查用量和照片中看不見的食材。"
+    },
+    "mosquito-detect-compass": {
+      "summary": "用指南針界面觀察高頻聲音。",
+      "how": "轉動手機比較峰值。僅供娛樂，無法確認是否有蚊子。"
+    },
+    "magnetometer": {
+      "summary": "觀察磁場變化。",
+      "how": "對比即時讀數和歷史曲線。磁感測器無法識別所有金屬。"
+    },
+    "magnifier-pro": {
+      "summary": "放大細小文字。",
+      "how": "調整縮放並定格畫面，方便閱讀標籤。"
+    },
+    "toronto-transit-tracker": {
+      "summary": "規劃多倫多 TTC 大眾運輸路線。",
+      "how": "選擇車站並查看服務通知。本應用程式獨立於 TTC 和多倫多市政府。"
+    },
+    "echonote": {
+      "summary": "錄制語音筆記並生成摘要。",
+      "how": "先轉錄，再選擇摘要語言。分享前請核對人名和數字。"
+    },
+    "spectrum-meter": {
+      "summary": "比較光源色溫。",
+      "how": "在不同光線下拍攝同一中性表面。估算結果受相機影響。"
+    },
+    "course-compass": {
+      "summary": "用指南針或 GPS 查看方向。",
+      "how": "沒有指南針感測器時，請在戶外移動以估算前進方向。"
+    },
+    "lunacycle": {
+      "summary": "在手機上記錄月經週期。",
+      "how": "記錄日期與症狀。預測僅供參考，記錄保留在手機上。"
+    },
+    "atomic-habit-tracker": {
+      "summary": "記錄每日習慣。",
+      "how": "完成後打卡，在日曆中比較連續天數。"
+    },
+    "timebeacon": {
+      "summary": "重要日子倒計時。",
+      "how": "選擇日期、顏色並設定提醒。"
+    },
+    "wifipulse-launcher": {
+      "summary": "檢查無線網路訊號、速度和延遲。",
+      "how": "比較兩個房間的讀數。無線連接速度可能不同於下載速度。"
+    },
+    "skreela": {
+      "summary": "截取、編輯或錄制螢幕。",
+      "how": "用懸浮按鈕選擇模式並允許螢幕錄制。"
+    },
+    "sweep-pulse": {
+      "summary": "查看檔案和電池狀態。",
+      "how": "掃描檔案夾，僅選取要刪除的檔案。"
+    },
+    "prismmonitor": {
+      "summary": "查看電池、處理器與記憶體圖表。",
+      "how": "比較打開大型應用程式前後的變化。"
+    },
+    "nimbus-securedns": {
+      "summary": "選擇加密 DNS 服務。",
+      "how": "啓用 HTTPS 加密查詢，公網 IP 地址保持不變。"
+    },
+    "currency-converter": {
+      "summary": "換算超過 160 種貨幣。",
+      "how": "輸入金額，實際結算匯率和費用可能有差異。"
+    },
+    "auralynx": {
+      "summary": "比較聲音和動作。",
+      "how": "朗讀句子後比較音調和手部動作，不能判斷情緒或真假。"
+    },
+    "sonic-mask-voice": {
+      "summary": "為錄音或文字添加語音效果。",
+      "how": "嘗試回聲或機器人聲音，儲存滿意的版本。"
+    },
+    "vibe-deckfuse": {
+      "summary": "混合兩首音樂。",
+      "how": "分別載入曲目，移動交叉推子練習過渡。"
+    },
+    "quickdock-home": {
+      "summary": "用大圖示自定義主螢幕。",
+      "how": "選擇應用程式並調整文字大小。"
+    },
+    "vibe-edgeaura": {
+      "summary": "讓桌布邊緣發光。",
+      "how": "選擇圖片並調整光暈。"
+    },
+    "vibe-screen": {
+      "summary": "預覽桌布。",
+      "how": "在全屏預覽後套用至主螢幕或鎖屏。"
+    },
+    "vibe-volt": {
+      "summary": "自定義充電畫面。",
+      "how": "選擇主題並對比最近的充電記錄。"
+    },
+    "ray-craft": {
+      "summary": "用閃光燈照明或顯示顏色和文字。",
+      "how": "輸入簡短資訊或選擇純色。"
+    },
+    "dinner-spinner": {
+      "summary": "轉動轉盤決定晚餐。",
+      "how": "設定喜好後查看食譜和食材。"
+    },
+    "partynaut": {
+      "summary": "多人共用一部手機玩聚會遊戲。",
+      "how": "添加玩家，輪流完成挑戰。"
+    },
+    "sumfall-10": {
+      "summary": "消除總和為十的數字方塊。",
+      "how": "嘗試找出 6 和 4 這樣的組合。"
+    },
+    "memory-card-game": {
+      "summary": "尋找相同的卡片。",
+      "how": "翻開兩張牌，記住它們的位置。"
+    },
+    "coin-flip": {
+      "summary": "拋硬幣做決定。",
+      "how": "為正反面各指定一個選項，然後點選硬幣。"
+    },
+    "fart-app": {
+      "summary": "輕點播放搞笑音效。",
+      "how": "調節媒體音量後點選按鈕。"
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "能在家中找回一隻耳機嗎？",
+      "answer": "從上次使用的地方開始。耳機須處於喚醒狀態併傳送 BLE 訊號。放入關閉的盒子或連接其他裝置後可能停止傳送。"
+    },
+    "fitness": {
+      "question": "手環或藍牙標籤會顯示嗎？",
+      "answer": "請先拿在手中測試。需要在範圍內傳送兼容的 BLE 訊號，只有藍牙標誌並不能保證被發現。"
+    },
+    "off": {
+      "question": "裝置沒電了還能找到嗎？",
+      "answer": "沒有訊號就無法即時掃描。可以查看廠商應用程式是否儲存了上次的位置。"
+    },
+    "pair": {
+      "question": "需要先配對嗎？",
+      "answer": "不用。打開藍牙即可，BLE Finder 只接收訊號，不連接裝置。"
+    },
+    "missing": {
+      "question": "清單中為什麼沒有我的裝置？",
+      "answer": "檢查權限，靠近並喚醒裝置後再掃描。只支援傳統藍牙的裝置可能不會出現。"
+    },
+    "name": {
+      "question": "如何識別沒有名稱的裝置？",
+      "answer": "將自己的裝置移近再移遠，對比標識和訊號變化。訊號強弱不能證明歸屬。"
+    },
+    "rssi": {
+      "question": "RSSI 是甚麼意思？",
+      "answer": "它表示接收到的訊號強度。−50 dBm 比 −80 dBm 更強。"
+    },
+    "distance": {
+      "question": "94 分表示距離 94 釐米嗎？",
+      "answer": "不是。滿分 100 分，表示相對強度，不能直接換算成距離。"
+    },
+    "direction": {
+      "question": "應該往哪個方向走？",
+      "answer": "走幾步後停下，若柱形持續較高就繼續前進。若降低則返回原處換方向。"
+    },
+    "fluctuations": {
+      "question": "站著不動為什麼訊號也會變化？",
+      "answer": "牆壁、身體和手機角度都會影響接收。保持姿勢一致，多比較幾次。"
+    },
+    "gps": {
+      "question": "能在地圖上定位或讓裝置響鈴嗎？",
+      "answer": "不支援 GPS 地圖或響鈴。超出藍牙範圍後無法掃描到裝置。"
+    },
+    "permissions": {
+      "question": "為什麼需要 Android 權限？",
+      "answer": "Android 12 及以上需要附近裝置權限。Android 11 及以下可能要求位置權限。應用程式不讀取 GPS 座標。"
+    },
+    "background": {
+      "question": "在背景能繼續掃描嗎？",
+      "answer": "切到背景會暫停掃描，返回應用程式即可繼續。"
+    },
+    "saved": {
+      "question": "能給鑰匙命名嗎？",
+      "answer": "點選鉛筆圖示。名稱僅儲存在本機，藍牙地址變化後可能需要重新命名。"
+    },
+    "delete": {
+      "question": "怎樣刪除儲存的名稱？",
+      "answer": "在設定中選擇刪除所有已儲存的名稱。清空清單僅清除本次掃描結果。"
+    },
+    "price": {
+      "question": "需要註冊或訂閱嗎？",
+      "answer": "無需註冊，掃描、訊號顯示和儲存名稱均可免費使用。應用程式內含廣告，詳見下方隱私權政策。"
+    }
+  }
+}

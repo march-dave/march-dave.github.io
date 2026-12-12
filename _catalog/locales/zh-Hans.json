@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "全部",
+    "tools": "工具",
+    "daily": "生活",
+    "audio": "音频",
+    "travel": "旅行",
+    "style": "个性化",
+    "games": "游戏"
+  },
+  "ui": {
+    "get": "在 Google Play 获取",
+    "headline": "跟随信号，<br><em>找回蓝牙设备。</em>",
+    "lead": "通过安卓手机上的实时信号强度，寻找附近的耳机、手环和低功耗蓝牙标签。",
+    "explore": "了解 BLE Finder",
+    "how": "使用方法",
+    "strong": "BLE Finder 显示信号强度为 94 分及近期记录",
+    "find": "寻找设备",
+    "signal": "了解信号",
+    "settings": "设置与隐私",
+    "questions": "常见问题",
+    "shots": "应用截图",
+    "close": "关闭",
+    "prev": "上一张",
+    "next": "下一张",
+    "zoom": "放大",
+    "scan": "扫描附近设备",
+    "scanBody": "打开蓝牙并允许扫描，点击 Start Scan，在列表中寻找自己的设备。",
+    "gauge": "观察信号",
+    "gaugeBody": "选中设备，走几步再停下。如果柱形持续变高，说明信号增强了。",
+    "save": "保存名称",
+    "saveBody": "点击铅笔图标，输入容易辨认的名称，例如“钥匙”。",
+    "conditions": "设备必须已开机并在范围内发送低功耗蓝牙信号。关闭耳机盒可能会中断信号。读数表示相对强度，无法提供精确距离或 GPS 位置。",
+    "guideTitle": "如何寻找附近的低功耗蓝牙设备",
+    "version": "截图来自英文版 BLE Finder 1.1.4，按钮名称可能有所不同。",
+    "video": "2FR-nsHfqjM",
+    "watch": "在 YouTube 观看英文教程",
+    "strength": "信号有多强？",
+    "demo": "试着调整 RSSI。−55 dBm 的分数高于 −75 dBm。应用会平滑处理多次读数，此演示仅使用一个示例值，不扫描周围设备。",
+    "sample": "模拟信号",
+    "catalog": "diamond-dave 安卓应用",
+    "catalogDesc": "查看安卓工具、网络电台和游戏的截图与使用指南。",
+    "search": "搜索应用",
+    "browse": "浏览应用",
+    "categories": "分类",
+    "empty": "没有匹配的应用。",
+    "clear": "清除搜索和筛选条件",
+    "bleTitle": "安卓版 BLE Finder · 寻找丢失的蓝牙设备",
+    "bleDesc": "了解如何寻找附近的耳机和标签、判断信号强度并解决扫描问题。",
+    "screen": "画面",
+    "start": "快速入门",
+    "all": "全部应用",
+    "privacy": "隐私政策",
+    "more": "更多应用",
+    "skip": "跳至正文",
+    "apps": "应用",
+    "guide": "BLE Finder 指南",
+    "faq": "常见问题",
+    "playGame": "在浏览器中玩",
+    "homeTitle": "TechConsult Pro · IT 咨询与安卓应用",
+    "hero": "IT 咨询与<br><em>安卓应用</em>",
+    "intro": "我们开发企业软件和日常实用工具。欢迎浏览应用或与我们讨论您的项目。",
+    "services": "服务",
+    "contact": "联系我们",
+    "featured": "精选应用",
+    "about": "关于我们",
+    "bio": "自 2010 年起，TechConsult Pro 为企业提供云迁移、软件升级和移动应用发布支持。我们以 diamond-dave 的名义在 Google Play 发布应用。",
+    "expertise": "技术专长",
+    "cloud": "云迁移",
+    "cloudBody": "规划迁移至 AWS、Azure 或 Google Cloud，评估成本与安全性。",
+    "mobile": "移动应用开发",
+    "mobileBody": "从原型到发布，开发和维护 iOS 与安卓应用。",
+    "digital": "数字化转型",
+    "digitalBody": "自动处理重复任务，让现有系统与新工具互通。",
+    "data": "数据分析",
+    "dataBody": "构建数据仓库、仪表盘和实时报告。",
+    "infrastructure": "基础设施",
+    "infrastructureBody": "监控网络性能与容量，制定恢复计划。",
+    "development": "软件开发",
+    "developmentBody": "定制软件，集成 API 并自动发布。",
+    "firstName": "名",
+    "lastName": "姓",
+    "email": "电子邮箱",
+    "company": "公司",
+    "service": "选择服务",
+    "message": "留言",
+    "send": "发送留言",
+    "appLanguages": "应用支持的语言"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "根据信号寻找附近的蓝牙设备。",
+      "how": "选择自己的设备，走几步后比较信号变化。"
+    },
+    "ar-measure-toolbox": {
+      "summary": "用相机估算距离与路径长度。",
+      "how": "用 ARCore 标记各点。精简模式下用同一平面的已知长度校准。重要尺寸请用尺子复核。"
+    },
+    "flight-beacon": {
+      "summary": "查看上空飞过的飞机。",
+      "how": "点击地图上的飞机，查看可用的航班信息。"
+    },
+    "tunowave-radio": {
+      "summary": "收听世界各地的网络电台。",
+      "how": "按国家或类型搜索，收藏电台并设置睡眠定时器。需要联网。"
+    },
+    "clap-finder": {
+      "summary": "拍手或吹口哨找手机。",
+      "how": "提前打开检测功能并调整麦克风灵敏度。"
+    },
+    "opendocs": {
+      "summary": "阅读 PDF、电子表格和 Office 文档。",
+      "how": "选择文件，之后可从最近记录中重新打开。"
+    },
+    "chef-scan": {
+      "summary": "把菜品照片变成可编辑的食谱。",
+      "how": "保存前请检查用量和照片中看不见的食材。"
+    },
+    "mosquito-detect-compass": {
+      "summary": "用指南针界面观察高频声音。",
+      "how": "转动手机比较峰值。仅供娱乐，无法确认是否有蚊子。"
+    },
+    "magnetometer": {
+      "summary": "观察磁场变化。",
+      "how": "对比实时读数和历史曲线。磁传感器无法识别所有金属。"
+    },
+    "magnifier-pro": {
+      "summary": "放大细小文字。",
+      "how": "调整缩放并定格画面，方便阅读标签。"
+    },
+    "toronto-transit-tracker": {
+      "summary": "规划多伦多 TTC 公交路线。",
+      "how": "选择车站并查看服务通知。本应用独立于 TTC 和多伦多市政府。"
+    },
+    "echonote": {
+      "summary": "录制语音笔记并生成摘要。",
+      "how": "先转录，再选择摘要语言。分享前请核对人名和数字。"
+    },
+    "spectrum-meter": {
+      "summary": "比较光源色温。",
+      "how": "在不同光线下拍摄同一中性表面。估算结果受相机影响。"
+    },
+    "course-compass": {
+      "summary": "用指南针或 GPS 查看方向。",
+      "how": "没有指南针传感器时，请在户外移动以估算前进方向。"
+    },
+    "lunacycle": {
+      "summary": "在手机上记录月经周期。",
+      "how": "记录日期与症状。预测仅供参考，记录保留在手机上。"
+    },
+    "atomic-habit-tracker": {
+      "summary": "记录每日习惯。",
+      "how": "完成后打卡，在日历中比较连续天数。"
+    },
+    "timebeacon": {
+      "summary": "重要日子倒计时。",
+      "how": "选择日期、颜色并设置提醒。"
+    },
+    "wifipulse-launcher": {
+      "summary": "检查无线网络信号、速度和延迟。",
+      "how": "比较两个房间的读数。无线连接速度可能不同于下载速度。"
+    },
+    "skreela": {
+      "summary": "截取、编辑或录制屏幕。",
+      "how": "用悬浮按钮选择模式并允许屏幕录制。"
+    },
+    "sweep-pulse": {
+      "summary": "查看文件和电池状态。",
+      "how": "扫描文件夹，仅选中要删除的文件。"
+    },
+    "prismmonitor": {
+      "summary": "查看电池、处理器与内存图表。",
+      "how": "比较打开大型应用前后的变化。"
+    },
+    "nimbus-securedns": {
+      "summary": "选择加密 DNS 服务。",
+      "how": "启用 HTTPS 加密查询，公网 IP 地址保持不变。"
+    },
+    "currency-converter": {
+      "summary": "换算超过 160 种货币。",
+      "how": "输入金额，实际结算汇率和费用可能有差异。"
+    },
+    "auralynx": {
+      "summary": "比较声音和动作。",
+      "how": "朗读句子后比较音调和手部动作，不能判断情绪或真假。"
+    },
+    "sonic-mask-voice": {
+      "summary": "为录音或文字添加语音效果。",
+      "how": "尝试回声或机器人声音，保存满意的版本。"
+    },
+    "vibe-deckfuse": {
+      "summary": "混合两首音乐。",
+      "how": "分别载入曲目，移动交叉推子练习过渡。"
+    },
+    "quickdock-home": {
+      "summary": "用大图标自定义主屏幕。",
+      "how": "选择应用并调整文字大小。"
+    },
+    "vibe-edgeaura": {
+      "summary": "让壁纸边缘发光。",
+      "how": "选择图片并调整光晕。"
+    },
+    "vibe-screen": {
+      "summary": "预览壁纸。",
+      "how": "在全屏预览后应用到主屏幕或锁屏。"
+    },
+    "vibe-volt": {
+      "summary": "自定义充电画面。",
+      "how": "选择主题并对比最近的充电记录。"
+    },
+    "ray-craft": {
+      "summary": "用闪光灯照明或显示颜色和文字。",
+      "how": "输入简短信息或选择纯色。"
+    },
+    "dinner-spinner": {
+      "summary": "转动转盘决定晚餐。",
+      "how": "设置喜好后查看食谱和食材。"
+    },
+    "partynaut": {
+      "summary": "多人共用一部手机玩聚会游戏。",
+      "how": "添加玩家，轮流完成挑战。"
+    },
+    "sumfall-10": {
+      "summary": "消除总和为十的数字方块。",
+      "how": "尝试找出 6 和 4 这样的组合。"
+    },
+    "memory-card-game": {
+      "summary": "寻找相同的卡片。",
+      "how": "翻开两张牌，记住它们的位置。"
+    },
+    "coin-flip": {
+      "summary": "抛硬币做决定。",
+      "how": "为正反面各指定一个选项，然后点击硬币。"
+    },
+    "fart-app": {
+      "summary": "轻点播放搞笑音效。",
+      "how": "调节媒体音量后点击按钮。"
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "能在家中找回一只耳机吗？",
+      "answer": "从上次使用的地方开始。耳机须处于唤醒状态并发送 BLE 信号。放入关闭的盒子或连接其他设备后可能停止发送。"
+    },
+    "fitness": {
+      "question": "手环或蓝牙标签会显示吗？",
+      "answer": "请先拿在手中测试。需要在范围内发送兼容的 BLE 信号，只有蓝牙标志并不能保证被发现。"
+    },
+    "off": {
+      "question": "设备没电了还能找到吗？",
+      "answer": "没有信号就无法实时扫描。可以查看厂商应用是否保存了上次的位置。"
+    },
+    "pair": {
+      "question": "需要先配对吗？",
+      "answer": "不用。打开蓝牙即可，BLE Finder 只接收信号，不连接设备。"
+    },
+    "missing": {
+      "question": "列表中为什么没有我的设备？",
+      "answer": "检查权限，靠近并唤醒设备后再扫描。只支持传统蓝牙的设备可能不会出现。"
+    },
+    "name": {
+      "question": "如何识别没有名称的设备？",
+      "answer": "将自己的设备移近再移远，对比标识和信号变化。信号强弱不能证明归属。"
+    },
+    "rssi": {
+      "question": "RSSI 是什么意思？",
+      "answer": "它表示接收到的信号强度。−50 dBm 比 −80 dBm 更强。"
+    },
+    "distance": {
+      "question": "94 分表示距离 94 厘米吗？",
+      "answer": "不是。满分 100 分，表示相对强度，不能直接换算成距离。"
+    },
+    "direction": {
+      "question": "应该往哪个方向走？",
+      "answer": "走几步后停下，若柱形持续较高就继续前进。若降低则返回原处换方向。"
+    },
+    "fluctuations": {
+      "question": "站着不动为什么信号也会变化？",
+      "answer": "墙壁、身体和手机角度都会影响接收。保持姿势一致，多比较几次。"
+    },
+    "gps": {
+      "question": "能在地图上定位或让设备响铃吗？",
+      "answer": "不支持 GPS 地图或响铃。超出蓝牙范围后无法扫描到设备。"
+    },
+    "permissions": {
+      "question": "为什么需要安卓权限？",
+      "answer": "安卓 12 及以上需要附近设备权限。安卓 11 及以下可能要求位置权限。应用不读取 GPS 坐标。"
+    },
+    "background": {
+      "question": "在后台能继续扫描吗？",
+      "answer": "切到后台会暂停扫描，返回应用即可继续。"
+    },
+    "saved": {
+      "question": "能给钥匙命名吗？",
+      "answer": "点击铅笔图标。名称仅保存在本机，蓝牙地址变化后可能需要重新命名。"
+    },
+    "delete": {
+      "question": "怎样删除保存的名称？",
+      "answer": "在设置中选择删除所有已保存的名称。清空列表仅清除本次扫描结果。"
+    },
+    "price": {
+      "question": "需要注册或订阅吗？",
+      "answer": "无需注册，扫描、信号显示和保存名称均可免费使用。应用内含广告，详见下方隐私政策。"
+    }
+  }
+}

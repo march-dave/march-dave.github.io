@@ -8,12 +8,14 @@ python3 _catalog/verify.py
 python3 -m http.server 4180 --bind 127.0.0.1
 ```
 
-Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use /ko/, /ja/, /es/ and /pt-br/ after the site or catalog root. Leave the independent SumFall game, Google verification file, robots.txt and app-ads.txt in place.
+Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use a lower-case language code after the site or catalog root, for example /zh-hant/ or /apps/ko/. Leave the independent SumFall game, Google verification file, robots.txt and app-ads.txt in place.
 
-- `apps.json` contains Play IDs, app names, screenshot counts and privacy URLs.
-- `copy.tsv` has slug, category, five summaries and five getting-started texts. Row order determines featured apps. BLE Finder is first.
-- `faq.tsv` has a stable anchor, five questions and five answers.
-- `ui.tsv` contains a key and five values. The translation order in all three files is English, Korean, Japanese, Spanish and Brazilian Portuguese. Separate columns with tabs. Only trusted editors should change UI strings as some contain HTML.
+- `languages.json` lists website languages and the native names used in the language menu. English must be first.
+- `locales/<code>.json` holds all interface strings, categories, descriptions, instructions and FAQ pairs in one language. The headline and hero allow trusted HTML. Use matching keys in every locale.
+- `order.json` sets the app and FAQ order, stable anchors and categories. Keep BLE Finder first. The first four apps appear on the homepage.
+- `apps.json` stores Play IDs, screenshot counts, privacy URLs and optional app interface languages. Only set the latter after checking the app resources. Store listing translations and the language of a web page do not establish the languages available in an app.
+- Put complete translated screenshot sets under `apps/assets/shots/<lower-case-code>/` with the same filenames as the default set. The generator checks for every image in a set before switching the whole gallery.
+- For new locales check direction, punctuation, Play language codes and script checks in the generator and verifier. Test the menu and the longest headings on a narrow screen.
 - `site-tags.html` retains existing home page verification and analytics.
 - `apps/assets/` holds shared fonts, icons, screenshots, styles and interaction code. Home page overrides live in `css/home.css`.
 - Play detail links identify catalog referrals with `utm_source=diamond_dave` and the app slug as campaign. They do not identify the visitor's previous website.

@@ -48,3 +48,14 @@ form .btn:hover{background:var(--blue)}
 @media(min-width:721px) and (max-width:960px){nav{display:flex}nav a[href="#about"],nav a[href="/sumfall/"]{display:none}}
 @media(max-width:510px){.services,.cards,form{grid-template-columns:100%}.quick a{font-size:13px}}
 @media(max-width:370px){nav{font-size:12px}}
+.art{min-height:clamp(326px,34vw,478px)}
+@media(max-width:720px){
+  .art{min-height:0}nav{flex-wrap:wrap;gap:5px 11px}
+}
+@media(min-width:721px) and (max-width:1120px){nav a[href="#about"]{display:none}}
+@media(min-width:721px) and (max-width:860px){nav a[href="#services"]{display:none}}
+.services h3{overflow-wrap:anywhere;hyphens:auto}
+[dir=rtl] .art>div{transform:translateX(4%) rotate(10deg)}
+[dir=rtl] .quick a svg{scale:-1 1}
+[dir=rtl] #expertise p{text-align:right}
+@media(max-width:720px){[dir=rtl] .art>div{transform:rotate(9deg)}}

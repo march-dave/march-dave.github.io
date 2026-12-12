@@ -1,5 +1,4 @@
 """Generate the TechConsult Pro home pages and diamond-dave catalog. Python 3.10+."""
-import csv
 from html import escape as e
 import json
 from pathlib import Path
@@ -10,37 +9,45 @@ SITE = BASE.parent
 OUT = SITE / 'apps'
 DOMAIN = 'https://march-dave.github.io'
 origin = DOMAIN + '/apps'
-CODES = ('en','ko','ja','es','pt-BR')
-NAMES = ('English','한국어','日本語','Español','Português (Brasil)')
-PREFIX = ('','ko/','ja/','es/','pt-br/')
+def read_json(name):
+    return json.loads((BASE / f'{name}.json').read_text(encoding='utf8'))
+
+languages = read_json('languages')
+CODES = tuple(languages)
+NAMES = tuple(languages.values())
+PREFIX = tuple('' if code == 'en' else code.lower()+'/' for code in CODES)
 LANGS = range(len(CODES))
 PLAY = 'https://play.google.com/store/apps/'
 DEVELOPER = PLAY + 'developer?id=diamond-dave'
-CATEGORIES = {
-    'all': ('All apps','전체','すべて','Todas','Todos'),
-    'tools': ('Tools','도구','ツール','Herramientas','Ferramentas'),
-    'daily': ('Everyday','생활','暮らし','Vida diaria','Dia a dia'),
-    'audio': ('Audio','오디오','オーディオ','Audio','Áudio'),
-    'travel': ('Travel','여행','旅行','Viajes','Viagens'),
-    'style': ('Personalization','꾸미기','カスタマイズ','Personalización','Personalização'),
-    'games': ('Games','게임','ゲーム','Juegos','Jogos')
-}
-def rows(name,fields):
-    with (BASE / name).open(encoding='utf8') as f:
-        table = list(csv.reader(f,delimiter='\t'))
-    for r in table:
-        assert len(r)==fields and all(r), (name,r)
-    assert len(set(r[0] for r in table))==len(table)
-    return table
-
-UI = {key:vals for key,*vals in rows('ui.tsv',6)}
-data = json.loads((BASE/'apps.json').read_text())
+order = read_json('order')
+locales = [read_json('locales/'+code) for code in CODES]
+data = read_json('apps')
 by_slug = {app['slug']: app for app in data}
+assert set(by_slug)==set(order['apps']) and len(data)==len(by_slug)
+for code,locale in zip(CODES,locales):
+    for section in ('ui','apps','faq','categories'):
+        assert set(locale[section])==set(locales[0][section]), (code, section)
+    assert set(locale['apps'])==set(by_slug)
+    assert set(locale['faq'])==set(order['faq'])
+CATEGORIES = {k:[loc['categories'][k] for loc in locales] for k in locales[0]['categories']}
 APPS = []
-for slug, cat, *copy in rows('copy.tsv',12):
-    APPS.append(dict(by_slug[slug], cat=cat, summary=copy[:5], how=copy[5:]))
-assert len({a['slug'] for a in APPS}) == len(APPS) == len(data)
-FAQ = rows('faq.tsv',11)
+for slug,cat in order['apps'].items():
+    text = [locale['apps'][slug] for locale in locales]
+    APPS.append(dict(by_slug[slug],cat=cat,summary=[v['summary'] for v in text],how=[v['how'] for v in text]))
+FAQ = order['faq']
+def play_language(code):
+    return {'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code, code.replace('-','_'))
+
+def screenshots(app,code):
+    files = [f"{app['slug']}-{n}.webp" for n in range(1,app['count']+1)]
+    folder = code.lower()+'/'
+    if not all((OUT/'assets/shots'/folder/f).is_file() for f in files):
+        folder=''
+    return ['shots/'+folder+f for f in files]
+
+def language_attributes(code):
+    return f'lang="{code}"' + (' dir="rtl"' if code in ('ar','fa') else '')
+
 BLE = by_slug['ble-finder']
 assert APPS[0]['slug'] == BLE['slug']
 ICONS = {
@@ -63,16 +70,17 @@ def path(lang, slug):
 def url(lang, slug):
     return origin+'/'+path(lang,slug).removesuffix('index.html')
 def play(app, lang):
-    return PLAY+'details?'+urlencode(dict(id=app['id'],hl=CODES[lang].replace('-','_'),utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug']))
+    return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug']))
 def switch(lang, href):
     options = ''
     for n in LANGS:
         current = ' aria-current="page"' if lang==n else ''
-        options += f'<a lang="{CODES[n]}" hreflang="{CODES[n]}" href="{href(n)}"{current}>{NAMES[n]}</a>'
-    return f'<details class="languages"><summary class="lang">{icon("globe")}{NAMES[lang].split()[0]}</summary><div>{options}</div></details>'
+        options += f'<a dir="auto" lang="{CODES[n]}" hreflang="{CODES[n]}" href="{href(n)}"{current}>{NAMES[n]}</a>'
+    short_name = {'id':'Indonesia','pt-BR':'Português'}.get(CODES[lang], NAMES[lang])
+    return f'<details class="languages"><summary class="lang">{icon("globe")}{short_name}</summary><div>{options}</div></details>'
 
 def write(lang, app=None):
-    def tr(key): return UI[key][lang]
+    def tr(key): return locales[lang]['ui'][key]
     code = CODES[lang]
     slug = app['slug'] if app else ''
     f = path(lang,slug)
@@ -85,6 +93,12 @@ def write(lang, app=None):
         return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
     def store(a,secondary=False):
         return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang))}">{tr("get")} {icon("out")}</a>'
+    def app_languages(a):
+        supported = a.get('languages', [])
+        if not supported:
+            return ''
+        labels = ' · '.join(f'<bdi data-language="{lc}" lang="{lc}">{languages[lc]}</bdi>' for lc in supported)
+        return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)})</summary><p>{labels}</p></details>'
     def card(a):
         keywords = a['title']+' '+a['summary'][0]+' '+a['how'][lang]
         return f"""<article data-group="{a['cat']}" data-keywords="{e(keywords)}">
@@ -101,18 +115,19 @@ def write(lang, app=None):
         alt=tr("strong")
         return f"""<section class="hero"><div class="hero-copy">
 <div class="app-label">{small}</div><h1>{title}</h1><p>{lead}</p>
-<div class="actions">{primary}{secondary}</div></div>
+<div class="actions">{primary}{secondary}</div>{"" if main else app_languages(BLE)}</div>
 <div class="stage"><div class="orbit" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <span class="token blue">{icon('bt')}</span><span class="token mint">{icon('buds')}</span>
 <div class="phone"><img src="{asset}step-02.webp" width="630" height="1120" alt="{alt}"></div></div></section>"""
     def faq():
-        parts=[(r[1+lang],r[6+lang]) for r in FAQ]
+        parts=locales[lang]['faq']
         sections=[tr("find"),tr("signal"),tr("settings")]
         html=''
-        for i,(q,a) in enumerate(parts):
+        for i,key in enumerate(FAQ):
+            q,a=parts[key]['question'],parts[key]['answer']
             if i in [0,6,11]:
                 html += '<h3>'+sections[[0,6,11].index(i)]+'</h3>'
-            html+=f'<details id="{FAQ[i][0]}"><summary>{e(q)}</summary><p>{e(a)}</p></details>'
+            html+=f'<details id="{key}"><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         return f'<section class="faq" id="faq"><h2>{tr("questions")}</h2>{html}</section>'
     dialog=f"""<dialog aria-label="{tr("shots")}"><div><button class="close" aria-label="{tr("close")}">{icon('close')}</button>
 <img alt=""><div><button class="prev" aria-label="{tr("prev")}">{icon('back')}</button><output aria-live="polite"></output><button class="next" aria-label="{tr("next")}">{icon('right')}</button></div></div></dialog>"""
@@ -133,10 +148,10 @@ def write(lang, app=None):
         return f"""<section class="demo" id="signal">
 <div><h2>{tr("strength")}</h2>
 <p>{tr("demo")}</p>
-<label for="rssiInput">{tr("sample")} <output id="dbm" for="rssiInput">−58 dBm</output></label>
-<input type="range" id="rssiInput" min="-100" max="-40" value="-58" step="1">
-<div class="ends"><span>−100 dBm</span><span>−40 dBm</span></div></div>
-<div class="meter" aria-hidden="true"><div><b>70</b><span> / 100</span></div></div></section>"""
+<label for="rssiInput">{tr("sample")} <output dir="ltr" id="dbm" for="rssiInput">−58 dBm</output></label>
+<input dir="ltr" type="range" id="rssiInput" min="-100" max="-40" value="-58" step="1">
+<div class="ends" dir="ltr"><span>−100 dBm</span><span>−40 dBm</span></div></div>
+<div dir="ltr" class="meter" aria-hidden="true"><div><b>70</b><span> / 100</span></div></div></section>"""
     ld=[]
     if not app:
         title=tr("catalog")
@@ -154,6 +169,7 @@ def write(lang, app=None):
            {'@context':'https://schema.org','@type':'ItemList','itemListElement':[dict({'@type':'ListItem'}, position=i,name=a['title'],url=url(lang,a['slug']) if origin else link(a['slug'])) for i,a in enumerate(APPS,1)]}]
     else:
         name=e(app['name'])
+        images=screenshots(app,code)
         title=app['name']+' · '+CATEGORIES[app['cat']][lang]+' · diamond-dave'
         description=app['summary'][lang]
         if slug=='ble-finder':
@@ -161,10 +177,10 @@ def write(lang, app=None):
             description=tr("bleDesc")
             body=hero(False)+tutorial()+demo()+faq()
         else:
-            gallery=''.join(zoom(f'{asset}shots/{slug}-{i}.webp',f'{name} · {tr("screen")} {i}') for i in range(1,app['count']+1))
+            gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(app['summary'][lang])}</p>{store(app)}
+<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p></div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
@@ -174,7 +190,7 @@ def write(lang, app=None):
 <div class="legal"><a href="{e(app['privacy'])}">{name} · {tr("privacy")} {icon('out')}</a></div>
 <section class="related"><h2>{tr("more")}</h2><div class="cards">{''.join(map(card,related))}</div></section>{dialog}"""
         base=url(0,'')+'assets/' if origin else asset
-        ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+f'shots/{slug}-{i}.webp' for i in range(1,app['count']+1)]}]
+        ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
     head=''
     if origin:
         head=f'<link rel="canonical" href="{e(url(lang,slug))}"><meta property="og:url" content="{e(url(lang,slug))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
@@ -182,20 +198,20 @@ def write(lang, app=None):
     root=OUT/f
     root.parent.mkdir(parents=True,exist_ok=True)
     root.write_text(f"""<!doctype html>
-<html lang="{code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html {language_attributes(code)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{asset}style.css"><script src="{asset}site.js" defer></script>{''.join(map(js,ld))}</head>
+<link rel="stylesheet" href="{asset}style.css?v=20"><script src="{asset}site.js?v=20" defer></script>{''.join(map(js,ld))}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
 <nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#guide">{tr("guide")}</a><a href="{guide}#faq">{tr("faq")}</a></nav>
 <div class="links">{switch(lang,lambda n: link(slug,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
-<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
+<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
 
 def landing(lang, card):
-    def tr(key): return UI[key][lang]
+    def tr(key): return locales[lang]['ui'][key]
     code = CODES[lang]
     prefix = PREFIX[lang]
     catalog = '/apps/'+prefix
@@ -213,14 +229,14 @@ def landing(lang, card):
     output = SITE / prefix / 'index.html'
     output.parent.mkdir(exist_ok=True)
     output.write_text(f"""<!doctype html>
-<html lang="{code}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html {language_attributes(code)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{tr('homeTitle')}</title><meta name="description" content="{tr('intro')}">
 <link rel="canonical" href="{canonical}">{langs}
 <meta property="og:title" content="{tr('homeTitle')}"><meta property="og:description" content="{tr('intro')}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/apps/assets/style.css"><link rel="stylesheet" href="/css/home.css">
-<script src="/apps/assets/site.js" defer></script>{js(schema)}
+<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=20">
+<script src="/apps/assets/site.js?v=20" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="/{prefix}"><img src="/apps/assets/mark.svg" width="32" height="32" alt="">TechConsult Pro</a>
@@ -232,11 +248,11 @@ def landing(lang, card):
 <div class="art"><div>{art}</div></div></section>
 <section id="mobile-apps"><div class="row-title"><h2>{tr("featured")}</h2><a class="watch" href="{catalog}#apps">{tr("all")} ({len(APPS)}) {icon("right")}</a></div>
 <div class="cards">{featured}</div>
-<div class="quick"><a href="{catalog}ble-finder/#guide">{tr("guide")} {icon("right")}</a><a href="/sumfall/">SumFall 10 · {tr("playGame")} {icon("right")}</a><a href="{DEVELOPER}">Google Play {icon("out")}</a></div></section>
+<div class="quick"><a href="{catalog}ble-finder/#guide">{tr("guide")} {icon("right")}</a><a href="/sumfall/">SumFall 10 · {tr("playGame")} {icon("right")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon("out")}</a></div></section>
 <section id="services"><h2>{tr("services")}</h2><div class="services">{service_text}</div></section>
 <section id="about"><div><h2>{tr("about")}</h2><p>{tr("bio")}</p></div>
-<div id="expertise"><h3>{tr("expertise")}</h3><p>AWS · Azure · Google Cloud · IBM Cloud<br>Python · Java · C# · TypeScript · Go · Rust · SQL<br>React Native · Flutter · Docker · Kubernetes<br>GitLab CI/CD · Jenkins · Terraform · Ansible</p></div></section>
-<section id="contact"><div><h2>{tr("contact")}</h2><a class="watch" href="tel:+16468835297">+1 (646) 883-5297</a></div>
+<div id="expertise"><h3>{tr("expertise")}</h3><p dir="ltr">AWS · Azure · Google Cloud · IBM Cloud<br>Python · Java · C# · TypeScript · Go · Rust · SQL<br>React Native · Flutter · Docker · Kubernetes<br>GitLab CI/CD · Jenkins · Terraform · Ansible</p></div></section>
+<section id="contact"><div><h2>{tr("contact")}</h2><a class="watch" dir="ltr" href="tel:+16468835297">+1 (646) 883-5297</a></div>
 <div id="contactForm"><form id="contactFormSubmit" action="https://formspree.io/f/mjkrrewo" method="POST">
 {fields}<label class="wide" for="service">{tr("service")}<select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></label>
 <label class="wide" for="message">{tr("message")} *<textarea id="message" name="message" rows="5" required></textarea></label>

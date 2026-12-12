@@ -89,3 +89,16 @@ if (languages) {
     }
   });
 }
+
+// Always retain native names as a no-JS fallback.
+if (typeof Intl.DisplayNames === 'function' && document.querySelector('[data-language]')) {
+  const locale = document.documentElement.lang;
+  const names = new Intl.DisplayNames([locale], {type:'language'});
+  for (const label of document.querySelectorAll('[data-language]')) {
+    const name = names.of(label.dataset.language);
+    if (name) {
+      label.textContent = name;
+      label.lang = locale;
+    }
+  }
+}

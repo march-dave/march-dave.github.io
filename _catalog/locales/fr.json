@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Toutes",
+    "tools": "Outils",
+    "daily": "Quotidien",
+    "audio": "Audio",
+    "travel": "Voyages",
+    "style": "Personnalisation",
+    "games": "Jeux"
+  },
+  "ui": {
+    "get": "Voir sur Google Play",
+    "headline": "Retrouvez vos<br><em>appareils Bluetooth.</em>",
+    "lead": "Suivez le signal sur Android pour retrouver écouteurs, bracelets et balises BLE à proximité.",
+    "explore": "Découvrir BLE Finder",
+    "how": "Mode d’emploi",
+    "strong": "Signal de 94 sur 100 et historique dans BLE Finder",
+    "find": "Trouver un appareil",
+    "signal": "Lire le signal",
+    "settings": "Réglages et confidentialité",
+    "questions": "Questions fréquentes",
+    "shots": "Captures d’écran",
+    "close": "Fermer",
+    "prev": "Précédente",
+    "next": "Suivante",
+    "zoom": "Agrandir",
+    "scan": "Lancer la recherche",
+    "scanBody": "Activez le Bluetooth, autorisez la recherche et touchez Start Scan.",
+    "gauge": "Observer la jauge",
+    "gaugeBody": "Sélectionnez votre appareil et faites quelques pas. Des barres durablement plus hautes indiquent un signal plus fort.",
+    "save": "Nommer l’appareil",
+    "saveBody": "Touchez le crayon et entrez un nom facile à reconnaître, par exemple « Clés ».",
+    "conditions": "L’appareil doit être allumé et émettre en BLE à portée du téléphone. Un boîtier fermé peut couper le signal. La jauge ne donne ni distance exacte ni position GPS.",
+    "guideTitle": "Retrouver un appareil BLE à proximité",
+    "version": "Écrans de BLE Finder 1.1.4 en anglais. Les libellés peuvent varier.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Voir le tutoriel en anglais sur YouTube",
+    "strength": "Quelle est la force du signal ?",
+    "demo": "Testez une valeur RSSI. Le score est plus élevé à −55 dBm qu’à −75 dBm. L’application lisse les mesures. Cette simulation utilise une seule valeur sans rechercher d’appareil.",
+    "sample": "Signal simulé",
+    "catalog": "Applications Android de diamond-dave",
+    "catalogDesc": "Découvrez nos outils, radios et jeux Android avec des captures et des guides.",
+    "search": "Rechercher une appli",
+    "browse": "Explorer les applis",
+    "categories": "Catégories",
+    "empty": "Aucun résultat.",
+    "clear": "Effacer les filtres et la recherche",
+    "bleTitle": "BLE Finder pour Android · Retrouver un appareil Bluetooth",
+    "bleDesc": "Apprenez à repérer vos écouteurs et balises, à lire le signal et à résoudre les problèmes de détection.",
+    "screen": "écran",
+    "start": "Premiers pas",
+    "all": "Toutes les applis",
+    "privacy": "Politique de confidentialité",
+    "more": "Autres applis",
+    "skip": "Aller au contenu",
+    "apps": "Applis",
+    "guide": "Guide BLE Finder",
+    "faq": "FAQ",
+    "playGame": "Jouer dans le navigateur",
+    "homeTitle": "TechConsult Pro · Conseil informatique et applications Android",
+    "hero": "Conseil en informatique et<br><em>applis Android.</em>",
+    "intro": "Nous créons des logiciels professionnels et des outils du quotidien. Découvrez nos applications ou parlez-nous de votre projet.",
+    "services": "Services",
+    "contact": "Contact",
+    "featured": "Notre sélection",
+    "about": "À propos",
+    "bio": "Depuis 2010, TechConsult Pro accompagne les entreprises dans la migration vers le cloud, la modernisation des logiciels et le lancement d’applications. Nous publions sur Google Play sous le nom diamond-dave.",
+    "expertise": "Compétences techniques",
+    "cloud": "Migration cloud",
+    "cloudBody": "Planifier la migration vers AWS, Azure ou Google Cloud et examiner les coûts et la sécurité.",
+    "mobile": "Développement mobile",
+    "mobileBody": "Concevoir et maintenir des applications iOS et Android, du prototype à la publication.",
+    "digital": "Transformation numérique",
+    "digitalBody": "Automatiser les tâches et relier les anciens systèmes aux outils actuels.",
+    "data": "Analyse de données",
+    "dataBody": "Créer des entrepôts de données, des tableaux de bord et des rapports en temps réel.",
+    "infrastructure": "Infrastructure",
+    "infrastructureBody": "Surveiller les performances et la capacité du réseau et préparer la reprise.",
+    "development": "Développement logiciel",
+    "developmentBody": "Créer des logiciels sur mesure, intégrer des API et automatiser les déploiements.",
+    "firstName": "Prénom",
+    "lastName": "Nom",
+    "email": "E-mail",
+    "company": "Entreprise",
+    "service": "Choisir un service",
+    "message": "Message",
+    "send": "Envoyer",
+    "appLanguages": "Langues de l’application"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Localisez vos appareils Bluetooth à proximité.",
+      "how": "Sélectionnez le vôtre et comparez le signal après quelques pas."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Estimez des distances avec la caméra.",
+      "how": "Marquez des points avec ARCore. En mode Lite, utilisez une référence sur le même plan. Vérifiez les mesures importantes à la règle."
+    },
+    "flight-beacon": {
+      "summary": "Repérez les avions qui vous survolent.",
+      "how": "Touchez un avion sur la carte pour voir les données disponibles."
+    },
+    "tunowave-radio": {
+      "summary": "Écoutez les radios du monde en direct.",
+      "how": "Cherchez par pays ou genre, ajoutez des favoris et réglez la minuterie. Internet requis."
+    },
+    "clap-finder": {
+      "summary": "Retrouvez le téléphone en sifflant ou en applaudissant.",
+      "how": "Activez la détection à l’avance et réglez la sensibilité du micro."
+    },
+    "opendocs": {
+      "summary": "Lisez des PDF, des feuilles de calcul et des documents Office.",
+      "how": "Choisissez un fichier et retrouvez-le dans les documents récents."
+    },
+    "chef-scan": {
+      "summary": "Transformez une photo de plat en recette modifiable.",
+      "how": "Vérifiez les quantités et les ingrédients invisibles avant d’enregistrer."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Explorez les sons aigus sur une boussole.",
+      "how": "Tournez le téléphone et comparez les pics. Ce jeu ne confirme pas la présence de moustiques."
+    },
+    "magnetometer": {
+      "summary": "Observez les variations du champ magnétique.",
+      "how": "Comparez les mesures au graphique. Le capteur ne détecte pas tous les métaux."
+    },
+    "magnifier-pro": {
+      "summary": "Agrandissez les petits caractères.",
+      "how": "Réglez le zoom et figez l’image pour lire une étiquette."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Planifiez un trajet sur le réseau TTC de Toronto.",
+      "how": "Sélectionnez un arrêt et consultez les alertes. Application indépendante de la TTC et de la Ville."
+    },
+    "echonote": {
+      "summary": "Enregistrez et résumez des notes vocales.",
+      "how": "Transcrivez puis choisissez la langue. Vérifiez les noms et les chiffres."
+    },
+    "spectrum-meter": {
+      "summary": "Comparez la température de couleur des éclairages.",
+      "how": "Visez la même surface neutre. Les estimations dépendent de la caméra."
+    },
+    "course-compass": {
+      "summary": "Vérifiez votre cap à la boussole ou au GPS.",
+      "how": "Sans capteur de boussole, déplacez-vous à l’extérieur pour estimer le cap."
+    },
+    "lunacycle": {
+      "summary": "Suivez votre cycle sur le téléphone.",
+      "how": "Notez les dates et les symptômes. Les prévisions sont indicatives, le journal reste sur l’appareil."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Suivez vos habitudes au quotidien.",
+      "how": "Cochez une tâche et comparez vos séries dans le calendrier."
+    },
+    "timebeacon": {
+      "summary": "Comptez les jours avant un événement.",
+      "how": "Choisissez une date, une couleur et un rappel."
+    },
+    "wifipulse-launcher": {
+      "summary": "Mesurez le signal Wi-Fi, le débit et la latence.",
+      "how": "Comparez deux pièces. Le débit du réseau local peut différer du débit Internet."
+    },
+    "skreela": {
+      "summary": "Faites des captures et des vidéos d’écran.",
+      "how": "Choisissez le mode avec le bouton flottant et autorisez la capture."
+    },
+    "sweep-pulse": {
+      "summary": "Examinez vos fichiers et l’état de la batterie.",
+      "how": "Analysez un dossier et sélectionnez uniquement les fichiers à supprimer."
+    },
+    "prismmonitor": {
+      "summary": "Surveillez la batterie, le processeur et la mémoire.",
+      "how": "Comparez les graphiques avant et après le lancement d’une application."
+    },
+    "nimbus-securedns": {
+      "summary": "Choisissez un fournisseur DNS sur HTTPS.",
+      "how": "Activez le chiffrement des requêtes DNS. Votre adresse IP publique reste la même."
+    },
+    "currency-converter": {
+      "summary": "Comparez plus de 160 devises.",
+      "how": "Saisissez un montant. Les taux indicatifs peuvent différer du prix final."
+    },
+    "auralynx": {
+      "summary": "Comparez voix et mouvements.",
+      "how": "Lisez une phrase et comparez le ton et les gestes. L’outil ne détermine ni les émotions ni la sincérité."
+    },
+    "sonic-mask-voice": {
+      "summary": "Ajoutez des effets à une voix ou à un texte.",
+      "how": "Essayez l’écho ou une voix robotique et enregistrez le résultat."
+    },
+    "vibe-deckfuse": {
+      "summary": "Mixez deux morceaux avec effets et égaliseur.",
+      "how": "Chargez une piste par platine et déplacez le curseur de fondu."
+    },
+    "quickdock-home": {
+      "summary": "Créez un accueil avec de grandes tuiles.",
+      "how": "Choisissez les applis et ajustez la taille du texte."
+    },
+    "vibe-edgeaura": {
+      "summary": "Illuminez les bords du fond d’écran.",
+      "how": "Choisissez une image et réglez la lueur."
+    },
+    "vibe-screen": {
+      "summary": "Essayez des fonds d’écran.",
+      "how": "Prévisualisez l’image avant de l’appliquer à l’accueil ou à l’écran verrouillé."
+    },
+    "vibe-volt": {
+      "summary": "Personnalisez l’écran de charge.",
+      "how": "Choisissez un thème et comparez les charges récentes."
+    },
+    "ray-craft": {
+      "summary": "Utilisez la lampe ou affichez des couleurs et du texte.",
+      "how": "Saisissez un message court ou choisissez une couleur unie."
+    },
+    "dinner-spinner": {
+      "summary": "Trouvez une idée de dîner avec la roue.",
+      "how": "Indiquez vos goûts puis consultez les ingrédients de la recette."
+    },
+    "partynaut": {
+      "summary": "Jouez en groupe sur un téléphone.",
+      "how": "Ajoutez les joueurs et passez le téléphone après chaque défi."
+    },
+    "sumfall-10": {
+      "summary": "Éliminez les blocs dont la somme vaut dix.",
+      "how": "Repérez une combinaison comme 6 et 4 avant de la retirer."
+    },
+    "memory-card-game": {
+      "summary": "Retrouvez les paires de cartes.",
+      "how": "Retournez deux cartes et mémorisez leur emplacement."
+    },
+    "coin-flip": {
+      "summary": "Décidez à pile ou face.",
+      "how": "Attribuez un choix à chaque face puis touchez la pièce."
+    },
+    "fart-app": {
+      "summary": "Jouez un bruit amusant.",
+      "how": "Réglez le volume multimédia puis touchez le bouton."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Puis-je retrouver un écouteur chez moi ?",
+      "answer": "Commencez au dernier endroit où vous l’avez utilisé. Il doit émettre en BLE. Certains cessent d’émettre dans le boîtier fermé ou une fois connectés."
+    },
+    "fitness": {
+      "question": "Mon bracelet ou ma balise apparaîtra-t-il ?",
+      "answer": "Essayez à proximité. Il faut un signal BLE compatible, le logo Bluetooth seul ne suffit pas."
+    },
+    "off": {
+      "question": "Et si la batterie est vide ?",
+      "answer": "Sans émission, aucune détection en direct. Vérifiez si l’application du fabricant a mémorisé une position."
+    },
+    "pair": {
+      "question": "Faut-il un appairage ?",
+      "answer": "Non. Activez le Bluetooth. BLE Finder écoute les signaux sans se connecter."
+    },
+    "missing": {
+      "question": "Pourquoi mon appareil est-il absent ?",
+      "answer": "Vérifiez les autorisations, approchez-vous et réveillez l’appareil. Le Bluetooth classique seul ne suffit pas."
+    },
+    "name": {
+      "question": "Comment reconnaître un appareil sans nom ?",
+      "answer": "Rapprochez puis éloignez le vôtre et comparez les identifiants. La puissance seule ne révèle pas le propriétaire."
+    },
+    "rssi": {
+      "question": "Que signifie RSSI ?",
+      "answer": "C’est la puissance du signal reçu. −50 dBm est plus fort que −80 dBm."
+    },
+    "distance": {
+      "question": "94 points signifient-ils 94 cm ?",
+      "answer": "Non. Le score sur 100 indique une force relative, pas une distance."
+    },
+    "direction": {
+      "question": "Dans quelle direction aller ?",
+      "answer": "Avancez et marquez une pause. Si les barres restent plus hautes, continuez. Sinon, revenez et changez de direction."
+    },
+    "fluctuations": {
+      "question": "Pourquoi le signal varie-t-il à l’arrêt ?",
+      "answer": "Les murs et votre corps influencent la réception. Gardez le même angle et comparez plusieurs mesures."
+    },
+    "gps": {
+      "question": "Puis-je voir une carte ou faire sonner l’appareil ?",
+      "answer": "Non. La détection se limite au signal reçu à proximité, sans GPS ni sonnerie."
+    },
+    "permissions": {
+      "question": "Pourquoi Android demande-t-il une autorisation ?",
+      "answer": "Android 12 et versions ultérieures demandent les appareils à proximité. Jusqu’à Android 11, la localisation peut être requise. L’appli ne lit pas vos coordonnées GPS."
+    },
+    "background": {
+      "question": "La recherche continue-t-elle en arrière-plan ?",
+      "answer": "Elle se met en pause. Revenez à BLE Finder pour reprendre."
+    },
+    "saved": {
+      "question": "Comment nommer mes clés ?",
+      "answer": "Touchez le crayon. Le nom reste sur ce téléphone et peut nécessiter une mise à jour si l’adresse Bluetooth change."
+    },
+    "delete": {
+      "question": "Comment effacer les noms ?",
+      "answer": "Supprimez tous les noms dans les réglages. Vider la liste ne supprime que les résultats actuels."
+    },
+    "price": {
+      "question": "Faut-il un compte ou un abonnement ?",
+      "answer": "Non. Recherche, jauge et noms sont gratuits avec publicité. Consultez la politique de confidentialité ci-dessous."
+    }
+  }
+}

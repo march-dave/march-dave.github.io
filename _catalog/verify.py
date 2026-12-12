@@ -1,7 +1,6 @@
 """Verify offline navigation, metadata, language, UTM tags and deployment settings."""
 from html.parser import HTMLParser
 from pathlib import Path
-import csv
 import json
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -44,23 +43,26 @@ class Audit(HTMLParser):
         if name=='details':self.faq_id=None
         if name==self.faq_field:self.faq_field=None
 domain='https://march-dave.github.io'
-languages={'':'en','ko':'ko','es':'es','ja':'ja','pt-br':'pt-BR'}
-faq_languages=('en','ko','ja','es','pt-BR')
-with (root/'faq.tsv').open(encoding='utf8') as stream:
-    faq_rows=list(csv.reader(stream,delimiter='\t'))
-assert len(faq_rows)==16
+names=json.loads((root/'languages.json').read_text())
+languages={('' if k=='en' else k.lower()):k for k in names}
+translations={code:json.loads((root/'locales'/f'{code}.json').read_text()) for code in names}
+anchors=json.loads((root/'order.json').read_text())['faq']
+assert len(anchors)==16
 def check_faq(doc,code):
-    n=faq_languages.index(code)
-    assert list(doc.faq)==[row[0] for row in faq_rows],code
-    for row in faq_rows:
-        key=row[0]
+    assert list(doc.faq)==anchors,code
+    for key in anchors:
+        original=translations[code]['faq'][key]
         q,a=doc.faq[key]['summary'],doc.faq[key]['p']
-        assert (q,a)==(row[1+n],row[1+len(faq_languages)+n]),(code,key)
-        assert q.endswith(('?', '？')) and a and not a.endswith(('?', '？')),(code,key,q)
+        assert (q,a)==(original['question'],original['answer']),(code,key)
+        punctuation=('?', '？', '؟')
+        assert q.endswith(punctuation) and a and not a.endswith(punctuation),(code,key,q)
         for text in (q,a):
-            assert bool(re.search('[가-힣]',text))==(code=='ko'),(code,key,text)
-            assert bool(re.search('[ぁ-んァ-ン]',text))==(code=='ja'),(code,key,text)
+            for pattern,language in [('[가-힣]','ko'),('[ぁ-んァ-ン]','ja'),('[ऀ-ॿ]','hi'),('[ก-๙]','th'),('[А-Яа-я]','ru')]:
+                assert bool(re.search(pattern,text))==(code==language),(code,key,text)
+            assert bool(re.search('[ء-ي]',text))==(code in ('ar','fa')),(code,key,text)
+            if code.startswith('zh-'): assert re.search('[一-鿿]',text)
         assert q.startswith('¿')==(code=='es'),(code,key,q)
+        assert len({loc['faq'][key]['answer'] for loc in translations.values()})==len(names),key
 pages={}
 for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html')]:
     if f.parent.name=='sumfall':continue
@@ -78,8 +80,12 @@ for f,p in pages.items():
     slug=parts[0] if parts else ''
     tags=[k for k,_ in p.tags]
     assert tags.count('title')==tags.count('h1')==1 and p.ld,f
-    assert ('html',{'lang':code}) in p.tags
-    assert tags.count('details')==(17 if slug=='ble-finder' else 1)
+    assert ('html',{'lang':code,**({'dir':'rtl'} if code in ('ar','fa') else {})}) in p.tags
+    assert sum(k=='a' and 'hreflang' in d for k,d in p.tags)==len(names)
+    assert all(v.strip() for v in translations[code]['ui'].values())
+    supported=apps.get(slug,{}).get('languages',[])
+    assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    assert tags.count('details')==(17 if slug=='ble-finder' else 1)+bool(supported)
     if slug=='ble-finder':check_faq(p,code)
     canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
     expected.add(canonical)
@@ -108,9 +114,15 @@ for f,p in pages.items():
         continue
     assert len(play)==1
     a=apps.get(slug,apps['ble-finder'])
-    assert play[0]==dict(id=[a['id']],hl=[code.replace('-','_')],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']]),f
+    assert play[0]==dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']]),f
     if slug:
         assert a['privacy'] in p.links and p.ld[0]['downloadUrl'].endswith('id='+a['id'])
+        if slug!='ble-finder':
+            copy=translations[code]['apps'][slug]
+            assert p.ld[0]['description']==copy['summary'] and copy['how']
+            assert len(p.ld[0]['screenshot'])==a['count']
+            for shot in p.ld[0]['screenshot']:
+                assert urlsplit(shot).path in p.links
         for shot in p.ld[0]['screenshot']:
             assert (site/urlsplit(shot).path.lstrip('/')).is_file(),shot
     else:assert tags.count('article')==len(apps)

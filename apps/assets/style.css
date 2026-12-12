@@ -188,3 +188,63 @@ body:has(dialog[open]){overflow:hidden}
   .brand img{width:24px;height:24px}
 }
 @media(max-width:359px){.languages .i{display:none}}
+
+/* Keep all language names visible on large screens and scrollable on phones. */
+.languages div{
+  width:min(386px,100vw - 2 * var(--pad));max-height:min(70vh,calc(100dvh - 112px));
+  overflow:auto;overscroll-behavior:contain;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:2px;right:auto;inset-inline-end:0
+}
+.languages[open] div{display:grid}
+.languages a{line-height:1.45;padding:11px 12px;text-align:start;letter-spacing:normal}
+.languages summary{letter-spacing:normal}
+.languages a[aria-current]{box-shadow:inset 0 0 0 1px #b6c9ff}
+.languages a:focus-visible{outline-offset:-2px}
+@media(max-width:420px){
+  .languages a{font-size:14px;padding:11px 7px}
+  .languages summary{font-size:13px}
+}
+@media(max-width:380px){.languages .i{display:none}}
+@media(max-width:360px){.languages a{font-size:13px;padding-inline:5px}}
+:where(html:not(:lang(en),:lang(ko),:lang(ja),:lang(es),:lang(pt-BR))) .hero h1{
+  font-size:clamp(32px,4.1vw,57px);line-height:1.16;overflow-wrap:anywhere;hyphens:auto
+}
+:lang(hi) .hero h1,:lang(ar) .hero h1{line-height:1.35;letter-spacing:normal}
+html:is(:lang(hi),:lang(ar)) :is(h1,h2,h3,summary,p,nav,.btn,.app-label){letter-spacing:normal;line-height:1.55}
+html:is(:lang(hi),:lang(ar)) .hero h1{line-height:1.35}
+html:lang(zh) :is(h1,h2,h3,summary,p,nav,.btn){letter-spacing:normal;line-height:1.5}
+html:lang(zh) .hero h1{line-height:1.23}
+@media(max-width:720px){
+  :where(html:not(:lang(en),:lang(ko),:lang(ja),:lang(es),:lang(pt-BR))) .hero h1{font-size:clamp(26px,7vw,44px)}
+  .hero-copy,.hero-copy p,.product-text,h2,h3,.btn,.card p{overflow-wrap:anywhere;hyphens:auto}
+  .actions{flex-wrap:wrap}
+}
+@media(min-width:721px) and (max-width:900px){
+  .catalog h2{max-width:calc(100% - 280px)}
+}
+html[dir=rtl] .hero{background:radial-gradient(ellipse 49% 110% at 18% 95%,#145f79,transparent 74%),linear-gradient(252deg,#0a132e 14%,#0e2048 62%,#142d61)}
+[dir=rtl] .hero-copy{padding-inline-start:clamp(30px,5vw,76px);padding-inline-end:0}
+[dir=rtl] .stage{direction:ltr}
+[dir=rtl] .back svg,[dir=rtl] .card svg,[dir=rtl] .actions svg,[dir=rtl] .watch svg,[dir=rtl] dialog :is(.next,.prev) svg{scale:-1 1}
+[dir=rtl] .card .i{left:18px;right:auto}
+[dir=rtl] .controls label{right:auto;left:0}
+[dir=rtl] footer strong{margin:0 0 0 auto}
+[dir=rtl] .product h1,[dir=rtl] .card h3{direction:ltr;text-align:right}
+[dir=rtl] :is(.demo p,.faq p){line-height:1.9}
+[dir=rtl] .languages div{direction:rtl}
+[dir=rtl] .languages a{text-align:right}
+[dir=rtl] input[type=email]{direction:ltr}
+@media(max-width:720px){[dir=rtl] .hero-copy{padding-inline:20px}}
+@media(max-width:460px){[dir=rtl] .card h3{margin:0 0 0 21px}}
+.languages[open] summary:after{content:""}
+.languages a[lang=ar],.languages a[lang=fa]{letter-spacing:normal}
+html:lang(fa) :is(h1,h2,h3,summary,p,nav,.btn,.app-label),
+html:lang(th) :is(h1,h2,h3,summary,p,nav,.btn,.app-label){letter-spacing:normal;line-height:1.55}
+html:is(:lang(fa),:lang(th)) .hero h1{line-height:1.35}
+.app-languages{border:0;margin-top:16px}
+.app-languages summary{padding:6px 0;font-size:15px;justify-content:flex-start;gap:12px;width:fit-content;color:var(--blue)}
+.app-languages summary:after{font-size:20px}
+.app-languages p{font-size:14px;line-height:1.75;padding:5px 0}
+.hero .app-languages summary{color:#ddf2ff}
+@media(min-width:961px){.languages div{width:518px;grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.app-languages{margin-top:9px}.app-languages summary{font-size:14px}}

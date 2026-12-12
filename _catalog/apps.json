@@ -5,7 +5,16 @@
     "title": "AR Measure Toolbox",
     "name": "AR Measure Toolbox",
     "privacy": "https://sites.google.com/view/ar-measure-toolbox/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "pt-BR",
+      "fr",
+      "hi",
+      "fa",
+      "de",
+      "vi"
+    ]
   },
   {
     "id": "com.atomichabittracker",
@@ -29,7 +38,11 @@
     "title": "BLE Finder: Bluetooth Scanner",
     "name": "BLE Finder",
     "privacy": "https://sites.google.com/view/diamond-dave/blefinder",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.chefscan",
@@ -37,7 +50,20 @@
     "title": "Chef Scan: Photo to Recipe",
     "name": "Chef Scan",
     "privacy": "https://chefscan-haiku.ysangy.workers.dev/privacy",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "ja",
+      "it",
+      "hi",
+      "id",
+      "tr"
+    ]
   },
   {
     "id": "com.coinflipdeckiderapp",
@@ -61,7 +87,11 @@
     "title": "Clap Finder",
     "name": "Clap Finder",
     "privacy": "https://sites.google.com/view/diamond-dave/clapfinder",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.diamonddave.lunacycle",
@@ -69,7 +99,23 @@
     "title": "LunaCycle: Period Tracker",
     "name": "LunaCycle",
     "privacy": "https://sites.google.com/view/diamond-dave/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "id",
+      "ar",
+      "hi",
+      "es",
+      "pt-BR",
+      "fr",
+      "ro",
+      "hu",
+      "de",
+      "zh-Hant",
+      "zh-Hans"
+    ]
   },
   {
     "id": "com.diamonddave.partynaut",
@@ -93,7 +139,24 @@
     "title": "TunoWave Radio - World FM Live",
     "name": "TunoWave Radio",
     "privacy": "https://sites.google.com/view/diamond-dave/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "id",
+      "ar",
+      "hi",
+      "es",
+      "pt-BR",
+      "fr",
+      "ro",
+      "hu",
+      "de",
+      "it",
+      "zh-Hant",
+      "zh-Hans"
+    ]
   },
   {
     "id": "com.diamonddave.wifipulse",
@@ -101,7 +164,11 @@
     "title": "WiFiPulse Launcher",
     "name": "WiFiPulse Launcher",
     "privacy": "https://wifipulse-launcher-privacy.diamond-dave.chatgpt.site/privacy-policy",
-    "count": 2
+    "count": 2,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.echonote",
@@ -133,7 +200,16 @@
     "title": "Magnetometer: Metal Detector",
     "name": "Magnetometer",
     "privacy": "https://sites.google.com/view/diamond-dave/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "es",
+      "fr",
+      "ar",
+      "ru",
+      "fa",
+      "pt-BR"
+    ]
   },
   {
     "id": "com.magnifierpro",
@@ -173,7 +249,11 @@
     "title": "OpenDocs: PDF & Office Reader",
     "name": "OpenDocs",
     "privacy": "https://sites.google.com/view/diamond-dave/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.pesodollarconverterpro",
@@ -197,7 +277,11 @@
     "title": "QuickDock home",
     "name": "QuickDock home",
     "privacy": "https://quickdock-home-privacy.diamond-dave.chatgpt.site",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.raycraftshapeapp",
@@ -221,7 +305,26 @@
     "title": "Skreela: Floating Screenshot",
     "name": "Skreela",
     "privacy": "https://sites.google.com/view/diamond-dave/skreela",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ar",
+      "de",
+      "es",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "pt-BR",
+      "ru",
+      "th",
+      "tr",
+      "vi",
+      "zh-Hans",
+      "zh-Hant"
+    ]
   },
   {
     "id": "com.smartfartapp",
@@ -253,7 +356,11 @@
     "title": "SumFall 10",
     "name": "SumFall 10",
     "privacy": "https://sites.google.com/view/diamond-dave/home",
-    "count": 3
+    "count": 3,
+    "languages": [
+      "en",
+      "ko"
+    ]
   },
   {
     "id": "com.timebeacon",

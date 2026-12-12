@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "All apps",
+    "tools": "Tools",
+    "daily": "Everyday",
+    "audio": "Audio",
+    "travel": "Travel",
+    "style": "Personalization",
+    "games": "Games"
+  },
+  "ui": {
+    "get": "Get it on Google Play",
+    "headline": "Find your lost<br><em>Bluetooth gear.</em>",
+    "lead": "Follow the live signal gauge on your Android phone to find nearby earbuds, trackers and other BLE devices.",
+    "explore": "Explore BLE Finder",
+    "how": "How it works",
+    "strong": "BLE Finder showing a strong signal of 94 out of 100 and a history of recent readings.",
+    "find": "Finding a device",
+    "signal": "Reading the signal",
+    "settings": "Settings and privacy",
+    "questions": "Frequently asked questions",
+    "shots": "Screenshots",
+    "close": "Close",
+    "prev": "Previous",
+    "next": "Next",
+    "zoom": "Enlarge",
+    "scan": "Scan nearby",
+    "scanBody": "Turn on Bluetooth, allow scanning and tap Start Scan. Look for a device you own in the list.",
+    "gauge": "Watch the gauge",
+    "gaugeBody": "Select your device. Move a few steps and pause. Taller bars over several readings mean a stronger signal.",
+    "save": "Save a familiar name",
+    "saveBody": "After you find it, tap the pencil in the list. Save a label such as “Keys” so you can recognize the device next time.",
+    "conditions": "The device needs power and must be broadcasting a Bluetooth Low Energy signal within range. A closed earbud case can stop the signal. The gauge shows relative strength, so it cannot give an exact distance or a GPS location.",
+    "guideTitle": "How to find a nearby BLE device",
+    "version": "Screens from BLE Finder 1.1.4 in English. Labels may differ on your phone.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Watch the walkthrough on YouTube",
+    "strength": "How strong is the signal?",
+    "demo": "Try a sample RSSI value. A reading of −55 dBm gives a higher score than −75 dBm. The live app smooths readings as you move. This example uses a single value and never scans your surroundings.",
+    "sample": "Sample signal",
+    "catalog": "Android apps by diamond-dave",
+    "catalogDesc": "Browse Android apps by diamond-dave, from BLE Finder and AR Measure Toolbox to live radio, travel tools and games. See screenshots and step-by-step guides.",
+    "search": "Search apps",
+    "browse": "Explore apps",
+    "categories": "Categories",
+    "empty": "No matching apps.",
+    "clear": "Clear search and filters",
+    "bleTitle": "BLE Finder for Android | Find a lost Bluetooth device",
+    "bleDesc": "Learn how to find nearby earbuds, tags and trackers with BLE Finder for Android. Follow the signal gauge, recognize a device and troubleshoot missed scans.",
+    "screen": "screen",
+    "start": "Getting started",
+    "all": "All apps",
+    "privacy": "Privacy policy",
+    "more": "More apps",
+    "skip": "Skip to content",
+    "apps": "Apps",
+    "guide": "BLE Finder guide",
+    "faq": "FAQ",
+    "playGame": "Play in your browser",
+    "homeTitle": "TechConsult Pro · IT consulting and Android apps",
+    "hero": "IT consulting &amp;<br><em>Android apps.</em>",
+    "intro": "We build software for businesses and everyday tools for Android. Explore our apps or talk to us about your next project.",
+    "services": "Services",
+    "contact": "Contact",
+    "featured": "Featured apps",
+    "about": "About us",
+    "bio": "Since 2010, TechConsult Pro has helped businesses plan cloud migrations, modernize existing software and launch mobile apps. We also publish Android apps on Google Play as diamond-dave.",
+    "expertise": "Technical expertise",
+    "cloud": "Cloud migration",
+    "cloudBody": "Plan a move to AWS, Azure or Google Cloud and review costs and security.",
+    "mobile": "Mobile development",
+    "mobileBody": "Design, build and maintain iOS and Android apps from prototype to store release.",
+    "digital": "Digital transformation",
+    "digitalBody": "Automate repetitive tasks and connect legacy systems to modern tools.",
+    "data": "Data and analytics",
+    "dataBody": "Build data warehouses, dashboards and real-time reports for your team.",
+    "infrastructure": "Infrastructure",
+    "infrastructureBody": "Review network performance, monitor capacity and plan for recovery.",
+    "development": "Software development",
+    "developmentBody": "Build custom software, integrate APIs and automate releases.",
+    "firstName": "First name",
+    "lastName": "Last name",
+    "email": "Email",
+    "company": "Company",
+    "service": "Select a service",
+    "message": "Message",
+    "send": "Send message",
+    "appLanguages": "In-app languages"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Find nearby Bluetooth devices by following their signal strength.",
+      "how": "Pick your own device from the scan results. Walk a few steps, pause, and compare the live gauge with the recent signal history."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Estimate distances and trace paths with your camera.",
+      "how": "On ARCore phones, scan a surface and tap points along a path. In Lite Mode, calibrate with a known length such as the short side of A4 paper. Keep the reference and target on the same plane. Check critical dimensions with a ruler."
+    },
+    "flight-beacon": {
+      "summary": "See which planes are flying overhead on a live map.",
+      "how": "Start with the area around you and select a plane on the map to see its flight details. Which aircraft appear depends on the available flight data."
+    },
+    "tunowave-radio": {
+      "summary": "Listen to live radio stations from around the world.",
+      "how": "Search for a station by name, country or genre. Save a favorite for tomorrow and set the sleep timer if you listen at night. Playback needs an internet connection."
+    },
+    "clap-finder": {
+      "summary": "Clap or whistle to make your misplaced phone respond.",
+      "how": "Turn detection on before putting your phone down. Try a clap or whistle from across the room, adjust the microphone sensitivity, and choose a sound, light or vibration alert."
+    },
+    "opendocs": {
+      "summary": "Read PDFs, spreadsheets and Office documents on Android.",
+      "how": "Choose a PDF, DOCX, spreadsheet or PPTX file, or browse a folder you select. OpenDocs remembers recent files so you can return to a document without signing in."
+    },
+    "chef-scan": {
+      "summary": "Turn a food photo into an editable recipe.",
+      "how": "Take a picture or pick one from your gallery. Review the suggested ingredients and quantities before saving. A photo alone cannot reveal every ingredient in a dish."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Explore high-frequency sounds with a compass display.",
+      "how": "Open the sound display and compare peaks as you turn the phone. Microphone response varies by model. This is an entertainment demo and cannot confirm whether a mosquito is nearby."
+    },
+    "magnetometer": {
+      "summary": "Watch magnetic field readings change as you move.",
+      "how": "Compare the live reading in microteslas with the history graph. A phone with a magnetic sensor can pick up field changes near magnets and some metals. It cannot identify every type of metal."
+    },
+    "magnifier-pro": {
+      "summary": "Zoom in on tiny print and freeze the view to read it.",
+      "how": "Aim the camera at a label, adjust the zoom, then freeze the frame. You can move the phone back to a comfortable reading position without losing your place."
+    },
+    "toronto-transit-tracker": {
+      "summary": "Plan a TTC trip and check Toronto transit service.",
+      "how": "Find a stop on the map and plan a trip from your starting point. Check service updates before leaving. This is an independent app, unaffiliated with the TTC and the City of Toronto."
+    },
+    "echonote": {
+      "summary": "Record voice notes and turn them into readable summaries.",
+      "how": "Record a thought, generate a transcript, then choose the language for your summary. Check names and numbers against the recording before sharing notes."
+    },
+    "spectrum-meter": {
+      "summary": "Compare the color temperature of different light sources.",
+      "how": "Point the camera at the same neutral surface under two lights. Compare the estimated color temperature and CIE coordinates. Results depend on the phone camera and lighting."
+    },
+    "course-compass": {
+      "summary": "Check your heading or follow your GPS course.",
+      "how": "With a compass sensor you can check your heading while standing still. On phones without one, move outdoors so GPS can estimate your direction of travel."
+    },
+    "lunacycle": {
+      "summary": "Keep a personal cycle calendar on your phone.",
+      "how": "Mark the first and last days of a period and add notes on symptoms. Cycle predictions are estimates based on your entries. Your log stays on your phone."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Keep track of a daily habit and see your streak.",
+      "how": "Start with one habit you can do today. Mark it complete, then open the monthly calendar to compare your current streak with your best one."
+    },
+    "timebeacon": {
+      "summary": "Count down to trips, birthdays and other milestones.",
+      "how": "Choose a date and time for each event and assign a color or emoji. Add a reminder for the events you want to hear about in advance."
+    },
+    "wifipulse-launcher": {
+      "summary": "Check Wi-Fi strength, speed and latency in one place.",
+      "how": "Check the Wi-Fi reading in dBm in two rooms, then run a speed test in each. The wireless link speed and the actual internet download speed can be different."
+    },
+    "skreela": {
+      "summary": "Capture and edit screenshots or record your screen.",
+      "how": "Place the floating capture button out of the way, open the screen you need and choose a screenshot or recording. Android will ask you to approve screen capture."
+    },
+    "sweep-pulse": {
+      "summary": "Review files in a chosen folder and check battery status.",
+      "how": "Choose a folder to scan. Review the temporary files, logs and installers in the results, then select only the files you intend to remove."
+    },
+    "prismmonitor": {
+      "summary": "Track battery, CPU and memory readings in live charts.",
+      "how": "Look at a chart before and after opening a demanding app. Compare CPU activity, battery temperature and memory use to see what changed."
+    },
+    "nimbus-securedns": {
+      "summary": "Choose a DNS provider and use DNS over HTTPS.",
+      "how": "Choose a resolver and enable the connection. DNS over HTTPS encrypts lookups between the phone and the resolver. It does not change your public IP address."
+    },
+    "currency-converter": {
+      "summary": "Compare amounts across more than 160 currencies.",
+      "how": "Select the source and destination currencies, then enter an amount. The displayed rate is a reference and may differ from the rate and fees at checkout."
+    },
+    "auralynx": {
+      "summary": "Compare pitch and movement in short voice sessions.",
+      "how": "Read a baseline phrase, then answer a prompt and compare pitch, energy and hand movement. The results are for reflection and cannot determine emotions or truthfulness."
+    },
+    "sonic-mask-voice": {
+      "summary": "Try different voice effects on a recording or typed text.",
+      "how": "Record a line or type it out, then try a robot voice or echo. Adjust the effect strength and save the version you like to your library."
+    },
+    "vibe-deckfuse": {
+      "summary": "Mix two tracks with a crossfader, EQ and effects.",
+      "how": "Load a track from your device into each deck. Move the crossfader to practice a transition, then add a loop or an echo to one side."
+    },
+    "quickdock-home": {
+      "summary": "Set up a home screen with large, readable tiles.",
+      "how": "Choose your favorite apps and adjust tile and text sizes to fit your screen. Select a city for the weather card if you prefer to keep location access off."
+    },
+    "vibe-edgeaura": {
+      "summary": "Add colorful edge lights to your wallpaper.",
+      "how": "Pick a wallpaper and adjust the glow around its edges. For a seasonal look, open Magical Scenes and choose Holiday Lights."
+    },
+    "vibe-screen": {
+      "summary": "Preview wallpapers for your home and lock screens.",
+      "how": "Open a full-screen preview before applying the image to your home screen, lock screen or both. You can feel the selection through tap feedback."
+    },
+    "vibe-volt": {
+      "summary": "Customize the charging screen and review past sessions.",
+      "how": "Choose a charging theme and connect the charger. Check the battery percentage and compare recent sessions on the charging dashboard."
+    },
+    "ray-craft": {
+      "summary": "Use the flashlight or display colors, shapes and text.",
+      "how": "For a sign someone can read across the room, choose text mode and enter a short message. Switch to a solid color for a simple screen light."
+    },
+    "dinner-spinner": {
+      "summary": "Spin a wheel for a dinner idea that fits your preferences.",
+      "how": "Set your food preferences before spinning. When a meal catches your eye, open the recipe and review the ingredients for your shopping list."
+    },
+    "partynaut": {
+      "summary": "Pass one phone around for quick party games.",
+      "how": "Add the players and choose a short challenge. Try drawing the roundest circle, then pass the phone to the next player to compare results."
+    },
+    "sumfall-10": {
+      "summary": "Clear number blocks by making a total of ten.",
+      "how": "Look for a pair such as 6 and 4. Before you clear it, check whether you will need either number to make a different combination on the board."
+    },
+    "memory-card-game": {
+      "summary": "Find matching pairs at your own pace.",
+      "how": "Turn over two cards and remember their positions if they differ. Take as much time as you need to find the pairs."
+    },
+    "coin-flip": {
+      "summary": "Make a quick choice with a virtual coin toss.",
+      "how": "Assign an option to heads and another to tails. Tap the coin to settle who goes first or which movie to watch."
+    },
+    "fart-app": {
+      "summary": "Play a silly sound effect with one tap.",
+      "how": "Set the media volume to a comfortable level and tap the button to play the sound. Tap again to repeat it."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Can I find a lost earbud at home?",
+      "answer": "If the earbud is awake and broadcasting Bluetooth Low Energy (BLE), it may appear in a scan. Start near the last place you used it. Some earbuds stop broadcasting inside a closed charging case or when connected to another device."
+    },
+    "fitness": {
+      "question": "Will my fitness tracker or Bluetooth tag show up?",
+      "answer": "Only devices broadcasting a compatible BLE signal within your phone’s range can appear. Check by scanning while you have the tracker in hand. A Bluetooth logo alone does not guarantee it will be visible."
+    },
+    "off": {
+      "question": "Can I find a device with a dead battery?",
+      "answer": "A device that has stopped transmitting cannot be located by a live scan. If its battery is empty, try the manufacturer’s app for a previously saved location, if available."
+    },
+    "pair": {
+      "question": "Do I need to pair the device first?",
+      "answer": "No. BLE Finder listens for nearby BLE broadcasts. It does not pair with or connect to the device. Your phone’s Bluetooth must be on."
+    },
+    "missing": {
+      "question": "Why is my Bluetooth device missing from the list?",
+      "answer": "Confirm that Bluetooth and scanning permissions are on. Move closer, wake the device if possible, and scan again. Devices that only use classic Bluetooth or stop advertising while asleep may be invisible."
+    },
+    "name": {
+      "question": "How do I recognize an unnamed device?",
+      "answer": "Some devices omit their name from the broadcast. When you have your own device, move it closer and farther away and compare the signal changes with its ID. Give it a name once you are sure. Signal strength alone cannot identify an owner."
+    },
+    "rssi": {
+      "question": "What does RSSI mean?",
+      "answer": "RSSI stands for received signal strength indicator. It tells you how strongly your phone receives a radio signal. In dBm, −50 is stronger than −80. On the app’s gauge, a higher score means a stronger signal."
+    },
+    "distance": {
+      "question": "Does a score of 94 mean 94 centimeters away?",
+      "answer": "No. The gauge shows relative signal strength on a scale of 100. Compare readings from different spots for the same device. The score cannot tell you a distance in feet or meters."
+    },
+    "direction": {
+      "question": "How can I tell which way to walk?",
+      "answer": "Take a few steps, pause and watch several bars in the history. If the bars stay taller, try another few steps in that direction. If they drop, return to the previous spot and try a different direction."
+    },
+    "fluctuations": {
+      "question": "Why does the signal jump while I stand still?",
+      "answer": "Walls, a bag, your body and the angle of the phone can affect reception. Keep the phone at a similar height and angle and compare several readings before changing course."
+    },
+    "gps": {
+      "question": "Can I see the device on a map or make it ring?",
+      "answer": "BLE Finder uses the signal reaching your phone. It does not show a GPS location or play a sound on the lost device. If the device is outside Bluetooth range, a nearby scan cannot locate it."
+    },
+    "permissions": {
+      "question": "Why does Android ask for permission?",
+      "answer": "Android 12 and later use Nearby devices permission for scanning. On Android 11 and earlier, Android may ask for location access to scan. BLE Finder uses Bluetooth signal strength without reading your GPS coordinates."
+    },
+    "background": {
+      "question": "Can I scan while another app is open?",
+      "answer": "Scanning pauses when BLE Finder goes into the background. Keep the app on screen during your search. Return to the app to resume the scan."
+    },
+    "saved": {
+      "question": "Can I save a name for my keys or tracker?",
+      "answer": "Tap the pencil next to the device and enter a label. It is saved on this phone only. If the tracker changes its Bluetooth address, you may need to name it again."
+    },
+    "delete": {
+      "question": "How do I remove saved names?",
+      "answer": "Open Settings and choose Delete all saved names to remove the labels stored by BLE Finder. Clear List only resets the current scan results."
+    },
+    "price": {
+      "question": "Does BLE Finder require a subscription or account?",
+      "answer": "You can scan, use the gauge and save names for free without signing up. The Android app includes ads. See the privacy policy below for information about advertising, analytics and crash reports."
+    }
+  }
+}

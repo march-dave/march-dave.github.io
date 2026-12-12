@@ -1,0 +1,306 @@
+{
+  "categories": {
+    "all": "Alle",
+    "tools": "Werkzeuge",
+    "daily": "Alltag",
+    "audio": "Audio",
+    "travel": "Reisen",
+    "style": "Design",
+    "games": "Spiele"
+  },
+  "ui": {
+    "get": "Bei Google Play",
+    "headline": "Verlorene Bluetooth-Geräte<br><em>wiederfinden.</em>",
+    "lead": "Folge der Signalanzeige auf deinem Android-Gerät, um Kopfhörer, Tracker und BLE-Tags in der Nähe zu finden.",
+    "explore": "BLE Finder entdecken",
+    "how": "So geht’s",
+    "strong": "BLE Finder mit 94 von 100 Punkten und Signalverlauf",
+    "find": "Gerät finden",
+    "signal": "Signal verstehen",
+    "settings": "Einstellungen und Datenschutz",
+    "questions": "Häufige Fragen",
+    "shots": "Screenshots",
+    "close": "Schließen",
+    "prev": "Zurück",
+    "next": "Weiter",
+    "zoom": "Vergrößern",
+    "scan": "Umgebung scannen",
+    "scanBody": "Aktiviere Bluetooth, erlaube die Suche und tippe auf Start Scan.",
+    "gauge": "Anzeige beobachten",
+    "gaugeBody": "Wähle dein Gerät und gehe einige Schritte. Bleiben die Balken höher, ist das Signal stärker.",
+    "save": "Namen speichern",
+    "saveBody": "Tippe auf den Stift und vergib einen Namen wie „Schlüssel“.",
+    "conditions": "Das Gerät muss eingeschaltet sein und in Reichweite ein BLE-Signal senden. Ein geschlossenes Ladeetui kann es unterbrechen. Die Anzeige liefert weder eine genaue Entfernung noch GPS-Koordinaten.",
+    "guideTitle": "BLE-Geräte in der Nähe finden",
+    "version": "Englische Ansicht von BLE Finder 1.1.4. Beschriftungen können abweichen.",
+    "video": "2FR-nsHfqjM",
+    "watch": "Englisches Video auf YouTube ansehen",
+    "strength": "Wie stark ist das Signal?",
+    "demo": "Probiere einen RSSI-Wert aus. −55 dBm ergibt mehr Punkte als −75 dBm. Die App glättet mehrere Messwerte. Diese Demo nutzt nur einen Wert und scannt keine Geräte.",
+    "sample": "Beispielsignal",
+    "catalog": "Android-Apps von diamond-dave",
+    "catalogDesc": "Entdecke Android-Tools, Radio und Spiele mit Anleitungen und Screenshots.",
+    "search": "Apps suchen",
+    "browse": "Apps entdecken",
+    "categories": "Kategorien",
+    "empty": "Keine Treffer.",
+    "clear": "Suche und Filter löschen",
+    "bleTitle": "BLE Finder für Android · Bluetooth-Geräte finden",
+    "bleDesc": "So findest du Kopfhörer und Tags, vergleichst Signale und behebst Probleme bei der Suche.",
+    "screen": "Ansicht",
+    "start": "Erste Schritte",
+    "all": "Alle Apps",
+    "privacy": "Datenschutz",
+    "more": "Weitere Apps",
+    "skip": "Zum Inhalt",
+    "apps": "Apps",
+    "guide": "BLE Finder Anleitung",
+    "faq": "FAQ",
+    "playGame": "Im Browser spielen",
+    "homeTitle": "TechConsult Pro · IT-Beratung und Android-Apps",
+    "hero": "IT-Beratung und<br><em>Android-Apps.</em>",
+    "intro": "Wir entwickeln Unternehmenssoftware und praktische Android-Apps. Entdecke unsere Apps oder erzähle uns von deinem Projekt.",
+    "services": "Leistungen",
+    "contact": "Kontakt",
+    "featured": "Ausgewählte Apps",
+    "about": "Über uns",
+    "bio": "Seit 2010 unterstützt TechConsult Pro Unternehmen bei Cloud-Migrationen, Softwaremodernisierung und der Einführung mobiler Apps. Bei Google Play veröffentlichen wir als diamond-dave.",
+    "expertise": "Technologien",
+    "cloud": "Cloud-Migration",
+    "cloudBody": "Umstieg auf AWS, Azure oder Google Cloud planen und Kosten und Sicherheit prüfen.",
+    "mobile": "Mobile Entwicklung",
+    "mobileBody": "iOS- und Android-Apps vom Prototyp bis zur Veröffentlichung entwickeln und pflegen.",
+    "digital": "Digitalisierung",
+    "digitalBody": "Routineaufgaben automatisieren und Altsysteme anbinden.",
+    "data": "Datenanalyse",
+    "dataBody": "Data Warehouses, Dashboards und Echtzeitberichte erstellen.",
+    "infrastructure": "Infrastruktur",
+    "infrastructureBody": "Netzleistung und Kapazität überwachen und Wiederherstellung planen.",
+    "development": "Softwareentwicklung",
+    "developmentBody": "Individuelle Software erstellen, APIs einbinden und Releases automatisieren.",
+    "firstName": "Vorname",
+    "lastName": "Nachname",
+    "email": "E-Mail",
+    "company": "Firma",
+    "service": "Leistung auswählen",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "appLanguages": "Sprachen der App"
+  },
+  "apps": {
+    "ble-finder": {
+      "summary": "Bluetooth-Geräte per Signal finden.",
+      "how": "Wähle dein Gerät und vergleiche die Werte nach einigen Schritten."
+    },
+    "ar-measure-toolbox": {
+      "summary": "Strecken mit der Kamera schätzen.",
+      "how": "Markiere Punkte mit ARCore. Im Lite-Modus auf derselben Ebene kalibrieren. Wichtige Maße mit einem Lineal prüfen."
+    },
+    "flight-beacon": {
+      "summary": "Flugzeuge über dir erkennen.",
+      "how": "Tippe für verfügbare Flugdaten auf ein Flugzeug."
+    },
+    "tunowave-radio": {
+      "summary": "Weltweit Live-Radio hören.",
+      "how": "Suche nach Land oder Genre und stelle den Einschlaftimer. Internet erforderlich."
+    },
+    "clap-finder": {
+      "summary": "Handy durch Klatschen oder Pfeifen finden.",
+      "how": "Aktiviere vorher die Erkennung und passe die Mikrofonempfindlichkeit an."
+    },
+    "opendocs": {
+      "summary": "PDFs, Tabellen und Office-Dateien lesen.",
+      "how": "Öffne eine Datei und finde sie später im Verlauf."
+    },
+    "chef-scan": {
+      "summary": "Aus einem Foto ein Rezept erstellen.",
+      "how": "Prüfe Mengen und nicht sichtbare Zutaten vor dem Speichern."
+    },
+    "mosquito-detect-compass": {
+      "summary": "Hohe Töne auf einem Kompass erkunden.",
+      "how": "Drehe das Handy und vergleiche Spitzen. Das Spiel kann keine Mücken nachweisen."
+    },
+    "magnetometer": {
+      "summary": "Magnetfeldänderungen beobachten.",
+      "how": "Vergleiche Messung und Verlauf. Nicht alle Metalle sind erkennbar."
+    },
+    "magnifier-pro": {
+      "summary": "Kleingedrucktes vergrößern.",
+      "how": "Stelle den Zoom ein und friere das Bild ein."
+    },
+    "toronto-transit-tracker": {
+      "summary": "TTC-Fahrten in Toronto planen.",
+      "how": "Wähle eine Haltestelle und prüfe Meldungen. Unabhängig von TTC und Stadtverwaltung."
+    },
+    "echonote": {
+      "summary": "Sprachnotizen aufnehmen und zusammenfassen.",
+      "how": "Wähle die Sprache nach der Transkription. Prüfe Namen und Zahlen."
+    },
+    "spectrum-meter": {
+      "summary": "Farbtemperaturen vergleichen.",
+      "how": "Richte die Kamera auf dieselbe neutrale Fläche. Werte sind Schätzungen."
+    },
+    "course-compass": {
+      "summary": "Richtung per Kompass oder GPS prüfen.",
+      "how": "Ohne Kompasssensor bewege dich draußen für die GPS-Schätzung."
+    },
+    "lunacycle": {
+      "summary": "Zyklus auf dem Handy verfolgen.",
+      "how": "Trage Daten und Symptome ein. Prognosen sind Schätzungen, das Protokoll bleibt lokal."
+    },
+    "atomic-habit-tracker": {
+      "summary": "Tägliche Gewohnheiten verfolgen.",
+      "how": "Hake Aufgaben ab und vergleiche Serien im Kalender."
+    },
+    "timebeacon": {
+      "summary": "Tage bis zum Ereignis zählen.",
+      "how": "Lege Datum, Farbe und Erinnerung fest."
+    },
+    "wifipulse-launcher": {
+      "summary": "WLAN-Signal, Tempo und Latenz prüfen.",
+      "how": "Vergleiche zwei Räume. WLAN- und Internetgeschwindigkeit können abweichen."
+    },
+    "skreela": {
+      "summary": "Bildschirmfotos und Videos aufnehmen.",
+      "how": "Wähle über die schwebende Taste den Modus und erlaube die Aufnahme."
+    },
+    "sweep-pulse": {
+      "summary": "Dateien und Akkustand prüfen.",
+      "how": "Durchsuche einen Ordner und markiere nur gewünschte Dateien zum Löschen."
+    },
+    "prismmonitor": {
+      "summary": "Akku, CPU und Speicher beobachten.",
+      "how": "Vergleiche die Diagramme vor und nach einem App-Start."
+    },
+    "nimbus-securedns": {
+      "summary": "DNS über HTTPS nutzen.",
+      "how": "Wähle einen Anbieter und verschlüssele DNS-Anfragen. Die öffentliche IP bleibt gleich."
+    },
+    "currency-converter": {
+      "summary": "Über 160 Währungen vergleichen.",
+      "how": "Gib einen Betrag ein. Der tatsächliche Kurs kann abweichen."
+    },
+    "auralynx": {
+      "summary": "Stimme und Bewegungen vergleichen.",
+      "how": "Lies einen Satz und vergleiche Tonhöhe und Gesten. Keine Erkennung von Gefühlen oder Lügen."
+    },
+    "sonic-mask-voice": {
+      "summary": "Sprachaufnahmen und Text verfremden.",
+      "how": "Teste Echo oder Roboterstimme und speichere das Ergebnis."
+    },
+    "vibe-deckfuse": {
+      "summary": "Zwei Titel mit Effekten mischen.",
+      "how": "Lade je einen Titel und bewege den Crossfader."
+    },
+    "quickdock-home": {
+      "summary": "Startbildschirm mit großen Kacheln gestalten.",
+      "how": "Wähle Apps und passe die Schriftgröße an."
+    },
+    "vibe-edgeaura": {
+      "summary": "Leuchtränder für dein Hintergrundbild.",
+      "how": "Wähle ein Bild und passe den Schein an."
+    },
+    "vibe-screen": {
+      "summary": "Hintergrundbilder ausprobieren.",
+      "how": "Prüfe die Vorschau für Start- und Sperrbildschirm."
+    },
+    "vibe-volt": {
+      "summary": "Ladeanzeige anpassen.",
+      "how": "Wähle ein Design und vergleiche Ladevorgänge."
+    },
+    "ray-craft": {
+      "summary": "Taschenlampe, Farben und Texte anzeigen.",
+      "how": "Gib eine kurze Nachricht ein oder wähle eine Farbe."
+    },
+    "dinner-spinner": {
+      "summary": "Am Rad drehen und Abendessen wählen.",
+      "how": "Lege Vorlieben fest und prüfe die Zutaten."
+    },
+    "partynaut": {
+      "summary": "Gruppenspiele auf einem Handy.",
+      "how": "Füge Spieler hinzu und gib das Handy nach jeder Aufgabe weiter."
+    },
+    "sumfall-10": {
+      "summary": "Zahlenblöcke mit Summe zehn entfernen.",
+      "how": "Suche ein Paar wie 6 und 4."
+    },
+    "memory-card-game": {
+      "summary": "Passende Karten finden.",
+      "how": "Decke zwei Karten auf und merke dir ihre Position."
+    },
+    "coin-flip": {
+      "summary": "Per Münzwurf entscheiden.",
+      "how": "Ordne jeder Seite eine Option zu und tippe auf die Münze."
+    },
+    "fart-app": {
+      "summary": "Lustige Geräusche abspielen.",
+      "how": "Stelle die Lautstärke ein und tippe auf die Taste."
+    }
+  },
+  "faq": {
+    "earbuds": {
+      "question": "Kann ich einen Ohrhörer zu Hause finden?",
+      "answer": "Suche am letzten Einsatzort. Der Ohrhörer muss BLE senden. Manche senden im geschlossenen Etui oder bei bestehender Verbindung nicht."
+    },
+    "fitness": {
+      "question": "Erscheint mein Tracker oder Tag?",
+      "answer": "Teste ihn in der Nähe. Ein kompatibles BLE-Signal ist nötig, das Bluetooth-Logo allein reicht nicht."
+    },
+    "off": {
+      "question": "Und bei leerem Akku?",
+      "answer": "Ohne Signal ist keine Live-Suche möglich. Prüfe den letzten Standort in der Hersteller-App."
+    },
+    "pair": {
+      "question": "Ist eine Kopplung nötig?",
+      "answer": "Nein. Aktiviere Bluetooth. BLE Finder empfängt Signale ohne Verbindung."
+    },
+    "missing": {
+      "question": "Warum fehlt mein Gerät?",
+      "answer": "Prüfe Berechtigungen, gehe näher und wecke das Gerät. Klassisches Bluetooth allein reicht nicht."
+    },
+    "name": {
+      "question": "Wie erkenne ich namenlose Geräte?",
+      "answer": "Bewege dein Gerät und vergleiche Signal und ID. Die Stärke allein verrät keinen Besitzer."
+    },
+    "rssi": {
+      "question": "Was ist RSSI?",
+      "answer": "Die empfangene Signalstärke. −50 dBm ist stärker als −80 dBm."
+    },
+    "distance": {
+      "question": "Bedeuten 94 Punkte 94 cm?",
+      "answer": "Nein. Die Skala bis 100 zeigt die relative Stärke, keine Entfernung."
+    },
+    "direction": {
+      "question": "Wohin soll ich gehen?",
+      "answer": "Gehe ein paar Schritte und warte. Bleiben die Balken höher, gehe weiter. Sonst kehre um."
+    },
+    "fluctuations": {
+      "question": "Warum schwankt das Signal im Stand?",
+      "answer": "Wände und dein Körper beeinflussen es. Halte das Handy gleich und vergleiche mehrere Werte."
+    },
+    "gps": {
+      "question": "Kann ich das Gerät orten oder klingeln lassen?",
+      "answer": "Es gibt weder GPS-Karte noch Klingelfunktion. Nur Signale in Reichweite sind messbar."
+    },
+    "permissions": {
+      "question": "Warum verlangt Android Berechtigungen?",
+      "answer": "Ab Android 12 sind Geräte in der Nähe nötig. Bis Android 11 kann der Standort verlangt werden. Die App liest keine GPS-Koordinaten."
+    },
+    "background": {
+      "question": "Läuft die Suche im Hintergrund?",
+      "answer": "Sie pausiert. Öffne BLE Finder erneut, um fortzufahren."
+    },
+    "saved": {
+      "question": "Wie benenne ich meinen Schlüssel?",
+      "answer": "Tippe auf den Stift. Der Name bleibt lokal. Ändert sich die Bluetooth-Adresse, vergib ihn erneut."
+    },
+    "delete": {
+      "question": "Wie lösche ich die Namen?",
+      "answer": "Lösche alle Namen in den Einstellungen. Das Leeren der Liste entfernt nur Suchergebnisse."
+    },
+    "price": {
+      "question": "Brauche ich ein Konto oder Abo?",
+      "answer": "Nein. Suche, Anzeige und Namen sind kostenlos mit Werbung. Siehe Datenschutzerklärung."
+    }
+  }
+}
