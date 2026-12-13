@@ -93,7 +93,16 @@ for f,p in pages.items():
     review=apps.get(slug,{}).get('review')
     badges=[d for k,d in p.tags if k=='a' and d.get('class')=='review-badge']
     images=[d for k,d in p.tags if k=='img' and d.get('src','').startswith('/apps/assets/badges/')]
-    assert len(badges)==len(images)==int(bool(review)),f
+    mango=code=='ko' and slug=='ble-finder'
+    assert len(badges)==int(bool(review)) and len(images)==len(badges)+int(mango),f
+    referrals=[d for k,d in p.tags if k=='a' and 'mangomarket.ai.kr' in d.get('href','')]
+    assert len(referrals)==int(mango),f
+    if mango:
+        link=referrals[0]
+        assert link['href']=='https://www.mangomarket.ai.kr/service/blefinder?ref=blefinder',f
+        assert link['target']=='_blank' and {'sponsored','noopener','noreferrer'}<=set(link['rel'].split()),f
+        assert images[0]['src']=='/apps/assets/badges/mangomarket.svg' and '검은망고' in images[0]['alt'],f
+        assert link['aria-describedby'] in p.ids and 'mangomarket' in p.ids,f
     if review:
         link=badges[0]
         assert link['href']==review['url'] and link['target']=='_blank',f

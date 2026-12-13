@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="52" viewBox="0 0 200 52" role="img" aria-label="검은망고에서 만나보세요">
+  <title>검은망고에서 만나보세요</title>
+  <rect x="0.75" y="0.75" width="198.5" height="50.5" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <g>
+    <ellipse cx="24" cy="27.4" rx="13.2" ry="12.4" fill="#111827"/>
+    <path d="M12.4 22.6c1.3-3.7 4.7-6.2 8.8-6.2 1.4 0 2.7.3 3.9.8-2.1 1.4-3.5 3.6-3.9 6.2-.4 2.9.7 5.7 2.9 7.6-4.7 1.1-9.5-.9-11.4-5-.4-1.1-.6-2.3-.3-3.4Z" fill="#3B4353" opacity="0.45"/>
+    <path d="M25.6 15.8c-.2-1.7.1-3 .9-3.9" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M29.6 14.6c2.9-2.6 6.9-2.9 9.9-.8-2.1 2.8-6 3.6-9.9.8Z" fill="#2563EB"/>
+    <ellipse cx="20.4" cy="26.6" rx="1.9" ry="2.4" fill="#FFFFFF"/>
+    <path d="M25.6 27.4q1.8-2.1 3.6 0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M21.6 30.8q1.8 1.7 3.6 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="46" y="23" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="800" fill="#111827" letter-spacing="-0.4">검은망고</text>
+  <text x="46" y="38" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="-0.2">에서 만나보세요</text>
+  <path d="M176 26h9m-3.4-3.4L185 26l-3.4 3.4" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

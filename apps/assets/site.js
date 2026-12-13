@@ -74,7 +74,8 @@ const languages=document.querySelector('.languages');
 if (languages) {
   function keepSection() {
     const id=location.hash.slice(1);
-    const hash=id && document.getElementById(id) ? id : '';
+    const section=document.getElementById(id);
+    const hash=section && !section.closest('[data-locale-only]') ? id : '';
     for (const link of languages.querySelectorAll('a')) link.hash=hash;
   }
   keepSection();

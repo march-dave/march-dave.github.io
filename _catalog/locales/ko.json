@@ -91,7 +91,12 @@
   "apps": {
     "ble-finder": {
       "summary": "신호 세기를 따라 근처의 블루투스 기기를 찾아보세요.",
-      "how": "목록에서 내 기기를 선택하세요. 몇 걸음씩 이동한 뒤 잠시 멈춰 실시간 게이지와 신호 기록을 비교해 보세요."
+      "how": "목록에서 내 기기를 선택하세요. 몇 걸음씩 이동한 뒤 잠시 멈춰 실시간 게이지와 신호 기록을 비교해 보세요.",
+      "mangomarket": {
+        "url": "https://www.mangomarket.ai.kr/service/blefinder?ref=blefinder",
+        "label": "검은망고에서 BLE Finder 보기 (새 탭에서 열림)",
+        "notice": "개발자가 광고 혜택을 받을 수 있는 추천 링크입니다."
+      }
     },
     "ar-measure-toolbox": {
       "summary": "카메라로 길이와 여러 구간의 거리를 가늠해 보세요.",

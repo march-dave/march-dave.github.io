@@ -184,6 +184,13 @@ def write(lang, app=None):
             title=tr("bleTitle")
             description=tr("bleDesc")
             body=hero(False)+tutorial()+demo()+faq()
+            listing=locales[lang]['apps'][slug].get('mangomarket')
+            if listing:
+                body+=f"""
+<aside id="mangomarket" data-locale-only>
+<a class="watch" href="{e(listing['url'])}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
+<img src="{asset}badges/mangomarket.svg" width="200" height="52" alt="{e(listing['label'])}"></a>
+<p id="mangomarket-note"><small>{e(listing['notice'])}</small></p></aside>"""
         else:
             gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
