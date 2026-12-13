@@ -9,6 +9,7 @@
     "games": "游戏"
   },
   "ui": {
+    "englishReview": "阅读 {publisher} 的英文评测（在新标签页中打开）",
     "get": "在 Google Play 获取",
     "headline": "跟随信号，<br><em>找回蓝牙设备。</em>",
     "lead": "通过安卓手机上的实时信号强度，寻找附近的耳机、手环和低功耗蓝牙标签。",

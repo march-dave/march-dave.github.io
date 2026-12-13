@@ -94,6 +94,13 @@ def write(lang, app=None):
         return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
     def store(a,secondary=False):
         return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang))}">{tr("get")} {icon("out")}</a>'
+    def review_badge(a):
+        review = a.get('review')
+        if not review:
+            return ''
+        label = tr('englishReview').format(publisher=review['publisher'])
+        return (f'<a class="review-badge" href="{e(review["url"])}" target="_blank" rel="noopener noreferrer" title="{e(label)}">'
+                f'<img src="{asset}badges/{e(review["badge"])}" width="180" height="56" alt="{e(label)}">{icon("out")}</a>')
     def app_languages(a):
         supported = a.get('languages', [])
         if not supported:
@@ -182,7 +189,7 @@ def write(lang, app=None):
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
-<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p></div>
+<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}</div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')

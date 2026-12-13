@@ -9,6 +9,7 @@
     "games": "Trò chơi"
   },
   "ui": {
+    "englishReview": "Đọc bài đánh giá bằng tiếng Anh trên {publisher} (mở trong thẻ mới)",
     "get": "Xem trên Google Play",
     "headline": "Tìm lại thiết bị<br><em>Bluetooth của bạn</em>",
     "lead": "Theo dõi tín hiệu trên Android để tìm tai nghe, vòng đeo tay và thẻ BLE ở gần.",

@@ -50,6 +50,11 @@
     "title": "Chef Scan: Photo to Recipe",
     "name": "Chef Scan",
     "privacy": "https://chefscan-haiku.ysangy.workers.dev/privacy",
+    "review": {
+      "publisher": "Hand Daily Reviews",
+      "url": "https://reviews.handdaily.com/apps/chef-scan/",
+      "badge": "hand-daily-light.png"
+    },
     "count": 3,
     "languages": [
       "en",

@@ -9,6 +9,7 @@
     "games": "Jocuri"
   },
   "ui": {
+    "englishReview": "Citește recenzia în engleză pe {publisher} (se deschide într-o filă nouă)",
     "get": "Vezi în Google Play",
     "headline": "Regăsește-ți<br><em>dispozitivele Bluetooth.</em>",
     "lead": "Urmărește semnalul pe Android ca să găsești căști, brățări și etichete BLE din apropiere.",

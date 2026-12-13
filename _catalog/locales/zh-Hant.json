@@ -9,6 +9,7 @@
     "games": "遊戲"
   },
   "ui": {
+    "englishReview": "閱讀 {publisher} 的英文評測（在新分頁中開啟）",
     "get": "在 Google Play 獲取",
     "headline": "跟隨訊號，<br><em>找回藍牙裝置。</em>",
     "lead": "透過Android手機上的即時訊號強度，尋找附近的耳機、手環和低功耗藍牙標籤。",

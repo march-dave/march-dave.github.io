@@ -9,6 +9,7 @@
     "games": "Gim"
   },
   "ui": {
+    "englishReview": "Baca ulasan berbahasa Inggris di {publisher} (terbuka di tab baru)",
     "get": "Buka Google Play",
     "headline": "Temukan kembali<br><em>perangkat Bluetooth.</em>",
     "lead": "Ikuti kekuatan sinyal di Android untuk mencari earbud, gelang, dan tag BLE di sekitar Anda.",

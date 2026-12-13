@@ -9,6 +9,7 @@
     "games": "Oyunlar"
   },
   "ui": {
+    "englishReview": "{publisher} sitesindeki İngilizce incelemeyi okuyun (yeni sekmede açılır)",
     "get": "Google Play’de aç",
     "headline": "Kaybolan Bluetooth<br><em>cihazını bul.</em>",
     "lead": "Android telefonunda sinyali takip ederek yakındaki kulaklıkları, bileklikleri ve BLE etiketlerini bul.",

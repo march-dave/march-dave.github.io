@@ -9,6 +9,7 @@
     "games": "Games"
   },
   "ui": {
+    "englishReview": "Read the review on {publisher} (opens in a new tab)",
     "get": "Get it on Google Play",
     "headline": "Find your lost<br><em>Bluetooth gear.</em>",
     "lead": "Follow the live signal gauge on your Android phone to find nearby earbuds, trackers and other BLE devices.",

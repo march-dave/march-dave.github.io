@@ -9,6 +9,7 @@
     "games": "Juegos"
   },
   "ui": {
+    "englishReview": "Leer la reseña en inglés en {publisher} (se abre en una pestaña nueva)",
     "get": "Ver en Google Play",
     "headline": "Encuentra tus<br><em>dispositivos Bluetooth.</em>",
     "lead": "Sigue la señal en tu Android para encontrar auriculares, pulseras y etiquetas BLE cercanas.",

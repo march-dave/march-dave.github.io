@@ -14,6 +14,7 @@ Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap wit
 - `locales/<code>.json` holds all interface strings, categories, descriptions, instructions and FAQ pairs in one language. The headline and hero allow trusted HTML. Use matching keys in every locale.
 - `order.json` sets the app and FAQ order, stable anchors and categories. Keep BLE Finder first. The first four apps appear on the homepage.
 - `apps.json` stores Play IDs, screenshot counts, privacy URLs and optional app interface languages. Only set the latter after checking the app resources. Store listing translations and the language of a web page do not establish the languages available in an app.
+- Standard app detail pages can include a `review` entry with a `publisher`, a direct English review `url` and a local `badge` filename under `apps/assets/badges/`. Use the light-background artwork and keep email tracking links out of the site. The localized `englishReview` label identifies the publisher and the new tab.
 - Put complete translated screenshot sets under `apps/assets/shots/<lower-case-code>/` with the same filenames as the default set. The generator checks for every image in a set before switching the whole gallery.
 - For new locales check direction, punctuation, Play language codes and script checks in the generator and verifier. Test the menu and the longest headings on a narrow screen.
 - `site-tags.html` holds the Search Console verification tag, which only the home pages carry.

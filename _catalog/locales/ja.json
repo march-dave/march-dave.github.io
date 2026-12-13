@@ -9,6 +9,7 @@
     "games": "ゲーム"
   },
   "ui": {
+    "englishReview": "{publisher} の英語レビューを読む（新しいタブで開きます）",
     "get": "Google Playで入手",
     "headline": "Bluetooth機器を<br><em>電波で探そう。</em>",
     "lead": "Androidの信号ゲージを見ながら、近くのイヤホンやタグ、スマートバンドを探せます。",

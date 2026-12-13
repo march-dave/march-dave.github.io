@@ -9,6 +9,7 @@
     "games": "Játékok"
   },
   "ui": {
+    "englishReview": "Angol nyelvű teszt a {publisher} oldalán (új lapon nyílik meg)",
     "get": "Megnyitás a Google Playen",
     "headline": "Keresd meg a<br><em>Bluetooth-eszközöd!</em>",
     "lead": "Kövesd a jelet Androidon, hogy megtaláld a közeli fülhallgatót, karkötőt vagy BLE-jeladót.",

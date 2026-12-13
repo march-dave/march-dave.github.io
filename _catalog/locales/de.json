@@ -9,6 +9,7 @@
     "games": "Spiele"
   },
   "ui": {
+    "englishReview": "Englischen Testbericht auf {publisher} lesen (öffnet sich in einem neuen Tab)",
     "get": "Bei Google Play",
     "headline": "Verlorene Bluetooth-Geräte<br><em>wiederfinden.</em>",
     "lead": "Folge der Signalanzeige auf deinem Android-Gerät, um Kopfhörer, Tracker und BLE-Tags in der Nähe zu finden.",

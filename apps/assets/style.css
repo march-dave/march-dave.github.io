@@ -99,6 +99,9 @@ details[open] summary:after{content:"−"}details p{padding:0 0 22px;max-width:7
 .intro{font-size:20px;line-height:1.4;margin-bottom:28px}
 .product .btn{background:var(--ink);color:#fff}.product .btn:hover{background:var(--blue)}
 .product h2{margin:34px 0 10px;font-size:24px}
+.product .review-badge{display:flex;align-items:center;gap:8px;width:fit-content;max-width:100%;margin-top:22px;border-radius:9px;color:var(--muted)}
+.review-badge img{display:block;width:162px;min-width:0;height:auto}
+.review-badge:is(:hover,:focus-visible){color:var(--blue)}
 .screens{display:flex;align-items:center;justify-content:center;gap:12px;border-radius:22px;padding:6% 3%;background:#ecf0f8}
 .screens a{max-width:46%;flex:1;min-width:0}
 .screens img{box-shadow:0 6px 15px #0001}

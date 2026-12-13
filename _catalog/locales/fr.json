@@ -9,6 +9,7 @@
     "games": "Jeux"
   },
   "ui": {
+    "englishReview": "Lire le test en anglais sur {publisher} (ouverture dans un nouvel onglet)",
     "get": "Voir sur Google Play",
     "headline": "Retrouvez vos<br><em>appareils Bluetooth.</em>",
     "lead": "Suivez le signal sur Android pour retrouver écouteurs, bracelets et balises BLE à proximité.",

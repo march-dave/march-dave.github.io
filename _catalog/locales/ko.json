@@ -9,6 +9,7 @@
     "games": "게임"
   },
   "ui": {
+    "englishReview": "{publisher}에서 영어 리뷰 읽기 (새 탭에서 열림)",
     "get": "Google Play에서 받기",
     "headline": "잃어버린 블루투스 기기,<br><em>신호로 찾으세요.</em>",
     "lead": "안드로이드 휴대폰에서 실시간 신호 세기를 보면서 가까이에 있는 이어폰, 스마트 밴드, BLE 태그를 찾아보세요.",

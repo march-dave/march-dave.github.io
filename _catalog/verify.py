@@ -90,6 +90,19 @@ for f,p in pages.items():
     assert all(v.strip() for v in translations[code]['ui'].values())
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    review=apps.get(slug,{}).get('review')
+    badges=[d for k,d in p.tags if k=='a' and d.get('class')=='review-badge']
+    images=[d for k,d in p.tags if k=='img' and d.get('src','').startswith('/apps/assets/badges/')]
+    assert len(badges)==len(images)==int(bool(review)),f
+    if review:
+        link=badges[0]
+        assert link['href']==review['url'] and link['target']=='_blank',f
+        assert {'noopener','noreferrer'}<=set(link['rel'].split()),f
+        target=urlsplit(link['href'])
+        assert target.scheme=='https' and target.hostname and not target.query,f
+        assert images[0]['src']=='/apps/assets/badges/'+review['badge'],f
+        label=translations[code]['ui']['englishReview'].format(publisher=review['publisher'])
+        assert review['publisher'] in label and images[0]['alt']==link['title']==label,f
     assert tags.count('details')==(17 if slug=='ble-finder' else 1)+bool(supported)
     if slug=='ble-finder':check_faq(p,code)
     canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
@@ -126,6 +139,11 @@ for f,p in pages.items():
             copy=translations[code]['apps'][slug]
             assert p.ld[0]['description']==copy['summary'] and copy['how']
             assert len(p.ld[0]['screenshot'])==a['count']
+            if slug=='chef-scan' and code in supported:
+                folder='' if code=='en' else code.lower()+'/'
+                assert p.ld[0]['screenshot']==[
+                    f'{domain}/apps/assets/shots/{folder}{slug}-{i}.webp' for i in range(1,a['count']+1)
+                ],f
             for shot in p.ld[0]['screenshot']:
                 assert urlsplit(shot).path in p.links
         for shot in p.ld[0]['screenshot']:
