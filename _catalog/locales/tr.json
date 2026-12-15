@@ -15,7 +15,7 @@
     "lead": "Android telefonunda sinyali takip ederek yakındaki kulaklıkları, bileklikleri ve BLE etiketlerini bul.",
     "explore": "BLE Finder’ı keşfet",
     "how": "Nasıl çalışır?",
-    "strong": "BLE Finder’da 100 üzerinden 94 puan ve sinyal geçmişi",
+    "strong": "Kulaklık sinyali güçleniyor ve geçmişin üzerinde en iyi puan görünüyor.",
     "find": "Cihaz bulma",
     "signal": "Sinyali okuma",
     "settings": "Ayarlar ve gizlilik",
@@ -28,12 +28,12 @@
     "scan": "Yakını tara",
     "scanBody": "Bluetooth’u aç, taramaya izin ver ve Start Scan düğmesine dokun.",
     "gauge": "Göstergeyi izle",
-    "gaugeBody": "Cihazını seç, birkaç adım at ve dur. Çubuklar daha yüksekte kalırsa sinyal güçlenmiştir.",
+    "gaugeBody": "Cihazınızı seçin. Birkaç adım atıp durun. Değişim okuna bakın ve mevcut puanı en iyi puanla karşılaştırın.",
     "save": "Ad kaydet",
     "saveBody": "Kaleme dokun ve “Anahtarlar” gibi kolay tanınan bir ad yaz.",
     "conditions": "Cihaz açık olmalı ve menzil içinde BLE sinyali yaymalıdır. Kapalı kulaklık kutusu sinyali kesebilir. Gösterge kesin mesafeyi veya GPS konumunu vermez.",
     "guideTitle": "Yakındaki BLE cihazlarını bulma",
-    "version": "BLE Finder 1.1.4 İngilizce ekranları. Etiketler değişebilir.",
+    "version": "BLE Finder 1.2.0 İngilizce ekranları. Cihaz adları ve sinyal değerleri örnektir.",
     "video": "2FR-nsHfqjM",
     "watch": "İngilizce anlatımı YouTube’da izle",
     "strength": "Sinyal ne kadar güçlü?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Hesap veya abonelik gerekiyor mu?",
       "answer": "Hayır. Tarama, gösterge ve adlar reklamlarla ücretsizdir. Gizlilik politikasına bak."
+    }
+  },
+  "ble": {
+    "topics": "Cihaza ve işleme göre rehberler",
+    "check": "BLE Finder ile bulabilir miyim?",
+    "note": "Bildiğiniz seçenekleri işaretleyin. Kontrol bu sayfada yapılır. Tarama yapılmaz ve konum istenmez.",
+    "device": "Neyi kaybettiniz?",
+    "earbud": "Kulaklık",
+    "watch": "Akıllı saat veya bileklik",
+    "other": "Etiket veya başka bir BLE cihazı",
+    "power": "Şarjı kaldı mı?",
+    "case": "Kapalı şarj kutusunda mı?",
+    "near": "Son kullandığınız yere yakın mısınız?",
+    "yes": "Evet",
+    "no": "Hayır",
+    "unsure": "Emin değilim",
+    "go": "Nasıl arayacağımı göster",
+    "reset": "Baştan başla",
+    "ready": "Yakındaki cihazları tarayın. Cihazınız görünürse seçin ve birkaç adımda bir durarak sinyali karşılaştırın.",
+    "away": "Varsa üreticinin uygulamasında son konuma bakın. Oraya vardığınızda tarama yapın.",
+    "closed": "Kutu kapanınca kulaklık sinyali kesilebilir. Modeliniz destekliyorsa üreticinin uygulamasında kutunun son konumuna bakın.",
+    "maybe": "Son kullandığınız yerden başlayın. Tarama yalnızca cihaz yakında ve BLE sinyali gönderiyorsa işe yarar.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Kayıp Galaxy Buds nasıl bulunur?",
+        "lead": "Samsung Find kuruluysa kulaklıklarınızı seçin ve haritanın son güncellenme saatine bakın.",
+        "tip": "Orada ceplerinize ve şarj kutusuna bakın. Bazı modeller kutuda sinyal göndermez. Kulaklık yakında ve etkinse taramayı deneyin."
+      },
+      "airpods-android": {
+        "title": "Android ile AirPods bulma",
+        "lead": "AirPods’unuz Apple Hesabınıza bağlıysa önce tarayıcıda iCloud.com/find adresine gidin.",
+        "tip": "Yalnızca kendi AirPods’unuzu ayırt edebiliyorsanız sinyalleri karşılaştırın. BLE Finder, Apple haritasına erişemez veya cihaz sahibini doğrulayamaz."
+      },
+      "one-earbud": {
+        "title": "Kulaklığın kayıp tekini bulma",
+        "lead": "Yanınızdaki kulaklığı başka bir odaya bırakın. Böylece yanlış sinyali takip etmezsiniz.",
+        "tip": "Sandalyenin ve ardından çantanın yanında durun. Aynı yolu tekrarlayıp sinyalin sürekli en güçlü olduğu yeri kontrol edin. İki kulaklığın adı aynı olabilir."
+      },
+      "smartwatch": {
+        "title": "Kayıp akıllı saati bulma",
+        "lead": "Telefonda son eşitleme saatine bakın. Saat şarjda mıydı, bileğinizde miydi?",
+        "tip": "Şarj cihazından başlayarak geçtiğiniz yolu izleyin. Bağlı saat yayın yapmayı durdurabilir. Eşleştirmeyi değiştirmeden önce saatin bulma özelliğini deneyin."
+      },
+      "signal-strength": {
+        "title": "Bluetooth sinyal gücünü okuma",
+        "lead": "Aynı cihazı iki noktada karşılaştırın. −55 dBm, −75 dBm’den daha güçlüdür.",
+        "tip": "Telefonu aynı yükseklikte tutup en iyi puanı gördüğünüz yere dönün. Tek bir sıçrama sinyal yansımasından kaynaklanabilir."
+      },
+      "free-scanner": {
+        "title": "Ücretsiz BLE taraması",
+        "lead": "Android’de hesap açmadan tarama yapabilir, sinyal geçmişini görebilir ve ad kaydedebilirsiniz. Uygulama reklam içerir.",
+        "tip": "Kendi etiketinizle deneyin. Uzaklaştırıp yaklaştırın ve sinyali buna uyan kayda ad verin. Yalnızca uyumlu BLE yayınları görünür."
+      }
     }
   }
 }

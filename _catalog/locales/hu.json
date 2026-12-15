@@ -15,7 +15,7 @@
     "lead": "Kövesd a jelet Androidon, hogy megtaláld a közeli fülhallgatót, karkötőt vagy BLE-jeladót.",
     "explore": "A BLE Finder bemutatása",
     "how": "Használat",
-    "strong": "A BLE Finder 94 pontot mutat a 100-ból és a korábbi értékeket",
+    "strong": "A fülhallgató jele erősödik, az előzmények felett látható a legjobb pontszám.",
     "find": "Eszközkeresés",
     "signal": "A jel értelmezése",
     "settings": "Beállítások és adatvédelem",
@@ -28,12 +28,12 @@
     "scan": "Keresés a közelben",
     "scanBody": "Kapcsold be a Bluetooth-t, engedélyezd a keresést és nyomd meg a Start Scan gombot.",
     "gauge": "Figyeld a jelzőt",
-    "gaugeBody": "Válaszd ki az eszközt, lépj párat, majd állj meg. A tartósan magasabb oszlopok erősebb jelet mutatnak.",
+    "gaugeBody": "Válaszd ki az eszközt, lépj párat, majd állj meg. Figyeld a nyilat, és hasonlítsd össze az aktuális pontszámot a legjobbal.",
     "save": "Név mentése",
     "saveBody": "Koppints a ceruzára és adj meg egy nevet, például „Kulcs”.",
     "conditions": "A bekapcsolt eszköznek hatótávon belül BLE-jelet kell adnia. A zárt tok megszakíthatja a jelet. A kijelző nem mutat pontos távolságot vagy GPS-helyzetet.",
     "guideTitle": "Közeli BLE-eszköz keresése",
-    "version": "A BLE Finder 1.1.4 angol képernyői. A feliratok eltérhetnek.",
+    "version": "A BLE Finder 1.2.0 angol képernyői. Az eszköznevek és a mért értékek példák.",
     "video": "2FR-nsHfqjM",
     "watch": "Angol útmutató a YouTube-on",
     "strength": "Milyen erős a jel?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Kell fiók vagy előfizetés?",
       "answer": "Nem. A keresés, a jelző és a nevek ingyenesek, reklámokkal. Lásd az adatvédelmi tájékoztatót."
+    }
+  },
+  "ble": {
+    "topics": "Útmutatók eszköz és feladat szerint",
+    "check": "Megtalálhatom a BLE Finderrel?",
+    "note": "Válaszolj arra, amit tudsz. Az ellenőrzés ezen az oldalon történik, keresés és helyadatok nélkül.",
+    "device": "Mit vesztettél el?",
+    "earbud": "Fülhallgató",
+    "watch": "Okosóra vagy aktivitásmérő",
+    "other": "Jeladó vagy más BLE-eszköz",
+    "power": "Van még benne töltés?",
+    "case": "Zárt töltőtokban van?",
+    "near": "Közel vagy ahhoz a helyhez, ahol utoljára használtad?",
+    "yes": "Igen",
+    "no": "Nem",
+    "unsure": "Nem tudom",
+    "go": "Keresési tanácsok",
+    "reset": "Újrakezdés",
+    "ready": "Indíts keresést a közelben. Ha látod az eszközödet, válaszd ki, és néhány lépésenként megállva hasonlítsd össze a jelet.",
+    "away": "Ha elérhető, nézd meg az utolsó helyet a gyártó alkalmazásában. Odaérve indíts keresést.",
+    "closed": "A zárt tokban megszűnhet a jeladás. Ha a modell támogatja, nézd meg a tok utolsó helyét a gyártó alkalmazásában.",
+    "maybe": "Kezdd ott, ahol utoljára használtad. A keresés csak akkor segít, ha az eszköz a közelben BLE-jelet sugároz.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Elveszett Galaxy Buds keresése",
+        "lead": "Ha beállítottad a Samsung Find szolgáltatást, válaszd ki a fülhallgatót, és nézd meg a térkép utolsó frissítésének idejét.",
+        "tip": "Nézd át ott a zsebeidet és a tokot. Egyes modellek a tokban nem sugároznak jelet. Akkor keress, ha a fülhallgató a közelben van és aktív."
+      },
+      "airpods-android": {
+        "title": "AirPods keresése Androidon",
+        "lead": "Ha az AirPods az Apple-fiókodhoz tartozik, először nyisd meg az iCloud.com/find oldalt a böngészőben.",
+        "tip": "Csak akkor hasonlítsd össze a jeleket, ha felismered a saját AirPodsodat. A BLE Finder nem fér hozzá az Apple térképéhez, és nem igazolja a tulajdonost."
+      },
+      "one-earbud": {
+        "title": "Ha csak az egyik fülhallgató veszett el",
+        "lead": "A másik fülhallgatót hagyd egy másik szobában, nehogy annak a jelét kövesd.",
+        "tip": "Állj meg a széknél, majd a táskánál. Járd végig újra az utat, és nézd meg, hol marad a legerősebb a jel. A két oldal neve azonos lehet."
+      },
+      "smartwatch": {
+        "title": "Elveszett okosóra keresése",
+        "lead": "Nézd meg a telefonon az utolsó szinkronizálás idejét. Az óra a töltőn volt vagy a csuklódon?",
+        "tip": "A töltőtől indulva járd be újra az útvonalat. Csatlakozás közben az óra leállíthatja a jeladást. A párosítás módosítása előtt próbáld ki az óra keresőfunkcióját."
+      },
+      "signal-strength": {
+        "title": "A Bluetooth-jelerősség értelmezése",
+        "lead": "Ugyanazt az eszközt hasonlítsd össze két helyen. A −55 dBm erősebb a −75 dBm értéknél.",
+        "tip": "Tartsd a telefont azonos magasságban, és térj vissza a legjobb pontszám helyére. Egy kiugró értéket visszaverődés is okozhat."
+      },
+      "free-scanner": {
+        "title": "BLE-eszközök ingyenes keresése",
+        "lead": "Androidon fiók nélkül kereshetsz, megnézheted a jelek előzményeit és neveket menthetsz. Az alkalmazás hirdetéseket tartalmaz.",
+        "tip": "Próbáld ki a saját jeladóddal. Távolítsd el, majd hozd közelebb, és nevezd el a megfelelő sort. Csak kompatibilis BLE-jelek jelennek meg."
+      }
     }
   }
 }

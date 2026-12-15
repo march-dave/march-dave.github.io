@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 import json
 import re
+import ble
 from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as xml
 root=Path(__file__).resolve().parent
@@ -66,7 +67,7 @@ def check_faq(doc,code):
 analytics=(root/'analytics.html').read_text()
 verification=(root/'site-tags.html').read_text()
 pages={}
-for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html')]:
+for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/ble-finder/*/index.html')]:
     if f.parent.name=='sumfall':continue
     text=f.read_text()
     # Every page carries the Google tag once. Only home pages carry the Search Console tag.
@@ -74,7 +75,7 @@ for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glo
     doc=Audit()
     doc.feed(text)
     pages[f]=doc
-assert len(pages)==len(languages)*(len(apps)+2),len(pages)
+assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES)),len(pages)
 expected={domain+'/sumfall/'}
 for f,p in pages.items():
     parts=list(f.relative_to(site).parts[:-1])
@@ -83,7 +84,38 @@ for f,p in pages.items():
     locale=parts.pop(0) if parts and parts[0] in languages else ''
     code=languages[locale]
     slug=parts[0] if parts else ''
+    topic=parts[1] if len(parts)>1 else None
+    assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)),f
+    route='/'.join(parts)
     tags=[k for k,_ in p.tags]
+    ble_assets='/apps/assets/ble-finder/'
+    assert p.links.count(ble_assets+'referrals.js')==int(catalog and slug in ('','ble-finder')),f
+    for resource in ('guide.js','guide.css'):
+        assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
+    if slug=='ble-finder':
+        strings=translations[code]['ble']
+        assert set(strings)==set(translations['en']['ble']),code
+        assert set(strings['guides'])==set(ble.GUIDES),code
+        assert all(v.strip() for k,v in strings.items() if k!='guides'),code
+        assert set(d['data-topic'] for k,d in p.tags if 'data-topic' in d)==set(ble.GUIDES)-{topic},f
+        assert ('check' in p.ids)==(not topic),f
+        assert '1.1.4' not in f.read_text() and '1.2.0' in f.read_text(),f
+        if topic:
+            content=strings['guides'][topic]
+            assert set(content)=={'title','lead','tip'} and all(v.strip() for v in content.values()),f
+            for key,value in content.items():
+                if code!='en':
+                    assert value!=translations['en']['ble']['guides'][topic][key],(code,topic,key)
+            assert p.ld[1]['@type']=='Article' and p.ld[1]['description']==content['lead'],f
+            assert p.ld[1]['headline']==content['title'] and p.ld[1]['inLanguage']==code,f
+            assert p.ld[1]['url']==domain+'/'+f.relative_to(site).parent.as_posix()+'/',f
+            assert p.ld[1]['image']==domain+'/apps/assets/'+ble.shot(code,ble.GUIDES[topic][1]),f
+            assert urlsplit(p.ld[1]['image']).path in p.links,f
+        else:
+            assert {d.get('data-outcome') for _,d in p.tags if 'data-outcome' in d}=={'off','away','ready','closed','maybe'},f
+            assert tags.count('select')==4 and tags.count('form')==1
+            assert all('/apps/assets/'+ble.shot(code,i) in p.links for i in ('01','02','04')),f
+        assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(code,n) for n in ('01','02','04')],f
     referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js']
     assert len(referral_scripts)==int(slug=='spectrum-meter'),f
     if referral_scripts:
@@ -104,7 +136,7 @@ for f,p in pages.items():
     review=apps.get(slug,{}).get('review')
     badges=[d for k,d in p.tags if k=='a' and d.get('class')=='review-badge']
     images=[d for k,d in p.tags if k=='img' and d.get('src','').startswith('/apps/assets/badges/')]
-    mango=code=='ko' and slug=='ble-finder'
+    mango=code=='ko' and slug=='ble-finder' and not topic
     assert len(badges)==int(bool(review)) and len(images)==len(badges)+int(mango),f
     referrals=[d for k,d in p.tags if k=='a' and 'mangomarket.ai.kr' in d.get('href','')]
     assert len(referrals)==int(mango),f
@@ -123,15 +155,15 @@ for f,p in pages.items():
         assert images[0]['src']=='/apps/assets/badges/'+review['badge'],f
         label=translations[code]['ui']['englishReview'].format(publisher=review['publisher'])
         assert review['publisher'] in label and images[0]['alt']==link['title']==label,f
-    assert tags.count('details')==(17 if slug=='ble-finder' else 1)+bool(supported)
-    if slug=='ble-finder':check_faq(p,code)
+    assert tags.count('details')==(17 if slug=='ble-finder' and not topic else 1)+bool(supported)
+    if slug=='ble-finder' and not topic:check_faq(p,code)
     canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
     expected.add(canonical)
     assert [d['href'] for k,d in p.tags if d.get('rel')=='canonical']==[canonical]
     alts={d['hreflang']:d['href'] for k,d in p.tags if d.get('rel')=='alternate'}
     assert len(alts)==len(languages)+1 and alts['en']==alts['x-default']
     for key,language in languages.items():
-        path=('/apps/' if catalog else '/')+(key+'/' if key else '')+(slug+'/' if slug else '')
+        path=('/apps/' if catalog else '/')+(key+'/' if key else '')+(route+'/' if route else '')
         assert alts[language]==domain+path and path in p.links,(f,path)
     play=[]
     for raw in p.links:

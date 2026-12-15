@@ -15,7 +15,7 @@
     "lead": "Follow the live signal gauge on your Android phone to find nearby earbuds, trackers and other BLE devices.",
     "explore": "Explore BLE Finder",
     "how": "How it works",
-    "strong": "BLE Finder showing a strong signal of 94 out of 100 and a history of recent readings.",
+    "strong": "Earbud signal getting stronger with the best score above the history bars.",
     "find": "Finding a device",
     "signal": "Reading the signal",
     "settings": "Settings and privacy",
@@ -28,12 +28,12 @@
     "scan": "Scan nearby",
     "scanBody": "Turn on Bluetooth, allow scanning and tap Start Scan. Look for a device you own in the list.",
     "gauge": "Watch the gauge",
-    "gaugeBody": "Select your device. Move a few steps and pause. Taller bars over several readings mean a stronger signal.",
+    "gaugeBody": "Select your device. Take a few steps and pause. Watch the trend arrow and compare the current score with your best reading.",
     "save": "Save a familiar name",
     "saveBody": "After you find it, tap the pencil in the list. Save a label such as “Keys” so you can recognize the device next time.",
     "conditions": "The device needs power and must be broadcasting a Bluetooth Low Energy signal within range. A closed earbud case can stop the signal. The gauge shows relative strength, so it cannot give an exact distance or a GPS location.",
     "guideTitle": "How to find a nearby BLE device",
-    "version": "Screens from BLE Finder 1.1.4 in English. Labels may differ on your phone.",
+    "version": "BLE Finder 1.2.0 in English. Device names and signal readings are examples.",
     "video": "2FR-nsHfqjM",
     "watch": "Watch the walkthrough on YouTube",
     "strength": "How strong is the signal?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Does BLE Finder require a subscription or account?",
       "answer": "You can scan, use the gauge and save names for free without signing up. The Android app includes ads. See the privacy policy below for information about advertising, analytics and crash reports."
+    }
+  },
+  "ble": {
+    "topics": "Guides by device and task",
+    "check": "Can I find it with BLE Finder?",
+    "note": "Choose what you know. This check runs on this page without scanning or asking for your location.",
+    "device": "What did you lose?",
+    "earbud": "Earbud",
+    "watch": "Smartwatch or band",
+    "other": "Tag or other BLE device",
+    "power": "Does it still have power?",
+    "case": "Is it inside a closed case?",
+    "near": "Are you near the last place you used it?",
+    "yes": "Yes",
+    "no": "No",
+    "unsure": "Not sure",
+    "go": "Check my options",
+    "reset": "Start over",
+    "ready": "Try a nearby scan. Select your device if it appears, then pause between steps to compare readings.",
+    "away": "Start with the last location in the maker’s app, if available. Scan once you reach that area.",
+    "closed": "A closed case may silence the earbuds. Check the case’s last location in the maker’s app if your model supports it.",
+    "maybe": "Start at the last place you used it. A scan can help only while the device is nearby and sending a BLE signal.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Find lost Galaxy Buds",
+        "lead": "If you set up Samsung Find, select your Buds and check when the map last updated.",
+        "tip": "At that spot, check pockets and the charging case. Some models stop broadcasting inside it. Try a scan only for a nearby, active bud."
+      },
+      "airpods-android": {
+        "title": "Find AirPods with an Android phone",
+        "lead": "If your AirPods were linked to your Apple Account, first check iCloud.com/find in a browser.",
+        "tip": "On Android, compare nearby signals only if you can identify your AirPods. BLE Finder cannot access Apple’s map or confirm ownership."
+      },
+      "one-earbud": {
+        "title": "Find one missing earbud",
+        "lead": "Leave the earbud you have in a different room so its signal is less likely to mislead you.",
+        "tip": "Pause by the chair, then by the bag. Repeat the same path and check the spot where the signal stays strongest. The two sides may share a name."
+      },
+      "smartwatch": {
+        "title": "Find a missing smartwatch",
+        "lead": "Check the last sync time on your phone. Was the watch charging, or were you still wearing it?",
+        "tip": "Start at the charger and retrace your route. A connected watch can stop advertising. Try its own find function before changing any pairing settings."
+      },
+      "signal-strength": {
+        "title": "Read Bluetooth signal strength",
+        "lead": "Compare one device at two spots. A reading of −55 dBm is stronger than −75 dBm.",
+        "tip": "Keep your phone at the same height. Walk back to the spot with the best score and check again. A single spike can be a reflection."
+      },
+      "free-scanner": {
+        "title": "Scan for BLE devices for free",
+        "lead": "On Android you can scan, check signal history and save a name without an account. The app contains ads.",
+        "tip": "Try it first with your own tag in hand. Move it away, bring it back, then name the matching entry. Only compatible BLE broadcasts appear."
+      }
     }
   }
 }

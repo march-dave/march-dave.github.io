@@ -15,7 +15,7 @@
     "lead": "Theo dõi tín hiệu trên Android để tìm tai nghe, vòng đeo tay và thẻ BLE ở gần.",
     "explore": "Khám phá BLE Finder",
     "how": "Cách dùng",
-    "strong": "BLE Finder hiển thị tín hiệu 94 trên 100 và lịch sử đo",
+    "strong": "Tín hiệu tai nghe mạnh lên và điểm cao nhất hiện phía trên lịch sử.",
     "find": "Tìm thiết bị",
     "signal": "Đọc tín hiệu",
     "settings": "Cài đặt và quyền riêng tư",
@@ -28,12 +28,12 @@
     "scan": "Quét xung quanh",
     "scanBody": "Bật Bluetooth, cho phép quét rồi nhấn Start Scan và tìm thiết bị trong danh sách.",
     "gauge": "Quan sát chỉ báo",
-    "gaugeBody": "Chọn thiết bị, đi vài bước rồi dừng. Nếu các cột vẫn cao hơn thì tín hiệu mạnh hơn.",
+    "gaugeBody": "Chọn thiết bị, đi vài bước rồi dừng. Xem mũi tên chỉ xu hướng và so sánh điểm hiện tại với điểm cao nhất.",
     "save": "Lưu tên",
     "saveBody": "Nhấn biểu tượng bút chì và đặt tên dễ nhớ như “Chìa khóa”.",
     "conditions": "Thiết bị phải bật và phát tín hiệu BLE trong phạm vi thu. Hộp tai nghe đóng có thể làm mất tín hiệu. Chỉ báo không cho biết khoảng cách chính xác hay vị trí GPS.",
     "guideTitle": "Cách tìm thiết bị BLE ở gần",
-    "version": "Ảnh BLE Finder 1.1.4 bằng tiếng Anh. Nhãn có thể khác.",
+    "version": "Giao diện tiếng Anh của BLE Finder 1.2.0. Tên thiết bị và số đo tín hiệu chỉ là ví dụ.",
     "video": "2FR-nsHfqjM",
     "watch": "Xem hướng dẫn tiếng Anh trên YouTube",
     "strength": "Tín hiệu mạnh đến đâu?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Có cần tài khoản hay đăng ký không?",
       "answer": "Không. Quét, chỉ báo và lưu tên miễn phí, có quảng cáo. Xem chính sách quyền riêng tư."
+    }
+  },
+  "ble": {
+    "topics": "Hướng dẫn theo thiết bị và nhu cầu",
+    "check": "BLE Finder có tìm được không?",
+    "note": "Hãy trả lời theo những gì bạn biết. Trang này chỉ kiểm tra câu trả lời, không quét hay yêu cầu vị trí của bạn.",
+    "device": "Bạn đã làm mất gì?",
+    "earbud": "Tai nghe",
+    "watch": "Đồng hồ hoặc vòng đeo tay thông minh",
+    "other": "Thẻ định vị hoặc thiết bị BLE khác",
+    "power": "Thiết bị còn pin không?",
+    "case": "Thiết bị có nằm trong hộp sạc đóng kín không?",
+    "near": "Bạn có ở gần nơi sử dụng thiết bị lần cuối không?",
+    "yes": "Có",
+    "no": "Không",
+    "unsure": "Không rõ",
+    "go": "Xem cách tìm",
+    "reset": "Làm lại",
+    "ready": "Thử quét xung quanh. Nếu thấy thiết bị của bạn, hãy chọn rồi cứ đi vài bước lại dừng để so sánh tín hiệu.",
+    "away": "Xem vị trí cuối cùng trong ứng dụng của nhà sản xuất nếu có. Hãy quét khi đến đó.",
+    "closed": "Đóng hộp sạc có thể khiến tai nghe ngừng phát tín hiệu. Nếu mẫu tai nghe hỗ trợ, hãy xem vị trí cuối cùng của hộp trong ứng dụng của nhà sản xuất.",
+    "maybe": "Bắt đầu từ nơi bạn dùng thiết bị lần cuối. Việc quét chỉ hữu ích khi thiết bị ở gần và đang phát tín hiệu BLE.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Tìm Galaxy Buds bị mất",
+        "lead": "Nếu đã thiết lập Samsung Find, hãy chọn tai nghe và kiểm tra thời điểm bản đồ được cập nhật lần cuối.",
+        "tip": "Kiểm tra túi áo, túi quần và hộp sạc tại đó. Một số mẫu ngừng phát tín hiệu trong hộp. Thử quét khi tai nghe ở gần và còn hoạt động."
+      },
+      "airpods-android": {
+        "title": "Tìm AirPods bằng Android",
+        "lead": "Nếu đã liên kết AirPods với Tài khoản Apple, hãy mở iCloud.com/find trong trình duyệt trước.",
+        "tip": "Chỉ so sánh tín hiệu khi bạn nhận ra AirPods của mình. BLE Finder không thể xem bản đồ của Apple hay xác minh chủ sở hữu."
+      },
+      "one-earbud": {
+        "title": "Tìm một bên tai nghe bị mất",
+        "lead": "Để bên tai còn lại ở phòng khác để tránh đi theo tín hiệu của nó.",
+        "tip": "Dừng cạnh ghế rồi cạnh túi xách. Đi lại cùng tuyến đường và kiểm tra nơi tín hiệu luôn mạnh nhất. Hai bên có thể trùng tên."
+      },
+      "smartwatch": {
+        "title": "Tìm đồng hồ thông minh bị mất",
+        "lead": "Kiểm tra giờ đồng bộ lần cuối trên điện thoại. Khi đó đồng hồ đang sạc hay bạn đang đeo?",
+        "tip": "Bắt đầu từ bộ sạc và đi lại tuyến đường cũ. Đồng hồ đang kết nối có thể ngừng phát tín hiệu. Thử tính năng tìm đồng hồ trước khi thay đổi ghép đôi."
+      },
+      "signal-strength": {
+        "title": "Đọc cường độ tín hiệu Bluetooth",
+        "lead": "So sánh cùng một thiết bị ở hai vị trí. Tín hiệu −55 dBm mạnh hơn −75 dBm.",
+        "tip": "Giữ điện thoại ở cùng độ cao rồi quay lại nơi có điểm cao nhất. Một lần tăng vọt có thể do tín hiệu phản xạ."
+      },
+      "free-scanner": {
+        "title": "Quét thiết bị BLE miễn phí",
+        "lead": "Trên Android, bạn có thể quét, xem lịch sử tín hiệu và lưu tên mà không cần tài khoản. Ứng dụng có quảng cáo.",
+        "tip": "Thử với thẻ của bạn. Đưa thẻ ra xa rồi lại gần và đặt tên cho mục có tín hiệu thay đổi tương ứng. Chỉ các tín hiệu BLE tương thích mới xuất hiện."
+      }
     }
   }
 }

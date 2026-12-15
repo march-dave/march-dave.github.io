@@ -15,7 +15,7 @@
     "lead": "Segui il segnale su Android per trovare auricolari, bracciali e tag BLE nelle vicinanze.",
     "explore": "Scopri BLE Finder",
     "how": "Come funziona",
-    "strong": "BLE Finder mostra 94 punti su 100 e lo storico",
+    "strong": "Il segnale dell’auricolare aumenta e il punteggio massimo appare sopra la cronologia.",
     "find": "Trovare un dispositivo",
     "signal": "Leggere il segnale",
     "settings": "Impostazioni e privacy",
@@ -28,12 +28,12 @@
     "scan": "Cerca nelle vicinanze",
     "scanBody": "Attiva il Bluetooth, autorizza la ricerca e tocca Start Scan.",
     "gauge": "Osserva il segnale",
-    "gaugeBody": "Scegli il dispositivo, fai qualche passo e fermati. Barre più alte nel tempo indicano un segnale più forte.",
+    "gaugeBody": "Scegli il dispositivo, fai qualche passo e fermati. Osserva la freccia e confronta il punteggio attuale con il migliore.",
     "save": "Salva un nome",
     "saveBody": "Tocca la matita e scrivi un nome riconoscibile, ad esempio “Chiavi”.",
     "conditions": "Il dispositivo deve essere acceso ed emettere un segnale BLE nel raggio del telefono. La custodia chiusa può interromperlo. La scala non indica la distanza esatta o la posizione GPS.",
     "guideTitle": "Trovare dispositivi BLE vicini",
-    "version": "Schermate di BLE Finder 1.1.4 in inglese. I testi possono variare.",
+    "version": "BLE Finder 1.2.0 in inglese. I nomi e le letture del segnale sono esempi.",
     "video": "2FR-nsHfqjM",
     "watch": "Guarda il video in inglese su YouTube",
     "strength": "Quanto è forte il segnale?",
@@ -303,6 +303,59 @@
     "price": {
       "question": "Serve un account o abbonamento?",
       "answer": "No. Ricerca, indicatore e nomi sono gratuiti con pubblicità. Consulta l’informativa sulla privacy."
+    }
+  },
+  "ble": {
+    "topics": "Guide per dispositivo e attività",
+    "check": "Posso trovarlo con BLE Finder?",
+    "note": "Rispondi per quanto ne sai. Il controllo avviene su questa pagina senza scansioni né richieste di posizione.",
+    "device": "Cosa hai perso?",
+    "earbud": "Auricolare",
+    "watch": "Smartwatch o braccialetto",
+    "other": "Tag o altro dispositivo BLE",
+    "power": "Ha ancora batteria?",
+    "case": "È nella custodia chiusa?",
+    "near": "Sei vicino a dove l’hai usato l’ultima volta?",
+    "yes": "Sì",
+    "no": "No",
+    "unsure": "Non so",
+    "go": "Scopri come cercarlo",
+    "reset": "Ricomincia",
+    "ready": "Avvia una scansione. Se appare il tuo dispositivo, selezionalo e fermati ogni pochi passi per confrontare il segnale.",
+    "away": "Se disponibile, controlla l’ultima posizione nell’app del produttore. Avvia la scansione quando arrivi sul posto.",
+    "closed": "Chiudere la custodia può interrompere il segnale. Se il modello lo consente, controlla l’ultima posizione della custodia nell’app del produttore.",
+    "maybe": "Inizia da dove l’hai usato l’ultima volta. La scansione serve solo se il dispositivo è vicino e trasmette un segnale BLE.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Ritrovare i Galaxy Buds",
+        "lead": "Se hai configurato Samsung Find, seleziona i Buds e controlla l’ora dell’ultimo aggiornamento della mappa.",
+        "tip": "Sul posto controlla le tasche e la custodia. Alcuni modelli smettono di trasmettere al suo interno. Prova la scansione se l’auricolare è vicino e attivo."
+      },
+      "airpods-android": {
+        "title": "Trovare gli AirPods con Android",
+        "lead": "Se hai collegato gli AirPods al tuo Apple Account, visita prima iCloud.com/find dal browser.",
+        "tip": "Confronta i segnali solo se riconosci i tuoi AirPods. BLE Finder non può accedere alla mappa Apple o verificare il proprietario."
+      },
+      "one-earbud": {
+        "title": "Ritrovare un solo auricolare",
+        "lead": "Lascia l’altro auricolare in un’altra stanza per non seguirne il segnale.",
+        "tip": "Fermati accanto alla sedia e poi vicino alla borsa. Ripeti il percorso e controlla dove il segnale resta più forte. I due auricolari possono avere lo stesso nome."
+      },
+      "smartwatch": {
+        "title": "Ritrovare uno smartwatch",
+        "lead": "Controlla sul telefono l’ora dell’ultima sincronizzazione. L’orologio era in carica o al polso?",
+        "tip": "Ripercorri i tuoi passi dal caricabatterie. Un orologio connesso può smettere di trasmettere. Prova la sua funzione di ricerca prima di cambiare l’abbinamento."
+      },
+      "signal-strength": {
+        "title": "Leggere la potenza del segnale Bluetooth",
+        "lead": "Confronta lo stesso dispositivo in due punti. Un segnale di −55 dBm è più forte di uno di −75 dBm.",
+        "tip": "Tieni il telefono alla stessa altezza e torna al punto con il punteggio migliore. Un picco isolato può dipendere da un riflesso del segnale."
+      },
+      "free-scanner": {
+        "title": "Scansione BLE gratuita",
+        "lead": "Su Android puoi scansionare, consultare la cronologia e salvare nomi senza registrarti. L’app contiene annunci.",
+        "tip": "Prova con un tuo tag. Allontanalo e riavvicinalo, poi assegna un nome alla voce corrispondente. Vengono mostrate solo le trasmissioni BLE compatibili."
+      }
     }
   }
 }

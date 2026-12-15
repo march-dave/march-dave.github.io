@@ -15,7 +15,7 @@
     "lead": "Suivez le signal sur Android pour retrouver écouteurs, bracelets et balises BLE à proximité.",
     "explore": "Découvrir BLE Finder",
     "how": "Mode d’emploi",
-    "strong": "Signal de 94 sur 100 et historique dans BLE Finder",
+    "strong": "Le signal de l’écouteur augmente et le meilleur score apparaît au-dessus de l’historique.",
     "find": "Trouver un appareil",
     "signal": "Lire le signal",
     "settings": "Réglages et confidentialité",
@@ -28,12 +28,12 @@
     "scan": "Lancer la recherche",
     "scanBody": "Activez le Bluetooth, autorisez la recherche et touchez Start Scan.",
     "gauge": "Observer la jauge",
-    "gaugeBody": "Sélectionnez votre appareil et faites quelques pas. Des barres durablement plus hautes indiquent un signal plus fort.",
+    "gaugeBody": "Sélectionnez votre appareil et faites quelques pas. Observez la flèche de tendance et comparez le score actuel au meilleur score.",
     "save": "Nommer l’appareil",
     "saveBody": "Touchez le crayon et entrez un nom facile à reconnaître, par exemple « Clés ».",
     "conditions": "L’appareil doit être allumé et émettre en BLE à portée du téléphone. Un boîtier fermé peut couper le signal. La jauge ne donne ni distance exacte ni position GPS.",
     "guideTitle": "Retrouver un appareil BLE à proximité",
-    "version": "Écrans de BLE Finder 1.1.4 en anglais. Les libellés peuvent varier.",
+    "version": "BLE Finder 1.2.0 en anglais. Les noms et les mesures sont des exemples.",
     "video": "2FR-nsHfqjM",
     "watch": "Voir le tutoriel en anglais sur YouTube",
     "strength": "Quelle est la force du signal ?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Faut-il un compte ou un abonnement ?",
       "answer": "Non. Recherche, jauge et noms sont gratuits avec publicité. Consultez la politique de confidentialité ci-dessous."
+    }
+  },
+  "ble": {
+    "topics": "Guides par appareil et par usage",
+    "check": "Puis-je le retrouver avec BLE Finder ?",
+    "note": "Répondez selon ce que vous savez. Cette page ne lance aucune recherche Bluetooth et ne demande pas votre position.",
+    "device": "Qu’avez-vous perdu ?",
+    "earbud": "Écouteur",
+    "watch": "Montre ou bracelet connecté",
+    "other": "Balise ou autre appareil BLE",
+    "power": "Reste-t-il de la batterie ?",
+    "case": "Est-il dans un boîtier fermé ?",
+    "near": "Êtes-vous près du dernier lieu d’utilisation ?",
+    "yes": "Oui",
+    "no": "Non",
+    "unsure": "Je ne sais pas",
+    "go": "Voir les conseils",
+    "reset": "Recommencer",
+    "ready": "Lancez une recherche à proximité. Si votre appareil apparaît, sélectionnez-le et arrêtez-vous tous les quelques pas pour comparer le signal.",
+    "away": "Consultez la dernière position dans l’appli du fabricant si elle est disponible. Lancez la recherche une fois sur place.",
+    "closed": "Fermer le boîtier peut couper le signal des écouteurs. Si votre modèle le permet, consultez la dernière position du boîtier dans l’appli du fabricant.",
+    "maybe": "Commencez au dernier lieu d’utilisation. La recherche n’est utile que si l’appareil est proche et émet un signal BLE.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Retrouver ses Galaxy Buds",
+        "lead": "Si vous avez configuré Samsung Find, sélectionnez vos Buds et vérifiez l’heure de la dernière mise à jour de la carte.",
+        "tip": "Sur place, vérifiez vos poches et le boîtier. Certains modèles cessent d’y émettre. Lancez une recherche si l’écouteur est proche et actif."
+      },
+      "airpods-android": {
+        "title": "Retrouver des AirPods avec Android",
+        "lead": "Si vos AirPods sont associés à votre compte Apple, ouvrez d’abord iCloud.com/find dans un navigateur.",
+        "tip": "Comparez les signaux proches si vous reconnaissez vos AirPods. BLE Finder ne peut ni afficher la carte d’Apple ni confirmer leur propriétaire."
+      },
+      "one-earbud": {
+        "title": "Retrouver un seul écouteur",
+        "lead": "Laissez l’autre écouteur dans une autre pièce pour éviter de suivre son signal.",
+        "tip": "Arrêtez-vous près de la chaise, puis du sac. Refaites le trajet et cherchez là où le signal reste le plus fort. Les deux écouteurs peuvent porter le même nom."
+      },
+      "smartwatch": {
+        "title": "Retrouver une montre connectée",
+        "lead": "Vérifiez l’heure de la dernière synchronisation sur le téléphone. La montre était-elle en charge ou à votre poignet ?",
+        "tip": "Repartez du chargeur et refaites votre trajet. Une montre connectée peut cesser d’émettre. Essayez sa fonction de localisation avant de modifier l’appairage."
+      },
+      "signal-strength": {
+        "title": "Lire la puissance du signal Bluetooth",
+        "lead": "Comparez un même appareil à deux endroits. Un signal de −55 dBm est plus fort qu’un signal de −75 dBm.",
+        "tip": "Gardez le téléphone à la même hauteur et revenez au meilleur point. Un pic isolé peut venir d’une réflexion du signal."
+      },
+      "free-scanner": {
+        "title": "Rechercher des appareils BLE gratuitement",
+        "lead": "Sur Android, la recherche, l’historique et les noms enregistrés sont gratuits et sans inscription. L’appli contient des publicités.",
+        "tip": "Faites un essai avec votre balise. Éloignez-la, rapprochez-la et nommez la ligne dont le signal suit le mouvement. Seules les émissions BLE compatibles apparaissent."
+      }
     }
   }
 }

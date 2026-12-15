@@ -15,7 +15,7 @@
     "lead": "Urmărește semnalul pe Android ca să găsești căști, brățări și etichete BLE din apropiere.",
     "explore": "Descoperă BLE Finder",
     "how": "Cum funcționează",
-    "strong": "BLE Finder cu semnal de 94 din 100 și istoric",
+    "strong": "Semnalul căștii crește, iar scorul maxim apare deasupra istoricului.",
     "find": "Găsirea unui dispozitiv",
     "signal": "Citirea semnalului",
     "settings": "Setări și confidențialitate",
@@ -28,12 +28,12 @@
     "scan": "Scanează în jur",
     "scanBody": "Activează Bluetooth, permite scanarea și apasă Start Scan.",
     "gauge": "Urmărește indicatorul",
-    "gaugeBody": "Alege dispozitivul și fă câțiva pași. Barele care rămân mai înalte indică un semnal mai puternic.",
+    "gaugeBody": "Alege dispozitivul și fă câțiva pași. Urmărește săgeata și compară scorul actual cu cel mai bun scor.",
     "save": "Salvează un nume",
     "saveBody": "Apasă creionul și scrie un nume ușor de recunoscut, de exemplu „Chei”.",
     "conditions": "Dispozitivul trebuie să fie pornit și să emită BLE în raza telefonului. O carcasă închisă poate opri semnalul. Indicatorul nu arată distanța exactă sau poziția GPS.",
     "guideTitle": "Cum găsești dispozitive BLE în apropiere",
-    "version": "Imagini din BLE Finder 1.1.4 în engleză. Textele pot varia.",
+    "version": "BLE Finder 1.2.0 în engleză. Numele și valorile semnalului sunt exemple.",
     "video": "2FR-nsHfqjM",
     "watch": "Vezi ghidul în engleză pe YouTube",
     "strength": "Cât de puternic este semnalul?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Trebuie cont sau abonament?",
       "answer": "Nu. Scanarea, indicatorul și numele sunt gratuite, cu reclame. Vezi politica de confidențialitate."
+    }
+  },
+  "ble": {
+    "topics": "Ghiduri după dispozitiv și activitate",
+    "check": "Îl pot găsi cu BLE Finder?",
+    "note": "Răspunde la ce știi. Verificarea are loc pe această pagină, fără scanare sau acces la locație.",
+    "device": "Ce ai pierdut?",
+    "earbud": "Cască",
+    "watch": "Ceas sau brățară inteligentă",
+    "other": "Etichetă sau alt dispozitiv BLE",
+    "power": "Mai are baterie?",
+    "case": "Este în cutia de încărcare închisă?",
+    "near": "Ești aproape de locul unde l-ai folosit ultima dată?",
+    "yes": "Da",
+    "no": "Nu",
+    "unsure": "Nu știu",
+    "go": "Vezi cum să cauți",
+    "reset": "Reia",
+    "ready": "Scanează în apropiere. Dacă apare dispozitivul tău, selectează-l și oprește-te la câțiva pași pentru a compara semnalul.",
+    "away": "Verifică ultima locație în aplicația producătorului, dacă este disponibilă. Scanează când ajungi acolo.",
+    "closed": "Închiderea cutiei poate opri semnalul căștilor. Dacă modelul permite, verifică ultima locație a cutiei în aplicația producătorului.",
+    "maybe": "Începe de unde l-ai folosit ultima dată. Scanarea ajută doar dacă dispozitivul este aproape și transmite un semnal BLE.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Cum găsești căștile Galaxy Buds",
+        "lead": "Dacă ai configurat Samsung Find, selectează căștile și verifică ora ultimei actualizări a hărții.",
+        "tip": "Verifică acolo buzunarele și cutia. Unele modele nu mai transmit în cutie. Scanează dacă ai o cască activă în apropiere."
+      },
+      "airpods-android": {
+        "title": "Cum găsești AirPods cu Android",
+        "lead": "Dacă ai asociat AirPods cu contul Apple, deschide mai întâi iCloud.com/find în browser.",
+        "tip": "Compară semnalele doar dacă îți recunoști căștile. BLE Finder nu poate accesa harta Apple sau confirma proprietarul."
+      },
+      "one-earbud": {
+        "title": "Cum găsești o singură cască",
+        "lead": "Lasă cealaltă cască în altă cameră ca să nu îi urmărești semnalul din greșeală.",
+        "tip": "Oprește-te lângă scaun, apoi lângă geantă. Repetă traseul și caută unde semnalul rămâne cel mai puternic. Ambele căști pot avea același nume."
+      },
+      "smartwatch": {
+        "title": "Cum găsești un ceas inteligent",
+        "lead": "Verifică pe telefon ora ultimei sincronizări. Ceasul era la încărcat sau la mână?",
+        "tip": "Refă traseul pornind de la încărcător. Un ceas conectat poate opri transmisia. Încearcă funcția de localizare a ceasului înainte să modifici asocierea."
+      },
+      "signal-strength": {
+        "title": "Cum citești intensitatea semnalului Bluetooth",
+        "lead": "Compară același dispozitiv în două locuri. −55 dBm este mai puternic decât −75 dBm.",
+        "tip": "Ține telefonul la aceeași înălțime și revino la locul cu scorul maxim. Un vârf izolat poate apărea din cauza unei reflexii."
+      },
+      "free-scanner": {
+        "title": "Scanare BLE gratuită",
+        "lead": "Pe Android poți scana, vedea istoricul și salva nume fără cont. Aplicația conține reclame.",
+        "tip": "Încearcă întâi cu eticheta ta. Depărteaz-o, apropie-o și denumește intrarea al cărei semnal corespunde mișcării. Apar doar transmisii BLE compatibile."
+      }
     }
   }
 }

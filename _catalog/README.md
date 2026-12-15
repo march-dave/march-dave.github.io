@@ -3,8 +3,8 @@
 Edit the source files here, then run these commands at the repository root with Python 3.10 or later. No dependencies are required.
 
 ```sh
-python3 _catalog/build.py
-python3 _catalog/verify.py
+python3 -B _catalog/build.py
+python3 -B _catalog/verify.py
 python3 -m http.server 4180 --bind 127.0.0.1
 ```
 
@@ -49,3 +49,27 @@ this guide and need their own tags.
 
 Run `node --test _catalog/spectrum-referrals.test.cjs` with Node 18+ in
 addition to the catalog verifier when editing these links.
+
+## BLE Finder
+
+The 20 locale files supply the app guide, a local eligibility check and six
+task guides under each localized BLE Finder URL. Keep the stable English path
+keys in `ble.GUIDES` and translate the titles, leads and practical tips in
+`ble.guides` for every locale. Each task links back to the app guide.
+The check uses only predefined choices, without Bluetooth, location or storage.
+All tutorials and FAQs remain readable without JavaScript.
+
+The 1.2.0 screenshots come from the Android app's list and finder screens
+rendered on an emulator using example names and signal readings. Korean uses
+the Korean UI, and the other locales identify the English UI in the caption.
+When changing versions, update the images, caption and signal alt text together.
+
+The catalog and BLE Finder pages preserve recognized sources when following
+BLE Finder links or switching languages. Only approved source names are
+forwarded. An ordinary visit keeps `diamond_dave`. Play links include campaign
+`ble-finder`, page-specific `utm_content=web-…` and an encoded Play referrer.
+Website event `ble_play_click` measures Play link clicks. Compare the link URL
+with Play UTM reports and app first opens separately. Direct links to Play
+bypass the website. Neither a click nor a UTM label proves an install.
+
+Run `node --test _catalog/*.test.cjs` alongside the Python verifier.

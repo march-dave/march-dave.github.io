@@ -3,6 +3,7 @@ from html import escape as e
 import json
 from pathlib import Path
 from urllib.parse import urlencode
+import ble
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent
@@ -26,8 +27,9 @@ data = read_json('apps')
 by_slug = {app['slug']: app for app in data}
 assert set(by_slug)==set(order['apps']) and len(data)==len(by_slug)
 for code,locale in zip(CODES,locales):
-    for section in ('ui','apps','faq','categories'):
+    for section in ('ui','apps','faq','categories','ble'):
         assert set(locale[section])==set(locales[0][section]), (code, section)
+    assert set(locale['ble']['guides'])==set(ble.GUIDES), code
     assert set(locale['apps'])==set(by_slug)
     assert set(locale['faq'])==set(order['faq'])
 CATEGORIES = {k:[loc['categories'][k] for loc in locales] for k in locales[0]['categories']}
@@ -80,11 +82,13 @@ def switch(lang, href):
     short_name = {'id':'Indonesia','pt-BR':'Português'}.get(CODES[lang], NAMES[lang])
     return f'<details class="languages"><summary class="lang">{icon("globe")}{short_name}</summary><div>{options}</div></details>'
 
-def write(lang, app=None):
+def write(lang, app=None, topic=None):
     def tr(key): return locales[lang]['ui'][key]
     code = CODES[lang]
     slug = app['slug'] if app else ''
-    f = path(lang,slug)
+    route = f'{slug}/{topic}' if topic else slug
+    f = path(lang,route)
+    locale = locales[lang]
     asset = '/apps/assets/'
     def link(target='',language=lang):
         return '/apps/'+path(language,target).removesuffix('index.html')
@@ -119,14 +123,14 @@ def write(lang, app=None):
         title = tr("headline")
         lead = tr("lead")
         primary = f'<a class="btn primary" href="{guide}">{tr("explore")} {icon("right")}</a>' if main else store(BLE)
-        secondary = store(BLE,True) if main else f'<a class="btn sub" href="#guide">{tr("how")} ↓</a>'
-        alt=tr("strong")
+        secondary = store(BLE,True) if main else f'<a class="btn sub" href="#guide">{tr("how")} ↓</a><a class="ble-jump" href="#check" hidden>{e(locale["ble"]["check"])} ↓</a>'
+        alt=e(tr("strong"))
         return f"""<section class="hero"><div class="hero-copy">
 <div class="app-label">{small}</div><h1>{title}</h1><p>{lead}</p>
 <div class="actions">{primary}{secondary}</div>{"" if main else app_languages(BLE)}</div>
 <div class="stage"><div class="orbit" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <span class="token blue">{icon('bt')}</span><span class="token mint">{icon('buds')}</span>
-<div class="phone"><img src="{asset}step-02.webp" width="630" height="1120" alt="{alt}"></div></div></section>"""
+<div class="phone"><img src="{asset}{ble.shot(code,'02')}" width="1080" height="2160" alt="{alt}"></div></div></section>"""
     def faq():
         parts=locales[lang]['faq']
         sections=[tr("find"),tr("signal"),tr("settings")]
@@ -146,7 +150,7 @@ def write(lang, app=None):
         ('01',tr("scan"), tr("scanBody")),
         ('02',tr("gauge"), tr("gaugeBody")),
         ('04',tr("save"), tr("saveBody"))]
-        blocks=''.join(f'<figure>{zoom(asset+"step-"+n+".webp","BLE Finder · "+h)}<figcaption><h3><span>0{i}</span>{h}</h3><p>{b}</p></figcaption></figure>' for i,(n,h,b) in enumerate(steps,1))
+        blocks=''.join(f'<figure>{zoom(asset+ble.shot(code,n),"BLE Finder · "+h)}<figcaption><h3><span>0{i}</span>{h}</h3><p>{b}</p></figcaption></figure>' for i,(n,h,b) in enumerate(steps,1))
         conditions=tr("conditions")
         return f"""<section class="steps" id="guide"><h2>{tr("guideTitle")}</h2>
 <p>{conditions}</p><div class="gallery">{blocks}</div>
@@ -183,9 +187,17 @@ def write(lang, app=None):
         if slug=='ble-finder':
             title=tr("bleTitle")
             description=tr("bleDesc")
-            body=hero(False)+tutorial()+demo()+faq()
+            images = [ble.shot(code, n) for n in ('01','02','04')]
+            if topic:
+                copy = locale['ble']['guides'][topic]
+                title = copy['title']+' | BLE Finder'
+                description = copy['lead']
+                body = ble.article(locale, code, topic, guide, store(BLE), app_languages(BLE), zoom, icon, demo)
+                body += ble.topics(locale, guide, icon, topic)
+            else:
+                body = hero(False)+ble.topics(locale, guide, icon)+ble.check(locale)+tutorial()+demo()+faq()
             listing=locales[lang]['apps'][slug].get('mangomarket')
-            if listing:
+            if listing and not topic:
                 body+=f"""
 <aside id="mangomarket" data-locale-only>
 <a class="watch" href="{e(listing['url'])}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
@@ -219,10 +231,19 @@ def write(lang, app=None):
 <small id="smartphonology-note">{e(notice)}</small></aside>"""
         base=url(0,'')+'assets/' if origin else asset
         ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
+        if topic:
+            ld.append({'@context':'https://schema.org','@type':'Article','headline':copy['title'],
+                       'description':description, 'inLanguage':code, 'url':url(lang,route),
+                       'about':{'@type':'MobileApplication','name':BLE['title'],'operatingSystem':'Android'},
+                       'image':base+ble.shot(code,ble.GUIDES[topic][1])})
     head=''
     if origin:
-        head=f'<link rel="canonical" href="{e(url(lang,slug))}"><meta property="og:url" content="{e(url(lang,slug))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
-        head+=''.join(f'<link rel="alternate" hreflang="{lc}" href="{e(url(n,slug))}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+        head=f'<link rel="canonical" href="{e(url(lang,route))}"><meta property="og:url" content="{e(url(lang,route))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
+        head+=''.join(f'<link rel="alternate" hreflang="{lc}" href="{e(url(n,route))}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+    if slug == 'ble-finder':
+        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css"><script defer src="{asset}ble-finder/guide.js"></script>'
+    if not slug or slug == 'ble-finder':
+        head += f'<script defer src="{asset}ble-finder/referrals.js"></script>'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js" defer></script>'
     root=OUT/f
@@ -237,7 +258,7 @@ def write(lang, app=None):
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
 <nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#guide">{tr("guide")}</a><a href="{guide}#faq">{tr("faq")}</a></nav>
-<div class="links">{switch(lang,lambda n: link(slug,n))}
+<div class="links">{switch(lang,lambda n: link(route,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
 
@@ -299,6 +320,10 @@ for lang in LANGS:
     for app in APPS:
         write(lang,app)
         locations.append(url(lang,app['slug']))
+        if app['slug']=='ble-finder':
+            for topic in ble.GUIDES:
+                write(lang,app,topic)
+                locations.append(url(lang,'ble-finder/'+topic))
 items = ''.join(f'  <url><loc>{e(loc)}</loc></url>\n' for loc in sorted(locations))
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+'</urlset>\n')
 print(f'{len(APPS)} apps, {len(CODES)} languages, {len(locations)} sitemap entries')

@@ -15,7 +15,7 @@
     "lead": "Ikuti kekuatan sinyal di Android untuk mencari earbud, gelang, dan tag BLE di sekitar Anda.",
     "explore": "Jelajahi BLE Finder",
     "how": "Cara kerja",
-    "strong": "Sinyal 94 dari 100 dan riwayat BLE Finder",
+    "strong": "Sinyal earbud menguat dan skor terbaik terlihat di atas riwayat.",
     "find": "Mencari perangkat",
     "signal": "Membaca sinyal",
     "settings": "Setelan dan privasi",
@@ -28,12 +28,12 @@
     "scan": "Pindai sekitar",
     "scanBody": "Aktifkan Bluetooth, izinkan pemindaian, lalu ketuk Start Scan.",
     "gauge": "Pantau indikator",
-    "gaugeBody": "Pilih perangkat, melangkah sebentar lalu berhenti. Batang yang tetap lebih tinggi menandakan sinyal menguat.",
+    "gaugeBody": "Pilih perangkat, melangkah sebentar lalu berhenti. Lihat arah panah dan bandingkan skor saat ini dengan skor terbaik.",
     "save": "Simpan nama",
     "saveBody": "Ketuk ikon pensil dan beri nama yang mudah dikenali, misalnya “Kunci”.",
     "conditions": "Perangkat harus menyala dan memancarkan BLE dalam jangkauan. Wadah earbud tertutup dapat menghentikan sinyal. Indikator tidak menunjukkan jarak pasti atau lokasi GPS.",
     "guideTitle": "Cara menemukan perangkat BLE terdekat",
-    "version": "Tampilan BLE Finder 1.1.4 dalam bahasa Inggris. Teks dapat berbeda.",
+    "version": "BLE Finder 1.2.0 dalam bahasa Inggris. Nama perangkat dan nilai sinyal hanyalah contoh.",
     "video": "2FR-nsHfqjM",
     "watch": "Tonton panduan bahasa Inggris di YouTube",
     "strength": "Seberapa kuat sinyalnya?",
@@ -302,6 +302,59 @@
     "price": {
       "question": "Perlu akun atau langganan?",
       "answer": "Tidak. Pemindaian, indikator, dan nama gratis dengan iklan. Lihat kebijakan privasi."
+    }
+  },
+  "ble": {
+    "topics": "Panduan menurut perangkat dan kebutuhan",
+    "check": "Bisakah BLE Finder menemukannya?",
+    "note": "Pilih jawaban yang Anda ketahui. Pemeriksaan dilakukan di halaman ini tanpa memindai atau meminta lokasi Anda.",
+    "device": "Apa yang hilang?",
+    "earbud": "Earbud",
+    "watch": "Jam atau gelang pintar",
+    "other": "Tag atau perangkat BLE lain",
+    "power": "Apakah baterainya masih terisi?",
+    "case": "Apakah perangkat ada di dalam kotak pengisi daya yang tertutup?",
+    "near": "Apakah Anda dekat dengan tempat terakhir menggunakannya?",
+    "yes": "Ya",
+    "no": "Tidak",
+    "unsure": "Tidak yakin",
+    "go": "Lihat cara mencari",
+    "reset": "Ulangi",
+    "ready": "Pindai area sekitar. Jika perangkat Anda muncul, pilih lalu berhenti setiap beberapa langkah untuk membandingkan sinyal.",
+    "away": "Periksa lokasi terakhir di aplikasi produsen jika tersedia. Pindai setelah Anda tiba di sana.",
+    "closed": "Kotak tertutup dapat menghentikan sinyal earbud. Jika model mendukungnya, periksa lokasi terakhir kotak di aplikasi produsen.",
+    "maybe": "Mulai dari tempat terakhir menggunakannya. Pemindaian hanya membantu jika perangkat berada di dekat Anda dan memancarkan sinyal BLE.",
+    "guides": {
+      "galaxy-buds": {
+        "title": "Menemukan Galaxy Buds yang hilang",
+        "lead": "Jika Samsung Find sudah diatur, pilih Buds dan lihat kapan peta terakhir diperbarui.",
+        "tip": "Periksa saku dan kotak pengisi daya di sana. Beberapa model berhenti memancarkan sinyal di dalam kotak. Pindai jika earbud aktif dan dekat."
+      },
+      "airpods-android": {
+        "title": "Mencari AirPods dengan Android",
+        "lead": "Jika AirPods ditautkan ke Akun Apple, buka iCloud.com/find di peramban terlebih dahulu.",
+        "tip": "Bandingkan sinyal jika Anda mengenali AirPods Anda. BLE Finder tidak dapat membuka peta Apple atau memastikan kepemilikan."
+      },
+      "one-earbud": {
+        "title": "Mencari satu earbud yang hilang",
+        "lead": "Taruh earbud yang masih ada di ruangan lain agar Anda tidak mengikuti sinyalnya.",
+        "tip": "Berhentilah di dekat kursi lalu tas. Ulangi rute dan periksa titik dengan sinyal yang tetap paling kuat. Kedua sisi bisa memiliki nama yang sama."
+      },
+      "smartwatch": {
+        "title": "Menemukan jam tangan pintar",
+        "lead": "Lihat waktu sinkronisasi terakhir di ponsel. Apakah jam sedang diisi daya atau dipakai?",
+        "tip": "Telusuri kembali jalur Anda dari pengisi daya. Jam yang terhubung bisa berhenti memancarkan sinyal. Coba fitur pencarian jam sebelum mengubah pemasangan."
+      },
+      "signal-strength": {
+        "title": "Membaca kekuatan sinyal Bluetooth",
+        "lead": "Bandingkan perangkat yang sama di dua titik. Sinyal −55 dBm lebih kuat daripada −75 dBm.",
+        "tip": "Jaga ketinggian ponsel dan kembali ke titik dengan skor terbaik. Satu lonjakan bisa disebabkan pantulan sinyal."
+      },
+      "free-scanner": {
+        "title": "Memindai perangkat BLE gratis",
+        "lead": "Di Android Anda bisa memindai, melihat riwayat sinyal, dan menyimpan nama tanpa akun. Aplikasi memuat iklan.",
+        "tip": "Coba dengan tag Anda sendiri. Jauhkan lalu dekatkan, kemudian beri nama entri yang sinyalnya sesuai. Hanya siaran BLE yang kompatibel yang muncul."
+      }
     }
   }
 }
