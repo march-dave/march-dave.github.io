@@ -217,6 +217,8 @@ def write(lang, app=None):
     if origin:
         head=f'<link rel="canonical" href="{e(url(lang,slug))}"><meta property="og:url" content="{e(url(lang,slug))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
         head+=''.join(f'<link rel="alternate" hreflang="{lc}" href="{e(url(n,slug))}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+    if slug == 'spectrum-meter':
+        head += f'<script src="{asset}spectrum-referrals.js" defer></script>'
     root=OUT/f
     root.parent.mkdir(parents=True,exist_ok=True)
     root.write_text(f"""<!doctype html>

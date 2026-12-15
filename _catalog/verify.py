@@ -84,6 +84,10 @@ for f,p in pages.items():
     code=languages[locale]
     slug=parts[0] if parts else ''
     tags=[k for k,_ in p.tags]
+    referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js']
+    assert len(referral_scripts)==int(slug=='spectrum-meter'),f
+    if referral_scripts:
+        assert 'defer' in referral_scripts[0] and (site/'apps/assets/spectrum-referrals.js').is_file(),f
     assert tags.count('title')==tags.count('h1')==1 and p.ld,f
     assert ('html',{'lang':code,**({'dir':'rtl'} if code in ('ar','fa') else {})}) in p.tags
     assert sum(k=='a' and 'hreflang' in d for k,d in p.tags)==len(names)

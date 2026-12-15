@@ -20,6 +20,32 @@ Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap wit
 - `site-tags.html` holds the Search Console verification tag, which only the home pages carry.
 - `analytics.html` holds the Google tag (gtag.js). Every generated page includes it, so catalog and guide visits are measured too. Local previews send page views as well: filter the 127.0.0.1 hostname in reports or block the tag while testing.
 - `apps/assets/` holds shared fonts, icons, screenshots, styles and interaction code. Home page overrides live in `css/home.css`.
-- Play detail links identify catalog referrals with `utm_source=diamond_dave` and the app slug as campaign. They do not identify the visitor's previous website.
+- Play detail links identify catalog referrals with `utm_source=diamond_dave` and the app slug as campaign. Spectrum Meter has the additional referral handling described below.
 
 Check language switching, search, screenshots and contact form validation without sending test messages. If retiring an app, handle its old URLs separately. The generator does not delete existing files.
+
+## Spectrum Meter referrals
+
+Use the public guide URL with a recognized source, for example
+`https://march-dave.github.io/apps/spectrum-meter/?ref=fazier`.
+Only Spectrum Meter guides load `apps/assets/spectrum-referrals.js`. It checks
+`utm_source`, then `ref`, then a known referring domain. Use a key from
+`channels` and add new outlets there before sharing links. A recognized source
+survives a language switch. Unknown visits keep the original catalog link.
+The script uses no tracking storage and copies only predefined values.
+
+The Play button carries the source, medium and campaign both as Play Console
+UTMs and inside the encoded Android `referrer`. The defaults for Fazier are
+`fazier`, `referral` and `spectrum-meter`. Direct links to Google Play bypass
+this guide and need their own tags.
+
+- On the website GA4 property, filter by event name `spectrum_play_click`
+  and group by Link URL. These clicks can include visits without installs.
+- In Play Console, check store listing visitors and install clicks for Ads
+  and referrals by UTM source. Small sources may fall under Other.
+- In app GA4, check new users by first user source / medium. Counts can
+  differ from clicks, especially when the user changes devices or never
+  opens the app. Tags indicate attribution and cannot prove causation.
+
+Run `node --test _catalog/spectrum-referrals.test.cjs` with Node 18+ in
+addition to the catalog verifier when editing these links.
