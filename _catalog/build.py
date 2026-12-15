@@ -211,6 +211,12 @@ def write(lang, app=None):
         body=f'<a class="back" href="{home}#apps">{icon("back")} {tr("all")}</a>'+body+f"""
 <div class="legal"><a href="{e(app['privacy'])}">{name} · {tr("privacy")} {icon('out')}</a></div>
 <section class="related"><h2>{tr("more")}</h2><div class="cards">{''.join(map(card,related))}</div></section>{dialog}"""
+        notice=locales[lang]['apps'][slug].get('smartphonologyNotice')
+        if notice:
+            body+=f"""
+<aside class="legal" id="smartphonology" data-locale-only>
+<a href="https://www.smartphonology.it/" aria-describedby="smartphonology-note">Smartphonology {icon('out')}</a>
+<small id="smartphonology-note">{e(notice)}</small></aside>"""
         base=url(0,'')+'assets/' if origin else asset
         ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
     head=''

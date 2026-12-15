@@ -103,7 +103,8 @@
     },
     "tunowave-radio": {
       "summary": "Ascolta radio da tutto il mondo.",
-      "how": "Cerca per paese o genere e imposta il timer. Serve internet."
+      "how": "Cerca per paese o genere e imposta il timer. Serve internet.",
+      "smartphonologyNotice": "Link richiesto per la candidatura di TunoWave Radio al catalogo gratuito di app."
     },
     "clap-finder": {
       "summary": "Ritrova il telefono fischiando o battendo le mani.",

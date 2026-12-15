@@ -94,6 +94,13 @@ for f,p in pages.items():
     assert all(v.strip() for v in translations[code]['ui'].values())
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    smart_links=[d for k,d in p.tags if k=='a' and 'smartphonology.it' in d.get('href','')]
+    assert len(smart_links)==int(code=='it' and slug=='tunowave-radio'),f
+    if smart_links:
+        link=smart_links[0]
+        assert link['href']=='https://www.smartphonology.it/' and 'rel' not in link,f
+        assert link['aria-describedby'] in p.ids and 'smartphonology' in p.ids,f
+        assert any(d.get('id')=='smartphonology' and 'data-locale-only' in d for k,d in p.tags),f
     review=apps.get(slug,{}).get('review')
     badges=[d for k,d in p.tags if k=='a' and d.get('class')=='review-badge']
     images=[d for k,d in p.tags if k=='img' and d.get('src','').startswith('/apps/assets/badges/')]
