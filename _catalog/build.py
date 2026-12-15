@@ -193,10 +193,17 @@ def write(lang, app=None):
 <p id="mangomarket-note"><small>{e(listing['notice'])}</small></p></aside>"""
         else:
             gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
+            launch_badge = ''
+            if slug == 'spectrum-meter' and code == 'en':
+                launch_badge = (
+                    '<a class="watch" href="https://fazier.com" target="_blank" rel="sponsored noopener noreferrer">'
+                    '<img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" '
+                    'width="120" alt="Launched on Fazier" referrerpolicy="no-referrer"></a>'
+                )
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
-<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}</div>
+<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}{launch_badge}</div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
