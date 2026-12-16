@@ -143,7 +143,8 @@
     "slug": "tunowave-radio",
     "title": "TunoWave Radio - World FM Live",
     "name": "TunoWave Radio",
-    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "privacy": "/apps/tunowave-radio/privacy/",
+    "privacyLanguages": ["en", "it", "ko"],
     "count": 3,
     "languages": [
       "en",

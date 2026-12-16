@@ -1,0 +1,20 @@
+.policy {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 24px 64px;
+  font-size: 17px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.policy .toolbar, .policy nav {display: flex; align-items: center; flex-wrap: wrap}
+.policy .toolbar {justify-content: space-between; gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid var(--line)}
+.policy .back {margin: 0; padding: 8px 0; font-size: 16px}
+.policy nav {gap: 20px}
+.policy a:hover, .policy [aria-current], .policy p a {color: var(--blue); text-decoration: underline; text-underline-offset: 4px}
+.policy .app-label {margin: 40px 0 16px}
+.policy h1 {font-size: clamp(34px, 6vw, 50px); line-height: 1.1}
+.policy .publisher, .policy time {font-size: 15px}
+.policy time {display: block; color: var(--muted); margin-bottom: 24px}
+.policy h2 {font-size: 24px; line-height: 1.25; margin: 32px 0 10px}
+.policy p {margin-top: 12px; color: #34425e}
+.policy strong {color: var(--ink)}

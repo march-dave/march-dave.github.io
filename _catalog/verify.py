@@ -66,16 +66,24 @@ def check_faq(doc,code):
         assert len({loc['faq'][key]['answer'] for loc in translations.values()})==len(names),key
 analytics=(root/'analytics.html').read_text()
 verification=(root/'site-tags.html').read_text()
+policies={}
+for slug,app in apps.items():
+    if 'privacyLanguages' in app:
+        policies[slug]={code:'/apps/'+(key+'/' if key else '')+slug+'/privacy/'
+                        for key,code in languages.items() if code in app['privacyLanguages']}
+        assert set(policies[slug])==set(app['privacyLanguages'])
+        assert policies[slug]['en']==app['privacy']
+assert set(policies['tunowave-radio'])=={'en','it','ko'}
 pages={}
-for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/ble-finder/*/index.html')]:
+for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/ble-finder/*/index.html'),*(site/'apps').glob('*/*/privacy/index.html')]:
     if f.parent.name=='sumfall':continue
     text=f.read_text()
-    # Every page carries the Google tag once. Only home pages carry the Search Console tag.
-    assert text.count(analytics)==1 and (verification in text)==(f.relative_to(site).parts[0]!='apps'),f
+    # Privacy pages are script-free. Only home pages carry the Search Console tag.
+    assert text.count(analytics)==int(f.parent.name!='privacy') and (verification in text)==(f.relative_to(site).parts[0]!='apps'),f
     doc=Audit()
     doc.feed(text)
     pages[f]=doc
-assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES)),len(pages)
+assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES))+sum(map(len,policies.values())),len(pages)
 expected={domain+'/sumfall/'}
 for f,p in pages.items():
     parts=list(f.relative_to(site).parts[:-1])
@@ -85,9 +93,38 @@ for f,p in pages.items():
     code=languages[locale]
     slug=parts[0] if parts else ''
     topic=parts[1] if len(parts)>1 else None
-    assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)),f
     route='/'.join(parts)
     tags=[k for k,_ in p.tags]
+    canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
+    expected.add(canonical)
+    assert [d['href'] for k,d in p.tags if d.get('rel')=='canonical']==[canonical]
+    alts={d['hreflang']:d['href'] for k,d in p.tags if d.get('rel')=='alternate'}
+    play=[]
+    for raw in p.links:
+        u=urlsplit(raw)
+        if u.scheme:
+            assert u.scheme in ('tel','https') or (topic=='privacy' and u.scheme=='mailto'),(f,raw)
+            if u.netloc=='play.google.com' and u.path.endswith('/details'):
+                play.append(parse_qs(u.query))
+            if u.netloc!='march-dave.github.io':continue
+        if u.path.startswith('/'): dest=site/u.path.lstrip('/')
+        else:dest=(f.parent/u.path).resolve() if u.path else f
+        if dest.is_dir():dest=dest/'index.html'
+        assert dest.is_relative_to(site) and dest.is_file(),(f,dest)
+        if u.fragment:assert u.fragment in pages[dest].ids,(f,raw)
+    if topic=='privacy':
+        urls=policies[slug]
+        assert canonical==domain+urls[code] and 'script' not in tags,f
+        assert ('html',{'lang':code}) in p.tags and tags.count('h1')==tags.count('title')==1,f
+        assert alts=={lc:domain+path for lc,path in {**urls,'x-default':urls['en']}.items()},f
+        assert {d['hreflang']:d['href'] for k,d in p.tags if k=='a' and 'hreflang' in d}==urls,f
+        assert urls[code].removesuffix('privacy/') in p.links,f
+        text=f.read_text()
+        assert apps[slug]['id'] in text and f"<h1>{translations[code]['ui']['privacy']}</h1>" in text,f
+        assert (root/'privacy'/slug/f'{code}.html').read_text().strip() in text,f
+        assert any(link.startswith('mailto:') for link in p.links),f
+        continue
+    assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)),f
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js')==int(catalog and slug in ('','ble-finder')),f
     for resource in ('guide.js','guide.css'):
@@ -162,27 +199,10 @@ for f,p in pages.items():
         assert review['publisher'] in label and images[0]['alt']==link['title']==label,f
     assert tags.count('details')==(17 if slug=='ble-finder' and not topic else 1)+bool(supported)
     if slug=='ble-finder' and not topic:check_faq(p,code)
-    canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
-    expected.add(canonical)
-    assert [d['href'] for k,d in p.tags if d.get('rel')=='canonical']==[canonical]
-    alts={d['hreflang']:d['href'] for k,d in p.tags if d.get('rel')=='alternate'}
     assert len(alts)==len(languages)+1 and alts['en']==alts['x-default']
     for key,language in languages.items():
         path=('/apps/' if catalog else '/')+(key+'/' if key else '')+(route+'/' if route else '')
         assert alts[language]==domain+path and path in p.links,(f,path)
-    play=[]
-    for raw in p.links:
-        u=urlsplit(raw)
-        if u.scheme:
-            assert u.scheme in ('tel','https')
-            if u.netloc=='play.google.com' and u.path.endswith('/details'):
-                play.append(parse_qs(u.query))
-            if u.netloc!='march-dave.github.io':continue
-        if u.path.startswith('/'): dest=site/u.path.lstrip('/')
-        else:dest=(f.parent/u.path).resolve() if u.path else f
-        if dest.is_dir():dest=dest/'index.html'
-        assert dest.is_relative_to(site) and dest.is_file(),(f,dest)
-        if u.fragment:assert u.fragment in pages[dest].ids,(f,raw)
     if not catalog:
         assert tags.count('form')==1 and tags.count('article')==4
         assert any(d.get('action')=='https://formspree.io/f/mjkrrewo' for k,d in p.tags)
@@ -191,7 +211,11 @@ for f,p in pages.items():
     a=apps.get(slug,apps['ble-finder'])
     assert play[0]==dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']]),f
     if slug:
-        assert a['privacy'] in p.links and p.ld[0]['downloadUrl'].endswith('id='+a['id'])
+        privacy=policies.get(slug,{}).get(code,a['privacy'])
+        assert p.links.count(privacy)==1 and p.ld[0]['downloadUrl'].endswith('id='+a['id']),f
+        if slug in policies:
+            assert 'https://sites.google.com/view/diamond-dave/home' not in p.links,f
+            assert ('(English)' in f.read_text())==(code not in policies[slug]),f
         if slug!='ble-finder':
             copy=translations[code]['apps'][slug]
             assert p.ld[0]['description']==copy['summary'] and copy['how']

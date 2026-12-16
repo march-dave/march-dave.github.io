@@ -82,6 +82,39 @@ def switch(lang, href):
     short_name = {'id':'Indonesia','pt-BR':'Português'}.get(CODES[lang], NAMES[lang])
     return f'<details class="languages"><summary class="lang">{icon("globe")}{short_name}</summary><div>{options}</div></details>'
 
+def write_privacy(lang, app):
+    """Render a standalone, script-free policy with links only to available translations."""
+    code = CODES[lang]
+    slug = app['slug']
+    route = slug + '/privacy'
+    policy = (BASE/'privacy'/slug/f'{code}.html').read_text(encoding='utf8')
+    heading = e(locales[lang]['ui']['privacy'])
+    name = e(app['name'])
+    alternates = f'<link rel="alternate" hreflang="x-default" href="{url(0,route)}">'
+    options = ''
+    for lc in app['privacyLanguages']:
+        target = url(CODES.index(lc),route)
+        alternates += f'<link rel="alternate" hreflang="{lc}" href="{target}">'
+        current = ' aria-current="page"' if lc == code else ''
+        options += f'<a lang="{lc}" hreflang="{lc}" href="{target.removeprefix(DOMAIN)}"{current}>{e(languages[lc])}</a>'
+    dest = OUT/path(lang,route)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    dest.write_text(f"""<!doctype html>
+<html {language_attributes(code)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{name} · {heading}</title>
+<link rel="canonical" href="{url(lang,route)}">{alternates}
+<link rel="icon" href="/apps/assets/icons/{slug}.webp">
+<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/apps/assets/privacy.css">
+</head><body>
+<main class="policy">
+<div class="toolbar"><a class="back" href="/apps/{PREFIX[lang]}{slug}/">{icon('back')} {name}</a>
+<nav>{options}</nav></div>
+<div class="app-label"><img class="appicon" src="/apps/assets/icons/{slug}.webp" width="42" height="42" alt="">{name}</div>
+<h1>{heading}</h1>
+<p class="publisher">diamond-dave · <bdi>{e(app['id'])}</bdi></p>
+{policy}</main></body></html>
+""",encoding='utf8')
+
 def write(lang, app=None, topic=None):
     def tr(key): return locales[lang]['ui'][key]
     code = CODES[lang]
@@ -221,8 +254,17 @@ def write(lang, app=None, topic=None):
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
         related=sorted([a for a in APPS if a['slug']!=slug],key=lambda a:a['cat']!=app['cat'])[:4]
+        privacy = app['privacy']
+        policy_label = f'{name} · {tr("privacy")}'
+        policy_icon = icon('out')
+        if 'privacyLanguages' in app:
+            policy_icon = icon('right')
+            if code in app['privacyLanguages']:
+                privacy = link(slug+'/privacy')
+            else:
+                policy_label = f'<span>{policy_label} <bdi lang="en">(English)</bdi></span>'
         body=f'<a class="back" href="{home}#apps">{icon("back")} {tr("all")}</a>'+body+f"""
-<div class="legal"><a href="{e(app['privacy'])}">{name} · {tr("privacy")} {icon('out')}</a></div>
+<div class="legal"><a href="{e(privacy)}">{policy_label} {policy_icon}</a></div>
 <section class="related"><h2>{tr("more")}</h2><div class="cards">{''.join(map(card,related))}</div></section>{dialog}"""
         notice=locales[lang]['apps'][slug].get('smartphonologyNotice')
         if notice:
@@ -325,6 +367,9 @@ for lang in LANGS:
     for app in APPS:
         write(lang,app)
         locations.append(url(lang,app['slug']))
+        if CODES[lang] in app.get('privacyLanguages', []):
+            write_privacy(lang,app)
+            locations.append(url(lang,app['slug']+'/privacy'))
         if app['slug']=='ble-finder':
             for topic in ble.GUIDES:
                 write(lang,app,topic)
