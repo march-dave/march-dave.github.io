@@ -366,5 +366,86 @@
         "tip": "Coba dengan tag Anda sendiri. Jauhkan lalu dekatkan, kemudian beri nama entri yang sinyalnya sesuai. Hanya siaran BLE yang kompatibel yang muncul."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Ukur medan magnet di Android",
+    "intro": "Bandingkan angka dalam µT dengan grafik saat ponsel bergerak. Pengukuran langsung memerlukan sensor magnet.",
+    "topics": "Panduan magnetometer",
+    "caption": "Tampilan aplikasi berbahasa Inggris dengan data simulasi.",
+    "dial": "Perubahan medan dan arah",
+    "history": "Grafik riwayat sinyal",
+    "details": "Tiga sumbu dan ambang peringatan",
+    "sensor": "Mode demo dan informasi sensor",
+    "example": "Mengapa angka berubah saat ponsel diputar?",
+    "model": "Meski besar medan tetap 50 µT, arahnya terhadap sensor bisa berubah. Geser sudut pada contoh ini. Sensor ponsel tidak digunakan.",
+    "angle": "Sudut dari arah awal",
+    "delta": "Perubahan medan",
+    "notes": "Hal yang perlu diketahui",
+    "guides": {
+      "sensor-check": {
+        "title": "Apakah ponsel saya memiliki magnetometer?",
+        "lead": "Cari nomor model yang tepat di situs produsen. Periksa apakah daftar sensor memuat magnetometer atau sensor geomagnetik.",
+        "points": [
+          "Matikan mode demo. Di bagian bawah pengaturan, cari nama dan produsen sensor di “Sensor info”.",
+          "Jika muncul pesan bahwa sensor tidak didukung, aplikasi tidak menerima data langsung. Grafik demo dapat bergerak tanpa sensor."
+        ]
+      },
+      "metal-detection": {
+        "title": "Bisakah ponsel mendeteksi logam?",
+        "lead": "Besi dan baja magnetis dapat mengubah medan di dekatnya. Ponsel bisa menunjukkan perubahan itu, tetapi tidak dapat mengenali jenis logam.",
+        "points": [
+          "Lepas casing bermagnet. Diamkan ponsel jauh dari logam atau ketuk “Re-zero here”.",
+          "Tanpa memutar ponsel, dekatkan perlahan ke klip kertas baja lalu tarik kembali. Ulangi dan lihat apakah puncak grafik muncul di titik yang sama."
+        ]
+      },
+      "microtesla": {
+        "title": "Apa arti µT pada magnetometer?",
+        "lead": "Satu mikrotesla (µT) adalah sepersejuta tesla. Medan total dan perubahan medan menggunakan satuan ini.",
+        "points": [
+          "“Total field” menunjukkan besar medan dari tiga sumbu. Angkanya bisa tetap di atas nol setelah acuan ditetapkan.",
+          "“Field change” membandingkan tiap sumbu dengan nilai awal. Saat ponsel diputar, angka ini bisa naik meski besar medan tetap."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Bagaimana cara mengalibrasi kompas ponsel?",
+        "lead": "Jika arah keliru atau akurasi rendah, menjauhlah dari dudukan bermagnet dan pengeras suara.",
+        "points": [
+          "Di tempat yang cukup luas, gerakkan ponsel perlahan membentuk angka delapan beberapa kali. Pegang mendatar dan periksa akurasi.",
+          "Setelah itu ketuk “Re-zero here” di titik awal. Tombol ini hanya menetapkan acuan pemindaian."
+        ]
+      },
+      "not-working": {
+        "title": "Mengapa aplikasi pendeteksi logam tidak merespons?",
+        "lead": "Periksa apakah grafik berhenti atau hanya suara peringatan yang hilang. Pengaturan yang perlu diperiksa berbeda.",
+        "points": [
+          "Jika grafik berhenti, lanjutkan pembaruan. Periksa mode demo dan dukungan sensor. Atur ulang acuan jauh dari objek.",
+          "Jika grafik bergerak, periksa suara dan getaran. Turunkan sedikit ambang lalu ulangi. Ambang yang terlalu rendah dapat menangkap getaran tangan."
+        ]
+      },
+      "gold-detection": {
+        "title": "Bisakah aplikasi mendeteksi emas?",
+        "lead": "Magnetometer ponsel tidak andal untuk menemukan emas atau mengukur kadarnya. Respons magnetis emas murni sangat lemah.",
+        "points": [
+          "Sinyal di pengait kalung bisa berasal dari pegas baja kecil atau magnet di dalam pengait.",
+          "Tidak adanya sinyal juga tidak membuktikan keaslian. Mintalah toko emas menguji kadarnya."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Apa perbedaan magnetometer dan detektor logam?",
+        "lead": "Ponsel mengukur medan magnet yang sudah ada. Detektor biasa menghasilkan medan dengan kumparan dan mengukur respons objek.",
+        "points": [
+          "Untuk membandingkan medan pada berbagai jarak dari pengeras suara, amati grafik magnetometer.",
+          "Untuk mencari tembaga atau aluminium, gunakan detektor logam nonbesi. Mengubah sensitivitas aplikasi tidak menggantikan kumparan."
+        ]
+      },
+      "demo-mode": {
+        "title": "Apa yang bisa dicoba tanpa sensor magnet?",
+        "lead": "Mode demo memakai sinyal simulasi untuk mencoba indikator, grafik, suara, dan getaran. Objek sekitar tidak memengaruhi angka.",
+        "points": [
+          "Ketuk “Enable demo mode” pada layar sensor tidak didukung. Cari tanda DEMO di bagian atas.",
+          "Jeda dan lanjutkan pembaruan grafik. Untuk pengukuran nyata, matikan demo di ponsel yang memiliki magnetometer."
+        ]
+      }
+    }
   }
 }

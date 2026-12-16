@@ -366,5 +366,86 @@
         "tip": "Kendi etiketinizle deneyin. Uzaklaştırıp yaklaştırın ve sinyali buna uyan kayda ad verin. Yalnızca uyumlu BLE yayınları görünür."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Android’de manyetik alan ölçümü",
+    "intro": "Telefonu hareket ettirirken µT değerlerini grafikle karşılaştırın. Canlı ölçüm için manyetik alan sensörü gerekir.",
+    "topics": "Manyetometre rehberi",
+    "caption": "İngilizce uygulama ekranları ve temsili ölçümler.",
+    "dial": "Alan değişimi ve yön",
+    "history": "Sinyalin zaman içindeki değişimi",
+    "details": "Üç eksen ve uyarı eşiği",
+    "sensor": "Demo modu ve sensör bilgileri",
+    "example": "Telefonu çevirince değer neden değişir?",
+    "model": "Alan büyüklüğü 50 µT olarak sabit kalsa da sensöre göre yön değişebilir. Örnekte açıyı değiştirin. Telefonun sensörleri kullanılmaz.",
+    "angle": "Başlangıç yönüne göre açı",
+    "delta": "Alan değişimi",
+    "notes": "Bilmeniz gerekenler",
+    "guides": {
+      "sensor-check": {
+        "title": "Telefonumda manyetometre var mı?",
+        "lead": "Üreticinin sitesinde tam model numarasını arayın. Sensör listesinde manyetometre veya jeomanyetik sensör olup olmadığına bakın.",
+        "points": [
+          "Demo modunu kapatın. Ayarların altındaki “Sensor info” bölümünde sensörün adını ve üreticisini kontrol edin.",
+          "Sensör desteklenmiyorsa uygulama canlı veri alamaz. Demo grafiği sensör olmadan da hareket eder."
+        ]
+      },
+      "metal-detection": {
+        "title": "Telefon metal algılayabilir mi?",
+        "lead": "Demir ve manyetik çelik yakındaki alanı değiştirebilir. Telefon bu değişimi gösterir ancak metalin türünü belirleyemez.",
+        "points": [
+          "Mıknatıslı kılıfı çıkarın. Telefonu metalden uzakta sabit tutun veya “Re-zero here” düğmesine dokunun.",
+          "Telefonu döndürmeden çelik bir ataşa yavaşça yaklaştırıp geri çekin. Tekrar edince grafikte aynı yerde tepe oluşuyor mu bakın."
+        ]
+      },
+      "microtesla": {
+        "title": "Manyetometrede µT ne demek?",
+        "lead": "Bir mikrotesla (µT), teslanın milyonda biridir. Toplam alan ve alan değişimi bu birimle gösterilir.",
+        "points": [
+          "“Total field” üç eksenden hesaplanan alan büyüklüğüdür. Sıfırlamadan hemen sonra bile sıfırdan büyük olabilir.",
+          "“Field change” her ekseni ilk değeriyle karşılaştırır. Telefonu döndürünce alan büyüklüğü sabit kalsa bile bu değer artabilir."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Telefonun pusulası nasıl kalibre edilir?",
+        "lead": "Yön yanlışsa veya doğruluk düşükse manyetik tutuculardan ve hoparlörlerden uzaklaşın.",
+        "points": [
+          "Geniş bir alanda telefonla yavaşça birkaç kez sekiz çizin. Tekrar yatay tutup doğruluğu kontrol edin.",
+          "Ardından başlangıç noktasında “Re-zero here” düğmesine dokunun. Bu işlem yalnızca tarama referansını ayarlar."
+        ]
+      },
+      "not-working": {
+        "title": "Metal dedektörü uygulaması neden tepki vermiyor?",
+        "lead": "Grafiğin mi durduğunu yoksa yalnızca sesin mi kesildiğini kontrol edin. Bakılacak ayarlar farklıdır.",
+        "points": [
+          "Grafik durmuşsa güncellemeleri sürdürün. Demo modunu ve sensör desteğini kontrol edin. Nesneden uzakta sıfırlayın.",
+          "Grafik hareket ediyorsa ses ve titreşimi kontrol edin. Eşiği biraz düşürüp tekrar deneyin. Çok düşük eşik el titremesini algılayabilir."
+        ]
+      },
+      "gold-detection": {
+        "title": "Telefon uygulamasıyla altın bulunabilir mi?",
+        "lead": "Telefonun manyetometresi altını güvenilir biçimde bulamaz veya saflığını ölçemez. Saf altının manyetik tepkisi çok zayıftır.",
+        "points": [
+          "Kolye kilidindeki sinyal içerideki küçük bir çelik yaydan veya mıknatıstan kaynaklanabilir.",
+          "Sinyal olmaması da gerçek altın olduğunu kanıtlamaz. Ayar tespiti için kuyumcuya başvurun."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Manyetometre ile metal dedektörü arasındaki fark nedir?",
+        "lead": "Telefon çevredeki mevcut alanı ölçer. Klasik dedektör bobinle alan oluşturur ve nesnenin tepkisini ölçer.",
+        "points": [
+          "Hoparlörden farklı uzaklıklardaki alanı karşılaştırmak için manyetometre grafiğini izleyin.",
+          "Bakır veya alüminyum aramak için demir dışı metallere uygun bir dedektör gerekir. Hassasiyet ayarı bobinin yerini tutmaz."
+        ]
+      },
+      "demo-mode": {
+        "title": "Manyetik sensör olmadan neleri deneyebilirim?",
+        "lead": "Demo modunda örnek sinyallerle göstergeyi, grafiği, sesi ve titreşimi deneyebilirsiniz. Yakındaki nesneler değerleri etkilemez.",
+        "points": [
+          "Sensörün desteklenmediği ekranda “Enable demo mode” düğmesine dokunun. Üstte DEMO yazısını arayın.",
+          "Grafiği duraklatıp yeniden başlatın. Gerçek ölçüm için manyetometreli telefonda demoyu kapatın."
+        ]
+      }
+    }
   }
 }

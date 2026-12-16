@@ -366,5 +366,86 @@
         "tip": "Try it first with your own tag in hand. Move it away, bring it back, then name the matching entry. Only compatible BLE broadcasts appear."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Read magnetic fields on Android",
+    "intro": "See how the magnetic field changes as you move your phone. Follow the reading in µT and the graph side by side. Live readings require a magnetic field sensor.",
+    "topics": "Magnetometer guides",
+    "caption": "English app screens with simulated readings.",
+    "dial": "Field change and heading",
+    "history": "Signal history graph",
+    "details": "Three axes and alert threshold",
+    "sensor": "Demo switch and sensor information",
+    "example": "Why does turning the phone change the reading?",
+    "model": "Even at a constant 50 µT, a change of direction relative to the sensor creates a difference. Adjust the angle in this example. It uses no phone sensors.",
+    "angle": "Angle from the starting direction",
+    "delta": "Field change",
+    "notes": "What to know",
+    "guides": {
+      "sensor-check": {
+        "title": "Does my Android phone have a magnetometer?",
+        "lead": "Look up your exact model number on the manufacturer’s website. Check the sensor list for a magnetometer or geomagnetic sensor. Variants can differ.",
+        "points": [
+          "Turn off demo mode in Magnetometer. Scroll to Sensor info at the bottom of Settings and look for the sensor name and vendor.",
+          "If the app says the magnetometer is unsupported, it cannot get live field readings on this device. A moving graph in demo mode does not confirm sensor support."
+        ]
+      },
+      "metal-detection": {
+        "title": "Can a phone detect metal?",
+        "lead": "Iron and magnetic steel can disturb a nearby magnetic field. A phone can show that change, but the reading cannot identify the metal.",
+        "points": [
+          "Remove magnetic cases. Hold the phone still away from metal and magnets until it sets a baseline, or tap Re-zero here.",
+          "Keep the phone facing one way. Move it slowly toward a steel paper clip and back. On a second pass, check whether the graph peaks at the same spot."
+        ]
+      },
+      "microtesla": {
+        "title": "What does µT mean on a magnetometer?",
+        "lead": "A microtesla (µT) is one millionth of a tesla. Total field and field change share this unit but answer different questions.",
+        "points": [
+          "Total field combines the X, Y and Z readings into one magnitude. It can stay well above zero just after you set the baseline.",
+          "Field change compares all three axes with the starting vector. Turning the phone can change this number even when the total stays the same. Subtracting the two totals misses that change."
+        ]
+      },
+      "compass-calibration": {
+        "title": "How do I calibrate my phone’s compass?",
+        "lead": "If the heading looks wrong or sensor accuracy is low, first move away from magnetic mounts and speakers.",
+        "points": [
+          "With room around you, gently trace a figure eight with the phone a few times. Hold it level again and check the accuracy indicator.",
+          "After calibration, tap Re-zero here at the starting spot. This sets the reference for the next scan. It cannot calibrate the compass itself."
+        ]
+      },
+      "not-working": {
+        "title": "Why is my metal detector app not responding?",
+        "lead": "Check whether the graph is frozen or just the alerts are silent. Each symptom points to a different setting.",
+        "points": [
+          "If the graph is frozen, resume updates. Check for a demo badge or a missing sensor message. Set a fresh baseline away from the object.",
+          "If the graph moves, check sound and vibration. Lower the threshold a little and repeat the same pass. A very low threshold can pick up small movements."
+        ]
+      },
+      "gold-detection": {
+        "title": "Can a metal detector app find gold?",
+        "lead": "A phone magnetometer cannot reliably locate gold or test its purity. Pure gold has a very weak magnetic response under everyday conditions.",
+        "points": [
+          "A peak at the clasp of a necklace could come from a tiny steel spring or a magnet inside the clasp.",
+          "A silent scan cannot prove the piece is genuine either. Ask a jeweller for a material or purity test."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "How does a magnetometer differ from a metal detector?",
+        "lead": "A phone measures the magnetic field already around it. A typical coil detector generates a field and senses the response from a nearby object.",
+        "points": [
+          "To compare the field near a speaker at different distances, use the phone’s magnetometer and watch its graph.",
+          "To look for copper or aluminium, choose a detector designed for non-ferrous metals. Changing the app’s sensitivity cannot add a search coil."
+        ]
+      },
+      "demo-mode": {
+        "title": "What can I do without a magnetic sensor?",
+        "lead": "Demo mode lets you preview the dial, graph, sounds and vibration with simulated signals. Nearby objects have no effect on the values.",
+        "points": [
+          "Tap Enable demo mode on the unsupported sensor screen. Look for DEMO at the top, then compare the field change with the graph.",
+          "Pause and resume updates to see how the graph responds. For a live reading, switch off demo mode on a phone with a magnetometer."
+        ]
+      }
+    }
   }
 }

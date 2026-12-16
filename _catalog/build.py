@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from urllib.parse import urlencode
 import ble
+import magnetometer
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent
@@ -27,9 +28,10 @@ data = read_json('apps')
 by_slug = {app['slug']: app for app in data}
 assert set(by_slug)==set(order['apps']) and len(data)==len(by_slug)
 for code,locale in zip(CODES,locales):
-    for section in ('ui','apps','faq','categories','ble'):
+    for section in ('ui','apps','faq','categories','ble','magnetometer'):
         assert set(locale[section])==set(locales[0][section]), (code, section)
     assert set(locale['ble']['guides'])==set(ble.GUIDES), code
+    assert set(locale['magnetometer']['guides'])==set(magnetometer.GUIDES), code
     assert set(locale['apps'])==set(by_slug)
     assert set(locale['faq'])==set(order['faq'])
 CATEGORIES = {k:[loc['categories'][k] for loc in locales] for k in locales[0]['categories']}
@@ -72,8 +74,12 @@ def path(lang, slug):
     return PREFIX[lang]+(slug+'/' if slug else '')+'index.html'
 def url(lang, slug):
     return origin+'/'+path(lang,slug).removesuffix('index.html')
-def play(app, lang):
-    return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug']))
+def play(app, lang, topic=None):
+    tags = dict(utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug'])
+    if app['slug']=='magnetometer':
+        tags['utm_content'] = 'web-'+(topic or 'overview')
+        tags['referrer'] = urlencode(tags)
+    return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),**tags))
 def switch(lang, href):
     options = ''
     for n in LANGS:
@@ -127,10 +133,14 @@ def write(lang, app=None, topic=None):
         return '/apps/'+path(language,target).removesuffix('index.html')
     home=link()
     guide=link('ble-finder')
+    guide_title, guide_anchor, help_anchor = tr('guide'), 'guide', 'faq'
+    if slug=='magnetometer':
+        guide = link(slug)
+        guide_title, guide_anchor, help_anchor = 'Magnetometer', 'main', 'topics'
     def appicon(a):
         return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
     def store(a,secondary=False):
-        return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang))}">{tr("get")} {icon("out")}</a>'
+        return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang,topic))}">{tr("get")} {icon("out")}</a>'
     def review_badge(a):
         review = a.get('review')
         if not review:
@@ -237,6 +247,17 @@ def write(lang, app=None, topic=None):
 <a class="watch" href="{e(listing['url'])}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
 <img src="{asset}badges/mangomarket.svg" width="200" height="52" alt="{e(listing['label'])}"></a>
 <p id="mangomarket-note"><small>{e(listing['notice'])}</small></p></aside>"""
+        elif slug=='magnetometer':
+            m = locale['magnetometer']
+            title, description = 'Magnetometer | '+m['headline'], m['intro']
+            if topic=='sensor-check':
+                screen_code = code.lower() if code in app['languages'] else 'en'
+                images.append(f'magnetometer/{screen_code}-sensor.webp')
+            body = magnetometer.render(locale,topic,guide,images,appicon(app),store(app),app_languages(app),zoom,icon)
+            if topic:
+                copy = m['guides'][topic]
+                title, description = copy['title']+' | Magnetometer', copy['lead']
+                images = [images[magnetometer.GUIDES[topic][0]]]
         else:
             gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
             launch_badge = ''
@@ -254,6 +275,8 @@ def write(lang, app=None, topic=None):
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
         related=sorted([a for a in APPS if a['slug']!=slug],key=lambda a:a['cat']!=app['cat'])[:4]
+        if slug=='magnetometer':
+            related = [item for item in APPS if item['slug'] in ('ble-finder','spectrum-meter','course-compass','ar-measure-toolbox')]
         privacy = app['privacy']
         policy_label = f'{name} · {tr("privacy")}'
         policy_icon = icon('out')
@@ -275,14 +298,14 @@ def write(lang, app=None, topic=None):
         base=url(0,'')+'assets/' if origin else asset
         ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
         if topic:
-            ld[0]['description']=tr("bleDesc")
+            ld[0]['description']=tr("bleDesc") if slug=='ble-finder' else locale['magnetometer']['intro']
             ld.append({'@context':'https://schema.org','@type':'Article','headline':copy['title'],
                        'description':description, 'inLanguage':code, 'url':url(lang,route),
-                       'about':{'@type':'MobileApplication','name':BLE['title'],'operatingSystem':'Android'},
-                       'image':base+ble.shot(code,ble.GUIDES[topic][1])})
+                       'about':{'@type':'MobileApplication','name':app['title'],'operatingSystem':'Android'},
+                       'image':base+images[0]})
             ld.append({'@context':'https://schema.org','@type':'BreadcrumbList',
                        'itemListElement':[{'@type':'ListItem','position':pos,'name':label,'item':url(lang,dest)}
-                         for pos,(label,dest) in enumerate(((tr('apps'),''),('BLE Finder',slug),(copy['title'],route)),1)]})
+                         for pos,(label,dest) in enumerate(((tr('apps'),''),(app['name'],slug),(copy['title'],route)),1)]})
     head=''
     if origin:
         head=f'<link rel="canonical" href="{e(url(lang,route))}"><meta property="og:url" content="{e(url(lang,route))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
@@ -291,6 +314,10 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css"><script defer src="{asset}ble-finder/guide.js"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js"></script>'
+    if slug == 'magnetometer':
+        head += f'<link rel="stylesheet" href="{asset}magnetometer/guide.css"><script src="{asset}magnetometer/guide.js" defer></script>'
+        if topic:
+            ld[1]['author'] = ld[0]['author']
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js" defer></script>'
     root=OUT/f
@@ -298,13 +325,13 @@ def write(lang, app=None, topic=None):
     root.write_text(f"""<!doctype html>
 <html {language_attributes(code)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="website">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug=="magnetometer" else "website"}">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{asset}style.css?v=20"><script src="{asset}site.js?v=20" defer></script>{''.join(map(js,ld))}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
-<nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#guide">{tr("guide")}</a><a href="{guide}#faq">{tr("faq")}</a></nav>
+<nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#{guide_anchor}">{guide_title}</a><a href="{guide}#{help_anchor}">{tr("faq")}</a></nav>
 <div class="links">{switch(lang,lambda n: link(route,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
@@ -360,6 +387,7 @@ def landing(lang, card):
 <footer><div class="wrap"><strong>© TechConsult Pro</strong><a href="{catalog}">diamond-dave</a><a href="#services">{tr("services")}</a><a href="#contact">{tr("contact")}</a></div></footer>
 </body></html>""",encoding='utf8')
 
+topics = {'ble-finder':ble.GUIDES, 'magnetometer':magnetometer.GUIDES}
 locations = [DOMAIN+'/sumfall/']
 for lang in LANGS:
     write(lang)
@@ -370,10 +398,9 @@ for lang in LANGS:
         if CODES[lang] in app.get('privacyLanguages', []):
             write_privacy(lang,app)
             locations.append(url(lang,app['slug']+'/privacy'))
-        if app['slug']=='ble-finder':
-            for topic in ble.GUIDES:
-                write(lang,app,topic)
-                locations.append(url(lang,'ble-finder/'+topic))
+        for topic in topics.get(app['slug'], ()):
+            write(lang,app,topic)
+            locations.append(url(lang,app['slug']+'/'+topic))
 items = ''.join(f'  <url><loc>{e(loc)}</loc></url>\n' for loc in sorted(locations))
 (SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+'</urlset>\n')
 print(f'{len(APPS)} apps, {len(CODES)} languages, {len(locations)} sitemap entries')

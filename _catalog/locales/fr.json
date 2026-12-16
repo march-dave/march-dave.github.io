@@ -366,5 +366,86 @@
         "tip": "Faites un essai avec votre balise. Éloignez-la, rapprochez-la et nommez la ligne dont le signal suit le mouvement. Seules les émissions BLE compatibles apparaissent."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Mesurer le champ magnétique sur Android",
+    "intro": "Suivez la courbe et les valeurs en µT en déplaçant le téléphone. Un capteur magnétique est nécessaire pour les mesures en direct.",
+    "topics": "Guides du magnétomètre",
+    "caption": "Écrans en français avec des valeurs simulées.",
+    "dial": "Variation du champ et cap",
+    "history": "Courbe du signal dans le temps",
+    "details": "Trois axes et seuil d’alerte",
+    "sensor": "Mode démo et informations du capteur",
+    "example": "Pourquoi la mesure change-t-elle en tournant le téléphone ?",
+    "model": "Même si le champ reste à 50 µT, son orientation par rapport au capteur peut varier. Modifiez l’angle dans cet exemple. Aucun capteur du téléphone n’est utilisé.",
+    "angle": "Angle par rapport à la direction initiale",
+    "delta": "Variation du champ",
+    "notes": "Points à retenir",
+    "guides": {
+      "sensor-check": {
+        "title": "Mon téléphone possède-t-il un magnétomètre ?",
+        "lead": "Cherchez la référence exacte du modèle sur le site du fabricant. Repérez « magnétomètre » ou « capteur géomagnétique » dans la fiche technique.",
+        "points": [
+          "Désactivez le mode démo. En bas des réglages, consultez le nom et le fabricant dans « Informations du capteur ».",
+          "Si le capteur est indiqué comme non pris en charge, l’application ne reçoit aucune mesure réelle. La courbe de démonstration peut bouger sans capteur."
+        ]
+      },
+      "metal-detection": {
+        "title": "Peut-on détecter du métal avec un téléphone ?",
+        "lead": "Le fer et l’acier magnétique peuvent perturber le champ à proximité. Le téléphone montre la variation sans identifier le métal.",
+        "points": [
+          "Retirez la coque aimantée. Immobilisez le téléphone loin du métal ou touchez « Remise à zéro ici ».",
+          "Sans le tourner, approchez-le lentement d’un trombone en acier, puis revenez. Au second passage, vérifiez si le pic se produit au même endroit."
+        ]
+      },
+      "microtesla": {
+        "title": "Que signifie µT sur un magnétomètre ?",
+        "lead": "Un microtesla (µT) vaut un millionième de tesla. Le champ total et sa variation s’expriment dans cette unité.",
+        "points": [
+          "Le « Champ total » combine les trois axes pour donner l’intensité du champ. Il peut rester supérieur à zéro juste après la remise à zéro.",
+          "La « Variation du champ » compare chaque axe à sa valeur initiale. En tournant le téléphone, elle peut augmenter même si le champ total reste stable."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Comment étalonner la boussole du téléphone ?",
+        "lead": "Si le cap est incorrect ou la précision faible, éloignez-vous des supports aimantés et des haut-parleurs.",
+        "points": [
+          "Dans un espace dégagé, dessinez doucement plusieurs huit avec le téléphone. Tenez-le de nouveau à plat et vérifiez la précision.",
+          "Touchez ensuite « Remise à zéro ici » au point de départ. Ce bouton règle uniquement la référence de la mesure."
+        ]
+      },
+      "not-working": {
+        "title": "Pourquoi mon application de détection ne réagit-elle pas ?",
+        "lead": "Vérifiez si la courbe est figée ou si seule l’alerte sonore manque. Les réglages à contrôler diffèrent.",
+        "points": [
+          "Si la courbe est figée, relancez les mesures. Vérifiez le mode démo et la disponibilité du capteur. Refaites le zéro loin de l’objet.",
+          "Si la courbe évolue, vérifiez le son et les vibrations. Abaissez légèrement le seuil et recommencez. Un seuil très bas peut réagir aux tremblements."
+        ]
+      },
+      "gold-detection": {
+        "title": "Une application peut-elle trouver de l’or ?",
+        "lead": "Le magnétomètre du téléphone ne permet ni de localiser l’or de façon fiable ni d’en vérifier la pureté. L’or pur réagit très peu au champ magnétique.",
+        "points": [
+          "Un pic près du fermoir d’un collier peut venir d’un petit ressort en acier ou d’un aimant dans le fermoir.",
+          "L’absence de signal ne prouve pas non plus l’authenticité du bijou. Pour vérifier le titre de l’or, consultez un bijoutier."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Magnétomètre et détecteur de métaux, quelle différence ?",
+        "lead": "Le téléphone mesure le champ ambiant. Un détecteur classique produit un champ avec une bobine et capte la réponse d’un objet.",
+        "points": [
+          "Pour comparer le champ à différentes distances d’un haut-parleur, suivez la courbe du magnétomètre.",
+          "Pour rechercher du cuivre ou de l’aluminium, choisissez un détecteur adapté aux métaux non ferreux. Régler la sensibilité ne remplace pas une bobine."
+        ]
+      },
+      "demo-mode": {
+        "title": "Que peut-on essayer sans capteur magnétique ?",
+        "lead": "Le mode démo simule des signaux pour tester le cadran, la courbe, les sons et les vibrations. Les objets proches n’ont aucun effet sur ces valeurs.",
+        "points": [
+          "Sur l’écran signalant l’absence de capteur, touchez « Activer le mode démo ». Vérifiez la mention DÉMO en haut.",
+          "Suspendez puis relancez la courbe. Pour une mesure réelle, désactivez la démo sur un téléphone équipé d’un magnétomètre."
+        ]
+      }
+    }
   }
 }

@@ -4,6 +4,8 @@ from pathlib import Path
 import json
 import re
 import ble
+import magnetometer
+from html import escape
 from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as xml
 root=Path(__file__).resolve().parent
@@ -75,7 +77,7 @@ for slug,app in apps.items():
         assert policies[slug]['en']==app['privacy']
 assert set(policies['tunowave-radio'])=={'en','it','ko'}
 pages={}
-for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/ble-finder/*/index.html'),*(site/'apps').glob('*/*/privacy/index.html')]:
+for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/*/*/index.html')]:
     if f.parent.name=='sumfall':continue
     text=f.read_text()
     # Privacy pages are script-free. Only home pages carry the Search Console tag.
@@ -83,7 +85,7 @@ for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glo
     doc=Audit()
     doc.feed(text)
     pages[f]=doc
-assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES))+sum(map(len,policies.values())),len(pages)
+assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES)+len(magnetometer.GUIDES))+sum(map(len,policies.values())),len(pages)
 expected={domain+'/sumfall/'}
 for f,p in pages.items():
     parts=list(f.relative_to(site).parts[:-1])
@@ -124,7 +126,48 @@ for f,p in pages.items():
         assert (root/'privacy'/slug/f'{code}.html').read_text().strip() in text,f
         assert any(link.startswith('mailto:') for link in p.links),f
         continue
-    assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)),f
+    assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)
+                              or (slug=='magnetometer' and topic in magnetometer.GUIDES)),f
+    for resource in ('guide.js','guide.css'):
+        assert p.links.count('/apps/assets/magnetometer/'+resource)==int(slug=='magnetometer'),f
+    if slug=='magnetometer':
+        m=translations[code]['magnetometer']
+        guide=m['guides']
+        text=f.read_text()
+        links=[d['data-mag-topic'] for k,d in p.tags if 'data-mag-topic' in d]
+        assert set(links)==set(magnetometer.GUIDES)-{topic} and len(links)==len(set(links)),f
+        assert all(v.strip() for k,v in m.items() if k!='guides'),code
+        assert 'topics' in p.ids and escape(m['caption']) in text,f
+        model=topic in (None,'microtesla','compass-calibration','not-working')
+        assert ('angle' in p.ids)==('example' in p.ids)==model,f
+        assert p.ld[0]['description']==m['intro'],f
+        assert not any('/mosquito-detect-compass/' in u for u in p.links),f
+        lc=code.lower() if code in apps[slug]['languages'] else 'en'
+        base=domain+'/apps/assets/'
+        folder='' if lc=='en' else lc+'/'
+        images=[base+'shots/'+folder+f'magnetometer-{n}.webp' for n in range(1,4)]
+        title,description=m['headline'],m['intro']
+        if topic:
+            entry=guide[topic]
+            title,description=entry['title'],entry['lead']
+            assert len(entry['points'])==2 and len(set(entry['points']))==2,f
+            fields=[title,description,*entry['points']]
+            assert all(val.strip() and escape(val) in text for val in fields),f
+            if code!='en':
+                other=translations['en'][slug]['guides'][topic]
+                assert not set(fields).intersection([other['title'],other['lead'],*other['points']]),f
+            idx,source,related=magnetometer.GUIDES[topic]
+            images.append(base+f'magnetometer/{lc}-sensor.webp')
+            images=[images[idx]]
+            assert source[1] in p.links and set(related)<=set(links),f
+            app,article,crumbs=p.ld
+            assert article['@type']=='Article' and article['url']==canonical and article['inLanguage']==code,f
+            assert article['headline']==title and article['description']==description,f
+            assert article['image']==images[0] and article['about']['name']==app['name'],f
+            assert crumbs['@type']=='BreadcrumbList' and crumbs['itemListElement'][-1]['item']==canonical,f
+        assert p.ld[0]['screenshot']==images and all(urlsplit(i).path in p.links for i in images),f
+        assert '<h1>'+escape(title)+'</h1>' in text,f
+        assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js')==int(catalog and slug in ('','ble-finder')),f
     for resource in ('guide.js','guide.css'):
@@ -209,14 +252,19 @@ for f,p in pages.items():
         continue
     assert len(play)==1
     a=apps.get(slug,apps['ble-finder'])
-    assert play[0]==dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']]),f
+    params=dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']])
+    if slug=='magnetometer':
+        params['utm_content']=['web-'+(topic or 'overview')]
+        ref=play[0].pop('referrer')
+        assert len(ref)==1 and parse_qs(ref[0])=={k:v for k,v in params.items() if k.startswith('utm_')},f
+    assert play[0]==params,f
     if slug:
         privacy=policies.get(slug,{}).get(code,a['privacy'])
         assert p.links.count(privacy)==1 and p.ld[0]['downloadUrl'].endswith('id='+a['id']),f
         if slug in policies:
             assert 'https://sites.google.com/view/diamond-dave/home' not in p.links,f
             assert ('(English)' in f.read_text())==(code not in policies[slug]),f
-        if slug!='ble-finder':
+        if slug not in ('ble-finder','magnetometer'):
             copy=translations[code]['apps'][slug]
             assert p.ld[0]['description']==copy['summary'] and copy['how']
             assert len(p.ld[0]['screenshot'])==a['count']

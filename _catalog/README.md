@@ -77,3 +77,26 @@ with Play UTM reports and app first opens separately. Direct links to Play
 bypass the website. Neither a click nor a UTM label proves an install.
 
 Run `node --test _catalog/*.test.cjs` alongside the Python verifier.
+
+## Magnetometer
+
+Each language has one overview and eight linked question pages. Edit the
+`magnetometer` section of each locale and keep the slugs in
+`magnetometer.GUIDES` stable. The app UI supports seven languages. The gallery
+and sensor settings use existing demo captures from the Android app, including
+localized captures in Arabic, Spanish, Persian, French, Brazilian Portuguese
+and Russian from store-assets/screenshots/1.2.0. Other pages use English
+screens with a translated caption. Never describe demo values as measurements.
+
+The interactive example is local. The angle is between two field vectors
+of magnitude 50 µT. Their difference has magnitude 100 sin(angle/2) µT.
+It illustrates the effect of orientation on a vector baseline. It neither
+reads sensors nor simulates a particular object. The questions, answers,
+references, navigation and Play links work without JavaScript.
+
+Use the website GA4 event `magnetometer_play_click` and group by page path
+or Link URL. Each Play URL carries `utm_campaign=magnetometer` and
+`utm_content=web-<topic>` (or `web-overview`) in the query and the encoded
+referrer. This event records outbound clicks. Check search impressions,
+store traffic and first opens separately. Run the catalog verifier and
+`node --test _catalog/*.test.cjs` before publishing.

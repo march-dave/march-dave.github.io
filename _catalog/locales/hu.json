@@ -366,5 +366,86 @@
         "tip": "Próbáld ki a saját jeladóddal. Távolítsd el, majd hozd közelebb, és nevezd el a megfelelő sort. Csak kompatibilis BLE-jelek jelennek meg."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Mágneses tér mérése Androidon",
+    "intro": "A telefon mozgatása közben hasonlítsd össze a µT értékeket a grafikonnal. Élő méréshez mágneses érzékelő kell.",
+    "topics": "Útmutatók a magnetométerhez",
+    "caption": "Angol nyelvű képernyők szimulált értékekkel.",
+    "dial": "A tér változása és az irány",
+    "history": "A jel időbeli alakulása",
+    "details": "A három tengely és a riasztási küszöb",
+    "sensor": "Bemutató mód és az érzékelő adatai",
+    "example": "Miért változik az érték a telefon elfordításakor?",
+    "model": "A tér nagysága maradhat 50 µT, miközben az érzékelőhöz viszonyított iránya változik. Állítsd a szöget a példában. A modell nem használ telefonos érzékelőt.",
+    "angle": "Szög a kiinduló irányhoz képest",
+    "delta": "A tér változása",
+    "notes": "Tudnivalók",
+    "guides": {
+      "sensor-check": {
+        "title": "Van a telefonomban magnetométer?",
+        "lead": "Keresd meg a pontos modellszámot a gyártó oldalán. Az érzékelők között keresd a magnetométert vagy a geomágneses érzékelőt.",
+        "points": [
+          "Kapcsold ki a bemutató módot. A beállítások alján a „Sensor info” résznél nézd meg az érzékelő nevét és gyártóját.",
+          "Ha az alkalmazás nem támogatott érzékelőt jelez, nem kap élő adatot. A bemutató grafikonja érzékelő nélkül is mozog."
+        ]
+      },
+      "metal-detection": {
+        "title": "Érzékelhet fémet a telefon?",
+        "lead": "A vas és a mágnesezhető acél megváltoztathatja a közeli mágneses teret. A telefon a változást jelzi, de a fém fajtáját nem azonosítja.",
+        "points": [
+          "Vedd le a mágneses tokot. Tartsd mozdulatlanul a telefont fémtől távol, vagy koppints a „Re-zero here” gombra.",
+          "Elfordítás nélkül lassan közelíts egy acél gemkapocshoz, majd térj vissza. Ismételd meg, és figyeld, ugyanott jelenik-e meg a csúcs."
+        ]
+      },
+      "microtesla": {
+        "title": "Mit jelent a µT a magnetométeren?",
+        "lead": "Egy mikrotesla (µT) a tesla egymilliomod része. A tér nagyságát és a változást is ebben látod.",
+        "points": [
+          "A „Total field” a három tengely alapján számított nagyság. Közvetlenül nullázás után is lehet pozitív.",
+          "A „Field change” mindhárom tengelyt a kezdeti értékhez hasonlítja. Forgatáskor akkor is nőhet, ha a tér nagysága állandó."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Hogyan kalibráljam a telefon iránytűjét?",
+        "lead": "Hibás irány vagy alacsony pontosság esetén menj távolabb a mágneses tartóktól és hangszóróktól.",
+        "points": [
+          "Szabad helyen lassan rajzolj néhány nyolcast a telefonnal. Tartsd ismét vízszintesen, és ellenőrizd a pontosságot.",
+          "Ezután a kezdőponton koppints a „Re-zero here” gombra. Ezzel csak a mérés viszonyítási alapját állítod be."
+        ]
+      },
+      "not-working": {
+        "title": "Miért nem reagál a fémkereső alkalmazás?",
+        "lead": "Nézd meg, megállt-e a grafikon, vagy csak a hangjelzés marad el. Eltérő beállításokat kell ellenőrizni.",
+        "points": [
+          "Álló grafikon esetén folytasd a frissítést. Ellenőrizd a bemutató módot és az érzékelőt. Nullázz a tárgytól távol.",
+          "Ha a grafikon mozog, ellenőrizd a hangot és a rezgést. Kissé csökkentsd a küszöböt, majd ismételj. Túl alacsony küszöbnél a kézremegés is jelezhet."
+        ]
+      },
+      "gold-detection": {
+        "title": "Lehet aranyat találni telefonos fémkeresővel?",
+        "lead": "A telefon magnetométere nem alkalmas arany megbízható keresésére vagy tisztaságának mérésére. A tiszta arany mágneses válasza nagyon gyenge.",
+        "points": [
+          "A nyaklánc kapcsánál egy apró acélrugó vagy mágnes is okozhat jelcsúcsot.",
+          "A jel hiánya sem igazolja, hogy az ékszer valódi. A finomságot ékszerésszel vizsgáltasd meg."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Mi a különbség a magnetométer és a fémkereső között?",
+        "lead": "A telefon a meglévő mágneses teret méri. A hagyományos fémkereső tekercse teret hoz létre, és a készülék a tárgy válaszát méri.",
+        "points": [
+          "A grafikonon összehasonlíthatod a teret egy hangszórótól különböző távolságokban.",
+          "Rézhez vagy alumíniumhoz színesfémek keresésére alkalmas műszer kell. Az érzékenység állítása nem helyettesíti a tekercset."
+        ]
+      },
+      "demo-mode": {
+        "title": "Mit próbálhatok ki mágneses érzékelő nélkül?",
+        "lead": "A bemutató mód szimulált jelekkel mutatja a műszert, a grafikont, a hangot és a rezgést. A közeli tárgyak nem befolyásolják az értékeket.",
+        "points": [
+          "Az érzékelő hiányát jelző képernyőn koppints az „Enable demo mode” gombra. Felül megjelenik a DEMO felirat.",
+          "Szüneteltesd, majd folytasd a grafikon frissítését. Valódi méréshez kapcsold ki a bemutatót magnetométerrel felszerelt telefonon."
+        ]
+      }
+    }
   }
 }

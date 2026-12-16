@@ -366,5 +366,86 @@
         "tip": "Teste com sua própria etiqueta. Afaste-a, aproxime-a e dê um nome ao item cujo sinal acompanhou o movimento. Só aparecem transmissões BLE compatíveis."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Meça o campo magnético no Android",
+    "intro": "Ao mover o celular, compare os valores em µT com o gráfico. Para medir em tempo real, o aparelho precisa de um sensor magnético.",
+    "topics": "Guias do magnetômetro",
+    "caption": "Telas em português com leituras simuladas.",
+    "dial": "Variação do campo e direção",
+    "history": "Histórico do sinal no gráfico",
+    "details": "Três eixos e limite de alerta",
+    "sensor": "Modo demo e informações do sensor",
+    "example": "Por que a leitura muda ao girar o celular?",
+    "model": "Mesmo com o campo constante em 50 µT, a direção em relação ao sensor pode mudar. Ajuste o ângulo neste exemplo. Ele não usa os sensores do celular.",
+    "angle": "Ângulo em relação à direção inicial",
+    "delta": "Variação do campo",
+    "notes": "O que observar",
+    "guides": {
+      "sensor-check": {
+        "title": "Meu celular tem magnetômetro?",
+        "lead": "Procure o número exato do modelo no site do fabricante. Confira se a lista de sensores inclui magnetômetro ou sensor geomagnético.",
+        "points": [
+          "Desative o modo demo e procure o nome e o fabricante em “Informações do sensor”, no fim das configurações.",
+          "Se o aplicativo indicar que o sensor não é compatível, ele não recebe leituras reais. O gráfico da demonstração funciona mesmo sem sensor."
+        ]
+      },
+      "metal-detection": {
+        "title": "O celular consegue detectar metais?",
+        "lead": "O ferro e o aço magnético podem alterar o campo ao redor. O celular mostra a alteração, mas não identifica o tipo de metal.",
+        "points": [
+          "Retire a capa magnética e mantenha o celular parado longe de metais. Se necessário, toque em “Zerar aqui”.",
+          "Sem girar o celular, aproxime-o devagar de um clipe de aço e volte. Repita e confira se o pico aparece no mesmo ponto."
+        ]
+      },
+      "microtesla": {
+        "title": "O que significa µT no magnetômetro?",
+        "lead": "Um microtesla (µT) equivale a um milionésimo de tesla. Essa unidade aparece tanto no campo total quanto na variação.",
+        "points": [
+          "O “Campo total” combina os valores dos três eixos em uma magnitude. Ele pode continuar acima de zero após definir a referência.",
+          "A “Variação do campo” compara cada eixo com o valor inicial. Ao girar o celular, ela pode aumentar mesmo quando o campo total permanece igual."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Como calibrar a bússola do celular?",
+        "lead": "Se a direção parecer errada ou a precisão estiver baixa, afaste-se de alto-falantes e suportes magnéticos.",
+        "points": [
+          "Com espaço ao redor, desenhe um oito no ar algumas vezes com o celular. Segure-o na horizontal e confira a precisão.",
+          "Em seguida, toque em “Zerar aqui” no ponto de partida. O botão define apenas a referência da medição."
+        ]
+      },
+      "not-working": {
+        "title": "Por que o aplicativo detector de metais não reage?",
+        "lead": "Veja se o gráfico parou ou se apenas o alerta está sem som. Cada situação pede uma verificação diferente.",
+        "points": [
+          "Se o gráfico estiver parado, retome as atualizações. Confira o modo demo e o suporte ao sensor. Zere o aparelho longe do objeto.",
+          "Se o gráfico mudar, verifique som e vibração. Reduza um pouco o limite e repita o percurso. Um limite muito baixo pode captar tremores da mão."
+        ]
+      },
+      "gold-detection": {
+        "title": "Dá para encontrar ouro com um aplicativo?",
+        "lead": "O magnetômetro do celular não localiza ouro de forma confiável nem mede a pureza. O ouro puro tem uma resposta magnética muito fraca.",
+        "points": [
+          "Se o sinal aparecer só no fecho de uma corrente, pode vir de uma pequena mola de aço ou de um ímã no fecho.",
+          "A ausência de sinal também não comprova a autenticidade. Para testar o teor de ouro, procure uma joalheria."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Qual é a diferença entre magnetômetro e detector de metais?",
+        "lead": "O celular mede o campo que já existe ao redor. Um detector convencional usa uma bobina para gerar um campo e captar a resposta do objeto.",
+        "points": [
+          "Para comparar o campo em diferentes distâncias de um alto-falante, acompanhe o gráfico no celular.",
+          "Para procurar cobre ou alumínio, use um detector para metais não ferrosos. Ajustar a sensibilidade do aplicativo não substitui a bobina."
+        ]
+      },
+      "demo-mode": {
+        "title": "O que posso testar sem um sensor magnético?",
+        "lead": "O modo demo simula sinais para testar o mostrador, o gráfico, o som e a vibração. Objetos próximos não alteram os valores.",
+        "points": [
+          "Toque em “Ativar modo demo” na tela de sensor incompatível. Confira a indicação DEMO na parte de cima.",
+          "Pause e retome as atualizações do gráfico. Para medir o campo real, desative o modo demo em um celular com magnetômetro."
+        ]
+      }
+    }
   }
 }

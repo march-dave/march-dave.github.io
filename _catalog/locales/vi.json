@@ -366,5 +366,86 @@
         "tip": "Thử với thẻ của bạn. Đưa thẻ ra xa rồi lại gần và đặt tên cho mục có tín hiệu thay đổi tương ứng. Chỉ các tín hiệu BLE tương thích mới xuất hiện."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Đo từ trường trên Android",
+    "intro": "So sánh số đo theo µT với đồ thị khi di chuyển điện thoại. Để đo trực tiếp, máy cần có cảm biến từ trường.",
+    "topics": "Hướng dẫn đo từ trường",
+    "caption": "Màn hình ứng dụng tiếng Anh với số liệu mô phỏng.",
+    "dial": "Độ biến thiên từ trường và hướng",
+    "history": "Đồ thị tín hiệu theo thời gian",
+    "details": "Ba trục và ngưỡng cảnh báo",
+    "sensor": "Chế độ mô phỏng và thông tin cảm biến",
+    "example": "Vì sao xoay điện thoại lại làm thay đổi số đo?",
+    "model": "Ngay cả khi độ lớn từ trường giữ ở 50 µT, hướng so với cảm biến vẫn có thể thay đổi. Hãy chỉnh góc trong ví dụ này. Ví dụ không dùng cảm biến điện thoại.",
+    "angle": "Góc so với hướng ban đầu",
+    "delta": "Độ biến thiên từ trường",
+    "notes": "Điều cần biết",
+    "guides": {
+      "sensor-check": {
+        "title": "Điện thoại của tôi có cảm biến từ trường không?",
+        "lead": "Tra đúng mã máy trên trang của nhà sản xuất. Tìm cảm biến từ trường hoặc từ kế trong danh sách cảm biến.",
+        "points": [
+          "Tắt chế độ mô phỏng. Xem tên và nhà sản xuất cảm biến ở mục “Sensor info” cuối phần cài đặt.",
+          "Nếu ứng dụng báo không hỗ trợ cảm biến thì máy không cung cấp số đo trực tiếp cho ứng dụng. Đồ thị mô phỏng vẫn chạy khi không có cảm biến."
+        ]
+      },
+      "metal-detection": {
+        "title": "Điện thoại có phát hiện được kim loại không?",
+        "lead": "Sắt và thép có từ tính có thể làm thay đổi từ trường xung quanh. Điện thoại hiển thị sự thay đổi nhưng không xác định được loại kim loại.",
+        "points": [
+          "Tháo ốp có nam châm. Giữ máy yên ở xa kim loại hoặc nhấn “Re-zero here” để đặt mốc.",
+          "Giữ nguyên hướng máy, từ từ đưa máy lại gần kẹp giấy bằng thép rồi đưa ra xa. Lặp lại và xem đỉnh đồ thị có xuất hiện ở cùng vị trí không."
+        ]
+      },
+      "microtesla": {
+        "title": "Đơn vị µT trên từ kế nghĩa là gì?",
+        "lead": "Một microtesla (µT) bằng một phần triệu tesla. Cả độ lớn từ trường và độ biến thiên đều dùng đơn vị này.",
+        "points": [
+          "“Total field” là độ lớn tính từ ba trục. Giá trị này có thể lớn hơn không ngay sau khi đặt mốc.",
+          "“Field change” so sánh từng trục với giá trị ban đầu. Khi xoay máy, số này có thể tăng dù độ lớn từ trường không đổi."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Hiệu chỉnh la bàn điện thoại thế nào?",
+        "lead": "Nếu hướng sai hoặc độ chính xác thấp, hãy tránh xa giá đỡ nam châm và loa.",
+        "points": [
+          "Ở nơi rộng rãi, nhẹ nhàng đưa điện thoại theo hình số 8 vài lần. Giữ máy nằm ngang rồi kiểm tra độ chính xác.",
+          "Sau đó nhấn “Re-zero here” tại điểm bắt đầu. Nút này chỉ đặt mốc so sánh cho lần quét."
+        ]
+      },
+      "not-working": {
+        "title": "Vì sao ứng dụng dò kim loại không phản hồi?",
+        "lead": "Xem đồ thị đã dừng hay chỉ mất tiếng cảnh báo. Mỗi trường hợp cần kiểm tra một nhóm cài đặt khác nhau.",
+        "points": [
+          "Nếu đồ thị dừng, hãy tiếp tục cập nhật. Kiểm tra chế độ mô phỏng và hỗ trợ cảm biến. Đặt lại mốc ở xa vật cần đo.",
+          "Nếu đồ thị vẫn chạy, kiểm tra âm thanh và rung. Hạ ngưỡng một chút rồi thử lại. Ngưỡng quá thấp có thể nhận cả rung động của tay."
+        ]
+      },
+      "gold-detection": {
+        "title": "Ứng dụng dò kim loại có tìm được vàng không?",
+        "lead": "Từ kế điện thoại không thể định vị vàng một cách đáng tin cậy hoặc kiểm tra độ tinh khiết. Vàng nguyên chất phản ứng rất yếu với từ trường.",
+        "points": [
+          "Tín hiệu ở khóa dây chuyền có thể đến từ lò xo thép nhỏ hoặc nam châm trong khóa.",
+          "Không có tín hiệu cũng không chứng minh đó là vàng thật. Hãy nhờ cửa hàng vàng kiểm tra tuổi vàng."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Từ kế và máy dò kim loại khác nhau thế nào?",
+        "lead": "Điện thoại đo từ trường có sẵn xung quanh. Máy dò thông thường dùng cuộn dây tạo trường và đo phản hồi của vật.",
+        "points": [
+          "Dùng đồ thị từ kế để so sánh từ trường ở các khoảng cách khác nhau so với loa.",
+          "Để tìm đồng hoặc nhôm, cần máy dò phù hợp với kim loại màu. Chỉnh độ nhạy không thể thay thế cuộn dây."
+        ]
+      },
+      "demo-mode": {
+        "title": "Không có cảm biến từ trường thì thử được gì?",
+        "lead": "Chế độ mô phỏng cho phép thử mặt đồng hồ, đồ thị, âm thanh và rung bằng tín hiệu giả lập. Vật ở gần không ảnh hưởng đến số liệu.",
+        "points": [
+          "Nhấn “Enable demo mode” trên màn hình báo không hỗ trợ cảm biến. Tìm chữ DEMO ở phía trên.",
+          "Tạm dừng rồi tiếp tục cập nhật đồ thị. Để đo thực tế, hãy tắt mô phỏng trên điện thoại có từ kế."
+        ]
+      }
+    }
   }
 }

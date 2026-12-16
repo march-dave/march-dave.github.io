@@ -366,5 +366,86 @@
         "tip": "Încearcă întâi cu eticheta ta. Depărteaz-o, apropie-o și denumește intrarea al cărei semnal corespunde mișcării. Apar doar transmisii BLE compatibile."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Măsoară câmpul magnetic pe Android",
+    "intro": "Compară valorile în µT cu graficul în timp ce miști telefonul. Măsurarea în timp real necesită un senzor magnetic.",
+    "topics": "Ghiduri pentru magnetometru",
+    "caption": "Ecrane în engleză cu valori simulate.",
+    "dial": "Variația câmpului și direcția",
+    "history": "Graficul semnalului în timp",
+    "details": "Trei axe și pragul de alertă",
+    "sensor": "Modul demo și informațiile senzorului",
+    "example": "De ce se schimbă valoarea când rotești telefonul?",
+    "model": "Chiar dacă intensitatea rămâne la 50 µT, direcția față de senzor se poate schimba. Modifică unghiul în acest exemplu. Senzorii telefonului nu sunt folosiți.",
+    "angle": "Unghiul față de direcția inițială",
+    "delta": "Variația câmpului",
+    "notes": "Ce trebuie să știi",
+    "guides": {
+      "sensor-check": {
+        "title": "Telefonul meu are magnetometru?",
+        "lead": "Caută codul exact al modelului pe site-ul producătorului. Verifică dacă lista include un magnetometru sau un senzor geomagnetic.",
+        "points": [
+          "Dezactivează modul demonstrativ. În „Sensor info”, la finalul setărilor, caută numele și producătorul senzorului.",
+          "Dacă senzorul nu este acceptat, aplicația nu primește date reale. Graficul demonstrativ se mișcă și fără senzor."
+        ]
+      },
+      "metal-detection": {
+        "title": "Poate telefonul să detecteze metale?",
+        "lead": "Fierul și oțelul magnetic pot modifica local câmpul. Telefonul arată variația, dar nu poate identifica metalul.",
+        "points": [
+          "Scoate husa magnetică. Ține telefonul nemișcat departe de metal sau apasă „Re-zero here”.",
+          "Fără să îl rotești, apropie-l încet de o agrafă de oțel și revino. Repetă și vezi dacă vârful apare în același loc."
+        ]
+      },
+      "microtesla": {
+        "title": "Ce înseamnă µT pe magnetometru?",
+        "lead": "Un microtesla (µT) este a milioana parte dintr-un tesla. Atât câmpul total, cât și variația sa folosesc această unitate.",
+        "points": [
+          "„Total field” combină cele trei axe pentru a calcula mărimea câmpului. Valoarea poate rămâne peste zero imediat după stabilirea reperului.",
+          "„Field change” compară fiecare axă cu valoarea inițială. La rotirea telefonului poate crește chiar dacă mărimea câmpului rămâne constantă."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Cum calibrez busola telefonului?",
+        "lead": "Dacă direcția e greșită sau precizia e redusă, îndepărtează-te de suporturi magnetice și difuzoare.",
+        "points": [
+          "Într-un loc liber, trasează lent de câteva ori cifra opt cu telefonul. Ține-l din nou orizontal și verifică precizia.",
+          "După calibrare, apasă „Re-zero here” la punctul de pornire. Butonul stabilește doar reperul scanării."
+        ]
+      },
+      "not-working": {
+        "title": "De ce nu reacționează aplicația de detectare a metalelor?",
+        "lead": "Vezi dacă s-a oprit graficul sau doar lipsește sunetul. Setările de verificat sunt diferite.",
+        "points": [
+          "Dacă graficul este blocat, reia actualizările. Verifică modul demo și senzorul. Stabilește un reper departe de obiect.",
+          "Dacă graficul se mișcă, verifică sunetul și vibrațiile. Redu puțin pragul și repetă. Un prag prea mic poate sesiza tremurul mâinii."
+        ]
+      },
+      "gold-detection": {
+        "title": "Pot găsi aur cu o aplicație?",
+        "lead": "Magnetometrul telefonului nu poate localiza aurul în mod fiabil sau testa puritatea lui. Aurul pur are un răspuns magnetic foarte slab.",
+        "points": [
+          "Un semnal la închizătoarea unui colier poate veni de la un arc mic de oțel sau un magnet din interior.",
+          "Nici lipsa semnalului nu dovedește autenticitatea. Pentru verificarea purității, apelează la un bijutier."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Care este diferența dintre magnetometru și detectorul de metale?",
+        "lead": "Telefonul măsoară câmpul existent. Un detector obișnuit generează un câmp cu o bobină și măsoară răspunsul obiectului.",
+        "points": [
+          "Urmărește graficul pentru a compara câmpul la diferite distanțe de un difuzor.",
+          "Pentru cupru sau aluminiu ai nevoie de un detector pentru metale neferoase. Reglarea sensibilității nu înlocuiește bobina."
+        ]
+      },
+      "demo-mode": {
+        "title": "Ce pot încerca fără senzor magnetic?",
+        "lead": "Modul demo simulează semnale pentru a testa cadranul, graficul, sunetul și vibrațiile. Obiectele din jur nu afectează valorile.",
+        "points": [
+          "Apasă „Enable demo mode” pe ecranul care indică lipsa senzorului. Caută DEMO în partea de sus.",
+          "Întrerupe și reia actualizarea graficului. Pentru măsurători reale, dezactivează modul demo pe un telefon cu magnetometru."
+        ]
+      }
+    }
   }
 }

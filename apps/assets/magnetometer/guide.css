@@ -1,0 +1,71 @@
+.mag-hero,.mag-reading,.mag-model{display:grid;align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(24px,4.2vw,60px);border-radius:28px}
+.mag-hero,.mag-model{color:#fff;background:radial-gradient(ellipse at 88% 25%,#164c6d,transparent 58%),#0a1934}
+.mag-hero{grid-template-columns:1fr 1fr}
+.mag-hero>*,.mag-reading>*,.mag-model>*{min-width:0}
+.mag-hero h1,.mag-reading h1{font-size:clamp(33px,3.9vw,55px);line-height:1.14;margin:22px 0 18px}
+.mag-hero p,.mag-model p{color:#d5e5f6;font-size:18px}
+.mag-hero .app-languages summary{color:#bcdcff}
+.mag-hero .app-languages p,.mag-hero figcaption{color:#c3d8ed;font-size:14px}
+.mag-hero .app-languages p{padding-bottom:0}
+.mag-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:center;padding-block:28px;direction:ltr}
+.mag-gallery .zoom:first-child{transform:scale(1.13);z-index:1}
+.mag-gallery .zoom:nth-child(3){transform:translateY(14px)}
+.mag-gallery img,.mag-reading .zoom img{box-shadow:0 12px 24px #0003,0 0 0 1px #ffffff50}
+.mag-gallery .zoom span{bottom:6px;right:6px;width:27px;height:27px;font-size:13px}
+.mag-hero figcaption,.mag-reading figcaption{margin-top:15px;text-align:center;line-height:1.6}
+.mag-reading{grid-template-columns:minmax(0,1fr) minmax(205px,25%);background:white;border:1px solid var(--line)}
+.mag-reading .app-label{width:fit-content}
+.mag-reading .app-label:hover{color:var(--blue)}
+.mag-reading .appicon{box-shadow:none}
+.mag-reading figcaption{font-size:14px;color:var(--muted)}
+.mag-reading .mag-lead{font-size:clamp(18px,1.55vw,22px);line-height:1.55;color:#334564}
+.mag-reading h2{font-size:21px;margin-top:28px}
+.mag-reading ul{margin:14px 0 0;padding-inline-start:21px}
+.mag-reading li{padding-inline-start:5px;line-height:1.65;font-size:17px}
+.mag-reading li+li{margin-top:12px}
+.mag-reading li::marker{color:var(--blue)}
+.mag-reading .watch{margin:0;font-size:15px}
+.mag-reading .btn.primary{background:var(--ink);color:white}
+.mag-reading .btn.primary:hover{background:var(--blue)}
+.mag-index,.mag-next,.mag-model{margin-top:46px}
+.mag-index>div,.mag-next>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;margin-top:16px}
+.mag-index .mag-link{border-bottom:1px solid var(--line)}
+.mag-link{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-block:18px;font-size:18px;font-weight:680}
+.mag-link .i{color:var(--blue)}
+.mag-link:hover,.mag-link:focus-visible{color:var(--blue)}
+[dir=rtl] .mag-link .i{scale:-1 1}
+.mag-next p{max-width:62ch;line-height:1.7}
+.mag-model{grid-template-columns:minmax(0,1fr) minmax(265px,35%)}
+.mag-model p{margin-block:16px 26px;font-size:16px}
+.mag-angle,.mag-result,.mag-scale{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.mag-model input{width:100%;height:30px;accent-color:var(--mint);cursor:pointer;margin:5px 0}
+.mag-model output{font-weight:740;color:var(--mint);font-size:21px}
+.mag-scale{font-size:13px;color:#d5e5f6}
+.mag-plot svg{display:block;width:100%;max-width:340px;margin:auto}
+.mag-result{justify-content:center;text-align:center}
+:is(.mag-hero,.mag-model,.mag-article,.mag-index){overflow-wrap:anywhere}
+:lang(ko) :is(.mag-reading,.mag-hero) h1{line-height:1.27}
+@media(max-width:980px){
+  .mag-hero{grid-template-columns:1fr}
+  .mag-gallery{max-width:540px;margin:auto}
+  .mag-hero figcaption{margin-top:5px}
+}
+@media(max-width:740px){
+  .mag-reading,.mag-model,.mag-index>div,.mag-next>div{grid-template-columns:minmax(0,1fr)}
+  .mag-reading figure{width:min(245px,92%);margin:auto}
+  .mag-index,.mag-model,.mag-next{margin-top:32px}
+  .mag-hero,.mag-model,.mag-reading{border-radius:20px;padding:22px 18px;gap:18px}
+  .mag-hero h1,.mag-reading h1{font-size:clamp(26px,6.6vw,38px);margin:20px 0 14px}
+  .mag-hero p,.mag-reading .mag-lead,.mag-link,.mag-reading li{font-size:16px}
+  .mag-next .mag-link{padding-bottom:8px}
+  .mag-gallery{padding-block:15px;gap:6px}
+  .mag-gallery .zoom img{border-radius:10px}
+  .mag-hero .btn.sub{border:0;padding-inline:0}
+  .mag-hero figcaption{margin-top:12px}
+  .mag-plot output{font-size:19px}
+}
+.mag-gallery img,.mag-reading .zoom img{aspect-ratio:562/1000}
+.mag-hero .app-label,.mag-reading .app-label{flex-wrap:wrap}
+.mag-hero .app-label .appicon,.mag-reading .app-label .appicon{flex:none}
+.mag-hero .actions .btn.sub{padding-inline:12px}
+@media(max-width:740px){.mag-hero .actions .btn.sub{padding:8px 0;background:transparent}}

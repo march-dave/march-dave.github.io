@@ -366,5 +366,86 @@
         "tip": "Teste es mit deinem eigenen Tag. Entferne ihn und hole ihn zurück. Benenne den passenden Eintrag. Nur kompatible BLE-Signale werden angezeigt."
       }
     }
+  },
+  "magnetometer": {
+    "headline": "Magnetfelder mit Android messen",
+    "intro": "Bewege dein Smartphone und vergleiche die Werte in µT mit der Kurve. Für Live-Messungen brauchst du einen Magnetfeldsensor.",
+    "topics": "Anleitungen zum Magnetometer",
+    "caption": "Englische App-Ansicht mit simulierten Messwerten.",
+    "dial": "Feldänderung und Richtung",
+    "history": "Signalverlauf",
+    "details": "Drei Achsen und Alarmschwelle",
+    "sensor": "Demomodus und Sensordaten",
+    "example": "Warum ändert sich der Wert beim Drehen?",
+    "model": "Selbst bei konstanten 50 µT kann sich die Richtung relativ zum Sensor ändern. Verstelle den Winkel im Beispiel. Es greift auf keine Gerätesensoren zu.",
+    "angle": "Winkel zur Ausgangsrichtung",
+    "delta": "Feldänderung",
+    "notes": "Worauf es ankommt",
+    "guides": {
+      "sensor-check": {
+        "title": "Hat mein Smartphone einen Magnetfeldsensor?",
+        "lead": "Suche beim Hersteller nach der genauen Modellnummer. Prüfe die Sensorliste auf „Magnetometer“ oder „Geomagnetsensor“.",
+        "points": [
+          "Schalte den Demomodus aus. Unter „Sensor info“ ganz unten in den Einstellungen findest du bei unterstützten Geräten Sensorname und Hersteller.",
+          "Meldet die App einen nicht unterstützten Sensor, erhält sie keine Live-Daten. Die Demokurve bewegt sich auch ohne Sensor."
+        ]
+      },
+      "metal-detection": {
+        "title": "Kann ein Smartphone Metall erkennen?",
+        "lead": "Eisen und magnetischer Stahl können das Feld in ihrer Nähe verändern. Das Smartphone zeigt die Änderung an, kann die Metallart aber nicht bestimmen.",
+        "points": [
+          "Entferne die Magnethülle und halte das Gerät fern von Metall ruhig. Tippe bei Bedarf auf „Re-zero here“.",
+          "Bewege es ohne Drehung langsam auf eine Büroklammer aus Stahl zu und wieder zurück. Prüfe beim zweiten Durchgang, ob die Spitze an derselben Stelle auftritt."
+        ]
+      },
+      "microtesla": {
+        "title": "Was bedeutet µT beim Magnetometer?",
+        "lead": "Ein Mikrotesla (µT) ist ein Millionstel Tesla. Gesamtfeld und Feldänderung haben dieselbe Einheit.",
+        "points": [
+          "„Total field“ gibt den Betrag des Feldes aus allen drei Achsen an. Auch direkt nach dem Nullabgleich kann er größer als null sein.",
+          "„Field change“ vergleicht die drei Achsen mit ihren Ausgangswerten. Beim Drehen kann dieser Wert steigen, obwohl der Betrag des Feldes gleich bleibt."
+        ]
+      },
+      "compass-calibration": {
+        "title": "Wie kalibriere ich den Handykompass?",
+        "lead": "Bei falscher Richtung oder geringer Genauigkeit halte Abstand zu Magnethalterungen und Lautsprechern.",
+        "points": [
+          "Zeichne mit dem Handy langsam ein paar Achten in die Luft. Halte es wieder waagerecht und prüfe die Genauigkeit.",
+          "Tippe danach am Startpunkt auf „Re-zero here“. Die Taste legt nur den Vergleichswert für die Messung fest."
+        ]
+      },
+      "not-working": {
+        "title": "Warum reagiert meine Metalldetektor-App nicht?",
+        "lead": "Prüfe zuerst, ob die Kurve stillsteht oder nur der Ton fehlt. Dafür sind unterschiedliche Einstellungen zuständig.",
+        "points": [
+          "Bei stehender Kurve beende die Pause. Prüfe Demomodus und Sensorunterstützung. Setze den Nullpunkt abseits des Objekts neu.",
+          "Bewegt sich die Kurve, prüfe Ton und Vibration. Senke die Schwelle leicht und wiederhole den Weg. Eine sehr niedrige Schwelle erfasst auch Handbewegungen."
+        ]
+      },
+      "gold-detection": {
+        "title": "Kann eine Metalldetektor-App Gold finden?",
+        "lead": "Ein Handy kann Gold weder zuverlässig orten noch seinen Feingehalt prüfen. Reines Gold reagiert nur sehr schwach auf Magnetfelder.",
+        "points": [
+          "Ein Ausschlag am Kettenverschluss kann von einer kleinen Stahlfeder oder einem Magneten im Verschluss stammen.",
+          "Auch ein fehlendes Signal belegt die Echtheit nicht. Den Feingehalt kann ein Juwelier prüfen."
+        ]
+      },
+      "magnetometer-vs-metal-detector": {
+        "title": "Wie unterscheiden sich Magnetometer und Metalldetektor?",
+        "lead": "Das Handy misst das vorhandene Magnetfeld. Ein klassischer Metalldetektor erzeugt mit einer Spule ein Feld und misst die Antwort des Objekts.",
+        "points": [
+          "Vergleiche mit der Kurve das Feld in verschiedenen Abständen zu einem Lautsprecher.",
+          "Für Kupfer oder Aluminium brauchst du ein für Nichteisenmetalle geeignetes Gerät. Eine höhere Empfindlichkeit ersetzt keine Suchspule."
+        ]
+      },
+      "demo-mode": {
+        "title": "Was kann ich ohne Magnetfeldsensor ausprobieren?",
+        "lead": "Der Demomodus zeigt Anzeige, Kurve, Ton und Vibration mit simulierten Signalen. Gegenstände in der Nähe beeinflussen die Werte nicht.",
+        "points": [
+          "Tippe beim Hinweis zum fehlenden Sensor auf „Enable demo mode“. Oben erscheint DEMO.",
+          "Pausiere die Anzeige und setze sie fort. Für echte Messungen schalte die Demo auf einem Handy mit Magnetometer aus."
+        ]
+      }
+    }
   }
 }
