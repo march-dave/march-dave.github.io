@@ -33,7 +33,7 @@
     "saveBody": "Quando encontrar, toque no lápis e dê um nome fácil de lembrar, como “Chaves”.",
     "conditions": "O aparelho precisa estar ligado e emitir Bluetooth de baixa energia dentro do alcance. Um estojo fechado pode interromper o sinal. O indicador mostra a intensidade relativa, sem medir a distância exata nem a posição GPS.",
     "guideTitle": "Como encontrar um dispositivo BLE próximo",
-    "version": "BLE Finder 1.2.0 em inglês. Nomes e leituras de sinal são exemplos.",
+    "version": "BLE Finder 1.2.1 em inglês. Nomes e leituras de sinal são exemplos.",
     "video": "2FR-nsHfqjM",
     "watch": "Ver tutorial no YouTube (em inglês)",
     "strength": "Qual é a intensidade do sinal?",
@@ -349,6 +349,16 @@
         "title": "Entender o sinal Bluetooth",
         "lead": "Compare o mesmo dispositivo em dois pontos. O sinal de −55 dBm é mais forte que o de −75 dBm.",
         "tip": "Mantenha o celular na mesma altura e volte ao local da melhor pontuação. Um pico isolado pode ser um reflexo do sinal."
+      },
+      "device-not-showing": {
+        "title": "Por que meu dispositivo Bluetooth não aparece?",
+        "lead": "Se a lista estiver vazia, verifique o Bluetooth e a permissão de busca. Se só aparecerem outros dispositivos, confira se o seu está ativo e emitindo um sinal BLE.",
+        "tip": "Limpe a busca e troque a lista de dispositivos salvos pela lista completa. Estojo fechado, bateria descarregada ou outra conexão podem interromper o sinal."
+      },
+      "unnamed-device": {
+        "title": "Qual dispositivo sem nome é o meu?",
+        "lead": "Alguns fones e etiquetas emitem sinais sem informar o nome. Observe o ID em cada linha. O sinal mais forte pode vir de outro aparelho.",
+        "tip": "No BLE Finder 1.2.1, toque em “Compare signals” durante a busca. Dê alguns passos, pare e compare as setas ao lado de cada ID. Volte pelo mesmo caminho e confira se o sinal do mesmo ID muda de novo."
       },
       "free-scanner": {
         "title": "Buscar dispositivos BLE grátis",

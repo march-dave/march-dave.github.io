@@ -52,14 +52,17 @@ addition to the catalog verifier when editing these links.
 
 ## BLE Finder
 
-The 20 locale files supply the app guide, a local eligibility check and six
+The 20 locale files supply the app guide, a local eligibility check and eight
 task guides under each localized BLE Finder URL. Keep the stable English path
 keys in `ble.GUIDES` and translate the titles, leads and practical tips in
-`ble.guides` for every locale. Each task links back to the app guide.
+`ble.guides` for every locale. Each task links back to the app guide and the local eligibility check.
+The device-not-showing page covers an empty scan. The unnamed-device page
+explains the signal comparison and uses screenshot 03. Only Korean uses the
+Korean button label. Other guides show the English app button in context.
 The check uses only predefined choices, without Bluetooth, location or storage.
 All tutorials and FAQs remain readable without JavaScript.
 
-The 1.2.0 screenshots come from the Android app's list and finder screens
+The 1.2.1 screenshots come from the Android app's list and finder screens
 rendered on an emulator using example names and signal readings. Korean uses
 the Korean UI, and the other locales identify the English UI in the caption.
 When changing versions, update the images, caption and signal alt text together.

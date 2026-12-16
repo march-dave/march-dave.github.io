@@ -33,7 +33,7 @@
     "saveBody": "Tocca la matita e scrivi un nome riconoscibile, ad esempio “Chiavi”.",
     "conditions": "Il dispositivo deve essere acceso ed emettere un segnale BLE nel raggio del telefono. La custodia chiusa può interromperlo. La scala non indica la distanza esatta o la posizione GPS.",
     "guideTitle": "Trovare dispositivi BLE vicini",
-    "version": "BLE Finder 1.2.0 in inglese. I nomi e le letture del segnale sono esempi.",
+    "version": "BLE Finder 1.2.1 in inglese. I nomi e le letture del segnale sono esempi.",
     "video": "2FR-nsHfqjM",
     "watch": "Guarda il video in inglese su YouTube",
     "strength": "Quanto è forte il segnale?",
@@ -350,6 +350,16 @@
         "title": "Leggere la potenza del segnale Bluetooth",
         "lead": "Confronta lo stesso dispositivo in due punti. Un segnale di −55 dBm è più forte di uno di −75 dBm.",
         "tip": "Tieni il telefono alla stessa altezza e torna al punto con il punteggio migliore. Un picco isolato può dipendere da un riflesso del segnale."
+      },
+      "device-not-showing": {
+        "title": "Perché il mio dispositivo Bluetooth non compare?",
+        "lead": "Se l’elenco è vuoto, controlla il Bluetooth e le autorizzazioni di scansione. Se vedi solo altri dispositivi, verifica che il tuo sia attivo e trasmetta un segnale BLE.",
+        "tip": "Cancella la ricerca e passa dai dispositivi salvati all’elenco completo. La custodia chiusa, la batteria scarica o un’altra connessione possono interrompere il segnale."
+      },
+      "unnamed-device": {
+        "title": "Quale dispositivo senza nome è il mio?",
+        "lead": "Alcuni auricolari e tag trasmettono senza indicare un nome. Osserva l’ID di ogni riga. Il segnale più forte potrebbe provenire da un altro dispositivo.",
+        "tip": "In BLE Finder 1.2.1 tocca «Compare signals» durante la scansione. Fai qualche passo, fermati e confronta le frecce accanto agli ID. Torna sui tuoi passi e verifica se il segnale dello stesso ID cambia di nuovo."
       },
       "free-scanner": {
         "title": "Scansione BLE gratuita",

@@ -33,7 +33,7 @@
     "saveBody": "Cuando lo encuentres, toca el lápiz y ponle un nombre fácil de recordar, como «Llaves».",
     "conditions": "El dispositivo debe estar encendido y emitir Bluetooth de baja energía dentro del alcance. Un estuche cerrado puede bloquear la señal. El indicador muestra intensidad relativa, sin medir la distancia exacta ni la posición GPS.",
     "guideTitle": "Cómo encontrar un dispositivo BLE cercano",
-    "version": "BLE Finder 1.2.0 en inglés. Los nombres y las lecturas de señal son ejemplos.",
+    "version": "BLE Finder 1.2.1 en inglés. Los nombres y las lecturas de señal son ejemplos.",
     "video": "2FR-nsHfqjM",
     "watch": "Ver el tutorial en YouTube (en inglés)",
     "strength": "¿Qué intensidad tiene la señal?",
@@ -349,6 +349,16 @@
         "title": "Interpretar la señal Bluetooth",
         "lead": "Compara el mismo dispositivo en dos sitios. Una señal de −55 dBm es más fuerte que una de −75 dBm.",
         "tip": "Mantén el móvil a la misma altura y vuelve al punto con la mejor puntuación. Un pico aislado puede deberse a un reflejo de la señal."
+      },
+      "device-not-showing": {
+        "title": "¿Por qué no aparece mi dispositivo Bluetooth?",
+        "lead": "Si la lista está vacía, revisa el Bluetooth y los permisos de búsqueda. Si ves otros dispositivos, comprueba que el tuyo esté activo y emita una señal BLE.",
+        "tip": "Borra la búsqueda y pasa de los dispositivos guardados a la lista completa. Un estuche cerrado, una batería agotada u otra conexión pueden interrumpir la señal."
+      },
+      "unnamed-device": {
+        "title": "¿Cuál de los dispositivos sin nombre es el mío?",
+        "lead": "Algunos auriculares y etiquetas emiten sin indicar su nombre. Fíjate en el ID de cada fila. La señal más fuerte puede venir de otro dispositivo.",
+        "tip": "En BLE Finder 1.2.1, toca «Compare signals» durante la búsqueda. Da unos pasos, detente y compara las flechas junto a cada ID. Vuelve por el mismo camino y comprueba si cambia la señal del mismo ID."
       },
       "free-scanner": {
         "title": "Escanear dispositivos BLE gratis",

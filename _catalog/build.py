@@ -189,6 +189,7 @@ def write(lang, app=None, topic=None):
             description=tr("bleDesc")
             images = [ble.shot(code, n) for n in ('01','02','04')]
             if topic:
+                images = [ble.shot(code, ble.GUIDES[topic][1])]
                 copy = locale['ble']['guides'][topic]
                 title = copy['title']+' | BLE Finder'
                 description = copy['lead']
@@ -232,10 +233,14 @@ def write(lang, app=None, topic=None):
         base=url(0,'')+'assets/' if origin else asset
         ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
         if topic:
+            ld[0]['description']=tr("bleDesc")
             ld.append({'@context':'https://schema.org','@type':'Article','headline':copy['title'],
                        'description':description, 'inLanguage':code, 'url':url(lang,route),
                        'about':{'@type':'MobileApplication','name':BLE['title'],'operatingSystem':'Android'},
                        'image':base+ble.shot(code,ble.GUIDES[topic][1])})
+            ld.append({'@context':'https://schema.org','@type':'BreadcrumbList',
+                       'itemListElement':[{'@type':'ListItem','position':pos,'name':label,'item':url(lang,dest)}
+                         for pos,(label,dest) in enumerate(((tr('apps'),''),('BLE Finder',slug),(copy['title'],route)),1)]})
     head=''
     if origin:
         head=f'<link rel="canonical" href="{e(url(lang,route))}"><meta property="og:url" content="{e(url(lang,route))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'

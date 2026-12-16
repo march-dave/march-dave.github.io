@@ -99,7 +99,7 @@ for f,p in pages.items():
         assert all(v.strip() for k,v in strings.items() if k!='guides'),code
         assert set(d['data-topic'] for k,d in p.tags if 'data-topic' in d)==set(ble.GUIDES)-{topic},f
         assert ('check' in p.ids)==(not topic),f
-        assert '1.1.4' not in f.read_text() and '1.2.0' in f.read_text(),f
+        assert '1.1.4' not in f.read_text() and '1.2.1' in f.read_text(),f
         if topic:
             content=strings['guides'][topic]
             assert set(content)=={'title','lead','tip'} and all(v.strip() for v in content.values()),f
@@ -115,7 +115,12 @@ for f,p in pages.items():
             assert {d.get('data-outcome') for _,d in p.tags if 'data-outcome' in d}=={'off','away','ready','closed','maybe'},f
             assert tags.count('select')==4 and tags.count('form')==1
             assert all('/apps/assets/'+ble.shot(code,i) in p.links for i in ('01','02','04')),f
-        assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(code,n) for n in ('01','02','04')],f
+        if topic:
+            assert p.ld[0]['screenshot']==[p.ld[1]['image']],f
+            assert p.ld[2]['@type']=='BreadcrumbList' and p.ld[2]['itemListElement'][-1]['item']==p.ld[1]['url'],f
+            assert any(href.endswith('/ble-finder/#check') for href in p.links),f
+        else:
+            assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(code,n) for n in ('01','02','04')],f
     referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js']
     assert len(referral_scripts)==int(slug=='spectrum-meter'),f
     if referral_scripts:

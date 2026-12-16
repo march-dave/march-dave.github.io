@@ -33,7 +33,7 @@
     "saveBody": "Nhấn biểu tượng bút chì và đặt tên dễ nhớ như “Chìa khóa”.",
     "conditions": "Thiết bị phải bật và phát tín hiệu BLE trong phạm vi thu. Hộp tai nghe đóng có thể làm mất tín hiệu. Chỉ báo không cho biết khoảng cách chính xác hay vị trí GPS.",
     "guideTitle": "Cách tìm thiết bị BLE ở gần",
-    "version": "Giao diện tiếng Anh của BLE Finder 1.2.0. Tên thiết bị và số đo tín hiệu chỉ là ví dụ.",
+    "version": "Giao diện tiếng Anh của BLE Finder 1.2.1. Tên thiết bị và số đo tín hiệu chỉ là ví dụ.",
     "video": "2FR-nsHfqjM",
     "watch": "Xem hướng dẫn tiếng Anh trên YouTube",
     "strength": "Tín hiệu mạnh đến đâu?",
@@ -349,6 +349,16 @@
         "title": "Đọc cường độ tín hiệu Bluetooth",
         "lead": "So sánh cùng một thiết bị ở hai vị trí. Tín hiệu −55 dBm mạnh hơn −75 dBm.",
         "tip": "Giữ điện thoại ở cùng độ cao rồi quay lại nơi có điểm cao nhất. Một lần tăng vọt có thể do tín hiệu phản xạ."
+      },
+      "device-not-showing": {
+        "title": "Vì sao thiết bị Bluetooth của tôi không hiện lên?",
+        "lead": "Nếu danh sách trống, hãy kiểm tra Bluetooth và quyền quét. Nếu chỉ thấy thiết bị khác, hãy kiểm tra xem thiết bị của bạn đã thức và đang phát tín hiệu BLE chưa.",
+        "tip": "Xóa từ khóa tìm kiếm và chuyển từ thiết bị đã lưu sang tất cả thiết bị. Hộp sạc đóng, pin cạn hoặc kết nối khác có thể làm thiết bị ngừng phát tín hiệu."
+      },
+      "unnamed-device": {
+        "title": "Làm sao nhận ra thiết bị của mình khi không có tên?",
+        "lead": "Một số tai nghe và thẻ phát tín hiệu mà không kèm tên. Hãy ghi nhớ ID trên từng dòng. Tín hiệu mạnh nhất có thể đến từ một thiết bị khác.",
+        "tip": "Trong BLE Finder 1.2.1, chạm vào “Compare signals” khi quét. Đi vài bước, dừng lại và so sánh các mũi tên bên cạnh từng ID. Đi ngược lại theo đường cũ để xem tín hiệu của cùng ID có thay đổi lần nữa không."
       },
       "free-scanner": {
         "title": "Quét thiết bị BLE miễn phí",

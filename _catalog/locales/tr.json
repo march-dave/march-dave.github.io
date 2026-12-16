@@ -33,7 +33,7 @@
     "saveBody": "Kaleme dokun ve “Anahtarlar” gibi kolay tanınan bir ad yaz.",
     "conditions": "Cihaz açık olmalı ve menzil içinde BLE sinyali yaymalıdır. Kapalı kulaklık kutusu sinyali kesebilir. Gösterge kesin mesafeyi veya GPS konumunu vermez.",
     "guideTitle": "Yakındaki BLE cihazlarını bulma",
-    "version": "BLE Finder 1.2.0 İngilizce ekranları. Cihaz adları ve sinyal değerleri örnektir.",
+    "version": "BLE Finder 1.2.1 İngilizce ekranları. Cihaz adları ve sinyal değerleri örnektir.",
     "video": "2FR-nsHfqjM",
     "watch": "İngilizce anlatımı YouTube’da izle",
     "strength": "Sinyal ne kadar güçlü?",
@@ -349,6 +349,16 @@
         "title": "Bluetooth sinyal gücünü okuma",
         "lead": "Aynı cihazı iki noktada karşılaştırın. −55 dBm, −75 dBm’den daha güçlüdür.",
         "tip": "Telefonu aynı yükseklikte tutup en iyi puanı gördüğünüz yere dönün. Tek bir sıçrama sinyal yansımasından kaynaklanabilir."
+      },
+      "device-not-showing": {
+        "title": "Bluetooth cihazım neden görünmüyor?",
+        "lead": "Liste boşsa Bluetooth’u ve tarama iznini kontrol edin. Yalnızca diğer cihazlar görünüyorsa cihazınızın etkin olduğundan ve BLE sinyali gönderdiğinden emin olun.",
+        "tip": "Aramayı temizleyin ve kayıtlı cihazlardan tüm cihazlara geçin. Şarj kutusunun kapalı olması, pilin bitmesi veya başka bir bağlantı sinyali kesebilir."
+      },
+      "unnamed-device": {
+        "title": "İsimsiz cihazlardan hangisi benim?",
+        "lead": "Bazı kulaklıklar ve etiketler isim göndermeden sinyal yayınlar. Her satırdaki kimliğe bakın. En güçlü sinyal başka bir cihazdan gelebilir.",
+        "tip": "BLE Finder 1.2.1 ile tararken “Compare signals”a dokunun. Birkaç adım atıp durun ve kimliklerin yanındaki okları karşılaştırın. Aynı yoldan geri dönün ve aynı kimliğin sinyalinin tekrar değişip değişmediğine bakın."
       },
       "free-scanner": {
         "title": "Ücretsiz BLE taraması",

@@ -1,7 +1,11 @@
 // No radio access, location prompt, network call or saved answers.
 (() => {
   const panel = document.getElementById('check');
-  if (!panel) return;
+  if (!panel) {
+    const link = document.querySelector('[data-ble-check]');
+    if (link) link.hidden = false;
+    return;
+  }
   const form = panel.querySelector('form');
   const result = panel.querySelector('.check-result');
   const link = result.querySelector('a');

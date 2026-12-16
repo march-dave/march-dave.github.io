@@ -33,7 +33,7 @@
     "saveBody": "Ketuk ikon pensil dan beri nama yang mudah dikenali, misalnya “Kunci”.",
     "conditions": "Perangkat harus menyala dan memancarkan BLE dalam jangkauan. Wadah earbud tertutup dapat menghentikan sinyal. Indikator tidak menunjukkan jarak pasti atau lokasi GPS.",
     "guideTitle": "Cara menemukan perangkat BLE terdekat",
-    "version": "BLE Finder 1.2.0 dalam bahasa Inggris. Nama perangkat dan nilai sinyal hanyalah contoh.",
+    "version": "BLE Finder 1.2.1 dalam bahasa Inggris. Nama perangkat dan nilai sinyal hanyalah contoh.",
     "video": "2FR-nsHfqjM",
     "watch": "Tonton panduan bahasa Inggris di YouTube",
     "strength": "Seberapa kuat sinyalnya?",
@@ -349,6 +349,16 @@
         "title": "Membaca kekuatan sinyal Bluetooth",
         "lead": "Bandingkan perangkat yang sama di dua titik. Sinyal −55 dBm lebih kuat daripada −75 dBm.",
         "tip": "Jaga ketinggian ponsel dan kembali ke titik dengan skor terbaik. Satu lonjakan bisa disebabkan pantulan sinyal."
+      },
+      "device-not-showing": {
+        "title": "Mengapa perangkat Bluetooth saya tidak muncul?",
+        "lead": "Jika daftar kosong, periksa Bluetooth dan izin pemindaian. Jika hanya perangkat lain yang terlihat, pastikan perangkat Anda aktif dan memancarkan sinyal BLE.",
+        "tip": "Kosongkan pencarian dan beralih dari perangkat tersimpan ke semua perangkat. Kotak pengisi daya yang tertutup, baterai habis, atau koneksi lain dapat menghentikan sinyal."
+      },
+      "unnamed-device": {
+        "title": "Mana perangkat saya di antara perangkat tanpa nama?",
+        "lead": "Beberapa earbud dan tag memancarkan sinyal tanpa nama. Catat ID di tiap baris. Sinyal terkuat bisa berasal dari perangkat lain.",
+        "tip": "Di BLE Finder 1.2.1, ketuk “Compare signals” saat memindai. Berjalanlah beberapa langkah, berhenti, lalu bandingkan panah di samping tiap ID. Kembali lewat jalur yang sama dan lihat apakah sinyal ID tersebut berubah lagi."
       },
       "free-scanner": {
         "title": "Memindai perangkat BLE gratis",

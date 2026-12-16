@@ -33,7 +33,7 @@
     "saveBody": "Tippe auf den Stift und vergib einen Namen wie „Schlüssel“.",
     "conditions": "Das Gerät muss eingeschaltet sein und in Reichweite ein BLE-Signal senden. Ein geschlossenes Ladeetui kann es unterbrechen. Die Anzeige liefert weder eine genaue Entfernung noch GPS-Koordinaten.",
     "guideTitle": "BLE-Geräte in der Nähe finden",
-    "version": "BLE Finder 1.2.0 auf Englisch. Gerätenamen und Messwerte sind Beispiele.",
+    "version": "BLE Finder 1.2.1 auf Englisch. Gerätenamen und Messwerte sind Beispiele.",
     "video": "2FR-nsHfqjM",
     "watch": "Englisches Video auf YouTube ansehen",
     "strength": "Wie stark ist das Signal?",
@@ -349,6 +349,16 @@
         "title": "Bluetooth-Signalstärke ablesen",
         "lead": "Vergleiche dasselbe Gerät an zwei Orten. −55 dBm ist stärker als −75 dBm.",
         "tip": "Halte das Handy auf gleicher Höhe und kehre zum Ort mit dem Bestwert zurück. Eine einzelne Spitze kann durch eine Reflexion entstehen."
+      },
+      "device-not-showing": {
+        "title": "Warum erscheint mein Bluetooth-Gerät nicht?",
+        "lead": "Bleibt die Liste leer, prüfe Bluetooth und die Scanberechtigung. Siehst du nur andere Geräte, prüfe, ob dein Gerät aktiv ist und ein BLE-Signal sendet.",
+        "tip": "Lösche die Suche und wechsle von gespeicherten zu allen Geräten. Ein geschlossenes Ladecase, ein leerer Akku oder eine andere Verbindung können das Signal unterbrechen."
+      },
+      "unnamed-device": {
+        "title": "Welches der namenlosen Geräte gehört mir?",
+        "lead": "Manche Ohrhörer und Tags senden keinen Namen. Merke dir die ID in jeder Zeile. Das stärkste Signal kann von einem anderen Gerät stammen.",
+        "tip": "Tippe in BLE Finder 1.2.1 beim Scannen auf „Compare signals“. Gehe ein paar Schritte, halte an und vergleiche die Pfeile neben den IDs. Gehe zurück und prüfe, ob sich das Signal derselben ID wieder ändert."
       },
       "free-scanner": {
         "title": "Kostenlos nach BLE-Geräten suchen",

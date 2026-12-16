@@ -33,7 +33,7 @@
     "saveBody": "Koppints a ceruzára és adj meg egy nevet, például „Kulcs”.",
     "conditions": "A bekapcsolt eszköznek hatótávon belül BLE-jelet kell adnia. A zárt tok megszakíthatja a jelet. A kijelző nem mutat pontos távolságot vagy GPS-helyzetet.",
     "guideTitle": "Közeli BLE-eszköz keresése",
-    "version": "A BLE Finder 1.2.0 angol képernyői. Az eszköznevek és a mért értékek példák.",
+    "version": "A BLE Finder 1.2.1 angol képernyői. Az eszköznevek és a mért értékek példák.",
     "video": "2FR-nsHfqjM",
     "watch": "Angol útmutató a YouTube-on",
     "strength": "Milyen erős a jel?",
@@ -349,6 +349,16 @@
         "title": "A Bluetooth-jelerősség értelmezése",
         "lead": "Ugyanazt az eszközt hasonlítsd össze két helyen. A −55 dBm erősebb a −75 dBm értéknél.",
         "tip": "Tartsd a telefont azonos magasságban, és térj vissza a legjobb pontszám helyére. Egy kiugró értéket visszaverődés is okozhat."
+      },
+      "device-not-showing": {
+        "title": "Miért nem látható a Bluetooth-eszközöm?",
+        "lead": "Ha üres a lista, ellenőrizd a Bluetooth-t és a keresési engedélyt. Ha csak más eszközök jelennek meg, nézd meg, hogy a sajátod ébren van-e és sugároz-e BLE-jelet.",
+        "tip": "Töröld a keresést, és válts a mentett eszközökről az összes eszközre. A zárt töltőtok, a lemerült akkumulátor vagy egy másik kapcsolat miatt megszűnhet a jel."
+      },
+      "unnamed-device": {
+        "title": "Melyik névtelen eszköz az enyém?",
+        "lead": "Egyes fülhallgatók és címkék név nélkül sugároznak. Figyeld meg az azonosítót minden sorban. A legerősebb jel más eszközről is érkezhet.",
+        "tip": "A BLE Finder 1.2.1-ben keresés közben koppints a „Compare signals” gombra. Lépj párat, állj meg, és hasonlítsd össze az azonosítók melletti nyilakat. Menj vissza ugyanazon az úton, és nézd meg, újra változik-e ugyanannak az eszköznek a jele."
       },
       "free-scanner": {
         "title": "BLE-eszközök ingyenes keresése",

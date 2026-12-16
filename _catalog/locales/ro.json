@@ -33,7 +33,7 @@
     "saveBody": "Apasă creionul și scrie un nume ușor de recunoscut, de exemplu „Chei”.",
     "conditions": "Dispozitivul trebuie să fie pornit și să emită BLE în raza telefonului. O carcasă închisă poate opri semnalul. Indicatorul nu arată distanța exactă sau poziția GPS.",
     "guideTitle": "Cum găsești dispozitive BLE în apropiere",
-    "version": "BLE Finder 1.2.0 în engleză. Numele și valorile semnalului sunt exemple.",
+    "version": "BLE Finder 1.2.1 în engleză. Numele și valorile semnalului sunt exemple.",
     "video": "2FR-nsHfqjM",
     "watch": "Vezi ghidul în engleză pe YouTube",
     "strength": "Cât de puternic este semnalul?",
@@ -349,6 +349,16 @@
         "title": "Cum citești intensitatea semnalului Bluetooth",
         "lead": "Compară același dispozitiv în două locuri. −55 dBm este mai puternic decât −75 dBm.",
         "tip": "Ține telefonul la aceeași înălțime și revino la locul cu scorul maxim. Un vârf izolat poate apărea din cauza unei reflexii."
+      },
+      "device-not-showing": {
+        "title": "De ce nu apare dispozitivul meu Bluetooth?",
+        "lead": "Dacă lista e goală, verifică Bluetooth și permisiunea de scanare. Dacă apar doar alte dispozitive, verifică dacă al tău este activ și emite un semnal BLE.",
+        "tip": "Șterge căutarea și treci de la dispozitivele salvate la toate dispozitivele. O carcasă închisă, o baterie descărcată sau o altă conexiune pot întrerupe semnalul."
+      },
+      "unnamed-device": {
+        "title": "Care dintre dispozitivele fără nume este al meu?",
+        "lead": "Unele căști și etichete emit semnale fără nume. Urmărește ID-ul de pe fiecare rând. Semnalul cel mai puternic poate veni de la alt dispozitiv.",
+        "tip": "În BLE Finder 1.2.1, apasă „Compare signals” în timpul scanării. Fă câțiva pași, oprește-te și compară săgețile de lângă fiecare ID. Întoarce-te pe același drum și vezi dacă semnalul aceluiași ID se schimbă din nou."
       },
       "free-scanner": {
         "title": "Scanare BLE gratuită",

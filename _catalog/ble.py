@@ -11,13 +11,15 @@ GUIDES = {
     'smartwatch': ('M8 5l1-3h6l1 3M8 19l1 3h6l1-3M8 5h8q3 0 3 3v8q0 3-3 3H8q-3 0-3-3V8q0-3 3-3m4 4v3l2 1', '04', ('fitness','off'),
                    ('Google · Wear OS', 'https://support.google.com/wearos/answer/9377785')),
     'signal-strength': ('M4 20v-3m5 3v-7m6 7V9m5 11V4', '02', ('fluctuations','distance'), None),
+    'device-not-showing': ('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M10 7v3m0 3h.01', '01', ('permissions','off'), None),
+    'unnamed-device': ('M4 20V8m-3 3 3-3 3 3m5-7v16m5-9 3 3 3-3m-3 3V4', '03', ('name','saved'), None),
     'free-scanner': ('M6 12h2l2-4 4 8 2-4h2M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4', '01', ('permissions','price'), None),
 }
 
 
 def shot(code, number):
     language = 'ko' if code == 'ko' else 'en'
-    return f'ble-finder/{language}-120-{number}.webp'
+    return f'ble-finder/{language}-121-{number}.webp'
 
 
 def check(locale):
@@ -68,8 +70,12 @@ def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo)
     faqs = [locale['faq'][key] for key in keys]
     if topic == 'signal-strength':
         steps = (locale['faq']['rssi']['answer'], copy['tip'], ui['gaugeBody'])
-    elif topic == 'free-scanner':
+    elif topic == 'device-not-showing':
+        steps = (copy['tip'], locale['faq']['missing']['answer'], locale['faq']['earbuds']['answer'])
+    elif topic in ('unnamed-device', 'free-scanner'):
         steps = (ui['scanBody'], copy['tip'], ui['saveBody'])
+    elif topic in ('one-earbud', 'airpods-android', 'smartwatch'):
+        steps = (copy['tip'], ui['scanBody'], locale['ble']['guides']['unnamed-device']['tip'])
     else:
         steps = (copy['tip'], ui['scanBody'], ui['gaugeBody'])
     questions = ''.join(f'<h3>{e(q["question"])}</h3><p>{e(q["answer"])}</p>' for q in faqs)
@@ -77,7 +83,7 @@ def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo)
     if help_link:
         source, href = help_link
         reference = f'<a class="watch" href="{href}"><bdi>{source}</bdi> {icon("out")}</a>'
-    alt = ui[{'01':'scan','02':'strong','04':'save'}[number]]
+    alt = copy['title'] if number == '03' else ui[{'01':'scan','02':'strong','04':'save'}[number]]
     screenshot = zoom('/apps/assets/'+shot(code,number), 'BLE Finder · '+alt)
     return f"""
 <article class="ble-article">
@@ -87,7 +93,7 @@ def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo)
 <h2>{e(ui['how'])}</h2>
 <ol>{''.join('<li>'+e(text)+'</li>' for text in steps)}</ol>
 <p class="ble-limit">{e(ui['conditions'])}</p>
-<div class="actions">{button}<a class="watch" href="{guide}#guide">{e(ui['guide'])} {icon("right")}</a></div>
+<div class="actions">{button}<a class="watch" data-ble-check hidden href="{guide}#check">{e(locale['ble']['check'])} {icon("right")}</a><noscript><a class="watch" href="{guide}#guide">{e(ui['guide'])}</a></noscript></div>
 {app_languages}</div>
 <figure>{screenshot}<figcaption>{e(ui['version'])}</figcaption></figure>
 </article>
