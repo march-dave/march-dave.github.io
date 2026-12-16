@@ -292,8 +292,8 @@ def landing(lang, card):
 <meta property="og:title" content="{tr('homeTitle')}"><meta property="og:description" content="{tr('intro')}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=20">
-<script src="/apps/assets/site.js?v=20" defer></script>{js(schema)}
+<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=21">
+<script src="/apps/assets/site.js?v=21" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
@@ -312,7 +312,7 @@ def landing(lang, card):
 <div id="expertise"><h3>{tr("expertise")}</h3><p dir="ltr">AWS · Azure · Google Cloud · IBM Cloud<br>Python · Java · C# · TypeScript · Go · Rust · SQL<br>React Native · Flutter · Docker · Kubernetes<br>GitLab CI/CD · Jenkins · Terraform · Ansible</p></div></section>
 <section id="contact"><div><h2>{tr("contact")}</h2><a class="watch" dir="ltr" href="tel:+16468835297">+1 (646) 883-5297</a></div>
 <div id="contactForm"><form id="contactFormSubmit" action="https://formspree.io/f/mjkrrewo" method="POST">
-{fields}<label class="wide" for="service">{tr("service")}<select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></label>
+{fields}<div class="wide service-field"><label id="serviceLabel" for="service">{tr("service")}</label><select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></div>
 <label class="wide" for="message">{tr("message")} *<textarea id="message" name="message" rows="5" required></textarea></label>
 <button type="submit" class="btn primary wide" id="submitBtn">{tr("send")} {icon("right")}</button></form></div></section></main>
 <footer><div class="wrap"><strong>© TechConsult Pro</strong><a href="{catalog}">diamond-dave</a><a href="#services">{tr("services")}</a><a href="#contact">{tr("contact")}</a></div></footer>

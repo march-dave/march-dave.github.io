@@ -91,6 +91,113 @@ if (languages) {
   });
 }
 
+// Contact form: list the services in the site's style instead of the system menu.
+// The hidden select keeps the submitted value and stays the no-JS fallback.
+const service=document.getElementById('service');
+if (service) {
+  const label=document.getElementById('serviceLabel');
+  const choices=[...service.options].filter(option=>option.value);
+  const placeholder=service.options[0].text;
+  const combo=document.createElement('div');
+  const list=document.createElement('ul');
+  combo.className='service-button';
+  combo.tabIndex=0;
+  for (const [key,value] of Object.entries({role:'combobox','aria-haspopup':'listbox','aria-expanded':'false','aria-controls':'serviceList','aria-labelledby':'serviceLabel'}))
+    combo.setAttribute(key,value);
+  list.id='serviceList';
+  list.className='service-list';
+  list.setAttribute('role','listbox');
+  list.setAttribute('aria-labelledby','serviceLabel');
+  list.hidden=true;
+  const items=choices.map((choice,i)=>{
+    const item=document.createElement('li');
+    item.id='serviceOption'+i;
+    item.setAttribute('role','option');
+    item.textContent=choice.text;
+    return item;
+  });
+  list.append(...items);
+  service.hidden=true;
+  service.tabIndex=-1;
+  service.after(combo,list);
+
+  let active=0, typed='', typing;
+  function show() {
+    combo.textContent=service.value ? service.selectedOptions[0].text : placeholder;
+    combo.classList.toggle('empty',!service.value);
+    items.forEach((item,i)=>item.setAttribute('aria-selected',String(choices[i].selected)));
+  }
+  function highlight(i,scroll=true) {
+    active=Math.max(0,Math.min(items.length-1,i));
+    items.forEach((item,n)=>item.classList.toggle('active',n===active));
+    combo.setAttribute('aria-activedescendant',items[active].id);
+    if (scroll) items[active].scrollIntoView({block:'nearest'});
+  }
+  function open() {
+    if (!list.hidden) return;
+    list.hidden=false;
+    combo.setAttribute('aria-expanded','true');
+    highlight(Math.max(0,choices.findIndex(choice=>choice.selected)));
+    list.scrollIntoView({block:'nearest'});
+  }
+  function close() {
+    list.hidden=true;
+    combo.setAttribute('aria-expanded','false');
+    combo.removeAttribute('aria-activedescendant');
+  }
+  function choose(i) {
+    choices[i].selected=true;
+    service.dispatchEvent(new Event('change',{bubbles:true}));
+    show();
+    close();
+  }
+
+  combo.addEventListener('click',()=>list.hidden ? open() : close());
+  combo.addEventListener('blur',close);
+  // Touch browsers may not focus the combobox, so a tap elsewhere closes it too.
+  document.addEventListener('click',e=>{
+    if (!combo.contains(e.target) && !list.contains(e.target)) close();
+  });
+  label.addEventListener('click',e=>{e.preventDefault();combo.focus();});
+  // Keep focus on the combobox while choosing with a pointer.
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{
+    const item=e.target.closest('[role=option]');
+    if (item) {choose(items.indexOf(item));combo.focus();}
+  });
+  list.addEventListener('mousemove',e=>{
+    const item=e.target.closest('[role=option]');
+    if (item && items.indexOf(item)!==active) highlight(items.indexOf(item),false);
+  });
+  combo.addEventListener('keydown',e=>{
+    const closed=list.hidden;
+    if (e.key==='ArrowDown') closed ? open() : highlight(active+1);
+    else if (e.key==='ArrowUp') closed ? open() : highlight(active-1);
+    else if (e.key==='Home' || e.key==='End') {open();highlight(e.key==='Home' ? 0 : items.length-1);}
+    else if (e.key==='Enter' || e.key===' ') closed ? open() : choose(active);
+    else if (e.key==='Escape' && !closed) close();
+    else if (e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      // Type the first letters of a service to jump to it.
+      clearTimeout(typing);
+      typing=setTimeout(()=>typed='',700);
+      typed+=e.key.toLocaleLowerCase();
+      // Pressing the same letter again moves to the next service with that letter.
+      const repeated=[...typed].every(letter=>letter===typed[0]);
+      const query=repeated ? typed[0] : typed;
+      open();
+      const start=repeated ? active+1 : active;
+      const match=items.map((_,n)=>(n+start)%items.length)
+        .find(n=>items[n].textContent.toLocaleLowerCase().startsWith(query));
+      if (match!==undefined) highlight(match);
+    }
+    else return;
+    e.preventDefault();
+  });
+  service.form.addEventListener('reset',()=>setTimeout(show));
+  window.addEventListener('pageshow',show);
+  show();
+}
+
 // Always retain native names as a no-JS fallback.
 if (typeof Intl.DisplayNames === 'function' && document.querySelector('[data-language]')) {
   const locale = document.documentElement.lang;
