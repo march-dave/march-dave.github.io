@@ -114,6 +114,19 @@ for f,p in pages.items():
         if dest.is_dir():dest=dest/'index.html'
         assert dest.is_relative_to(site) and dest.is_file(),(f,dest)
         if u.fragment:assert u.fragment in pages[dest].ids,(f,raw)
+    trackers=[d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/ai-referrals.js']
+    assert len(trackers)==int(topic!='privacy'),f
+    if trackers:
+        tracker=trackers[0]
+        assert 'defer' in tracker,f
+        if catalog:
+            target=apps[slug or 'ble-finder']
+            assert tracker['data-app']==target['slug'] and tracker['data-package-id']==target['id'],f
+            assert tracker['data-page']==(topic or ('overview' if slug else 'catalog')),f
+        else:
+            assert tracker['data-page']=='home' and 'data-app' not in tracker and 'data-package-id' not in tracker,f
+        scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
+        assert scripts[0]==tracker['src'],f
     if topic=='privacy':
         urls=policies[slug]
         assert canonical==domain+urls[code] and 'script' not in tags,f
@@ -169,7 +182,7 @@ for f,p in pages.items():
         assert '<h1>'+escape(title)+'</h1>' in text,f
         assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
     ble_assets='/apps/assets/ble-finder/'
-    assert p.links.count(ble_assets+'referrals.js')==int(catalog and slug in ('','ble-finder')),f
+    assert p.links.count(ble_assets+'referrals.js?v=2')==int(catalog and slug in ('','ble-finder')),f
     for resource in ('guide.js','guide.css'):
         assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
     if slug=='ble-finder':
@@ -201,7 +214,7 @@ for f,p in pages.items():
             assert any(href.endswith('/ble-finder/#check') for href in p.links),f
         else:
             assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(code,n) for n in ('01','02','04')],f
-    referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js']
+    referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js?v=2']
     assert len(referral_scripts)==int(slug=='spectrum-meter'),f
     if referral_scripts:
         assert 'defer' in referral_scripts[0] and (site/'apps/assets/spectrum-referrals.js').is_file(),f
@@ -278,6 +291,13 @@ for f,p in pages.items():
         for shot in p.ld[0]['screenshot']:
             assert (site/urlsplit(shot).path.lstrip('/')).is_file(),shot
     else:assert tags.count('article')==len(apps)
+game=Audit()
+game.feed((site/'sumfall/index.html').read_text())
+assert analytics not in (site/'sumfall/index.html').read_text()
+game_scripts=[d for k,d in game.tags if k=='script' and d.get('src')=='/apps/assets/ai-referrals.js']
+assert len(game_scripts)==1 and game_scripts[0]['data-page']=='game'
+assert game_scripts[0]['data-app']=='sumfall-10' and game_scripts[0]['data-package-id']==apps['sumfall-10']['id']
+assert 'https://play.google.com/store/apps/details?id='+apps['sumfall-10']['id'] in game.links
 locs=[el.text for el in xml.parse(site/'sitemap.xml').iterfind('.//{*}loc')]
 assert len(locs)==len(set(locs)) and set(locs)==expected
 print('Passed:',len(pages),'pages,',len(apps),'apps,',sum(len(doc.links) for doc in pages.values()),'references.')

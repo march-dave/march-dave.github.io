@@ -80,6 +80,10 @@ def play(app, lang, topic=None):
         tags['utm_content'] = 'web-'+(topic or 'overview')
         tags['referrer'] = urlencode(tags)
     return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),**tags))
+def referral_script(page, app=None):
+    target = f' data-app="{e(app["slug"])}" data-package-id="{e(app["id"])}"' if app else ''
+    return f'<script src="/apps/assets/ai-referrals.js" data-page="{e(page)}"{target} defer></script>'
+
 def switch(lang, href):
     options = ''
     for n in LANGS:
@@ -310,16 +314,19 @@ def write(lang, app=None, topic=None):
     if origin:
         head=f'<link rel="canonical" href="{e(url(lang,route))}"><meta property="og:url" content="{e(url(lang,route))}"><meta property="og:image" content="{e(origin)}/assets/icons/{slug or "ble-finder"}.webp">'
         head+=''.join(f'<link rel="alternate" hreflang="{lc}" href="{e(url(n,route))}">' for n,lc in [*enumerate(CODES),(0,'x-default')])
+    # The catalog's Play button promotes BLE Finder, but a catalog landing
+    # should not count as a visit to BLE Finder.
+    head += referral_script((topic or 'overview') if app else 'catalog', app or BLE)
     if slug == 'ble-finder':
         head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css"><script defer src="{asset}ble-finder/guide.js"></script>'
     if not slug or slug == 'ble-finder':
-        head += f'<script defer src="{asset}ble-finder/referrals.js"></script>'
+        head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
     if slug == 'magnetometer':
         head += f'<link rel="stylesheet" href="{asset}magnetometer/guide.css"><script src="{asset}magnetometer/guide.js" defer></script>'
         if topic:
             ld[1]['author'] = ld[0]['author']
     if slug == 'spectrum-meter':
-        head += f'<script src="{asset}spectrum-referrals.js" defer></script>'
+        head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f
     root.parent.mkdir(parents=True,exist_ok=True)
     root.write_text(f"""<!doctype html>
@@ -362,7 +369,7 @@ def landing(lang, card):
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=21">
-<script src="/apps/assets/site.js?v=21" defer></script>{js(schema)}
+{referral_script("home")}<script src="/apps/assets/site.js?v=21" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>

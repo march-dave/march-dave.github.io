@@ -25,6 +25,54 @@ Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap wit
 
 Check language switching, search, screenshots and contact form validation without sending test messages. If retiring an app, handle its old URLs separately. The generator does not delete existing files.
 
+## AI referrals on the website
+
+The shared deferred script `apps/assets/ai-referrals.js` runs before the individual
+app helpers. The generator supplies the page, app slug and Play package ID.
+The script uses the existing GA4 property. It does not add storage or accounts.
+
+In a GA4 free-form exploration, use **Content group** for rows, **Event name**
+for columns and **Event count** for values. Filter Event name with the regular
+expression `^ai_(landing|app_view|play_click)$`. A row such as
+`chatgpt.com / chef-scan` groups a service and the app. Add **Page path and
+screen class** to see the specific guide and language. Use the built-in fields
+`contentGroup`, `eventName`, `eventCount` and `pagePath` for Data API reports.
+
+| Event | What it counts |
+| --- | --- |
+| `ai_landing` | External entries with a recognized AI source, including home and catalog entries. |
+| `ai_app_view` | Opens of app pages and guides during that path, including direct arrivals. |
+| `ai_play_click` | Activations of the app-specific Play button. Catalog clicks are credited to the app on the button. |
+
+An arrival on a guide can trigger both the landing and the app view. An entry
+on the homepage followed by a visit to Chef Scan counts as a home landing and a
+Chef Scan view. Language switches can add views. Reloads and history traversal
+are excluded from arrivals and views. Use the click event alone for the AI
+outbound total. The existing BLE Finder, Spectrum Meter and Magnetometer click
+events still count those same buttons across all sources.
+
+The first nonempty `utm_source` or `ref` wins. Supported short names are
+`chatgpt`, `gemini`, `perplexity`, `copilot` and `claude`. Their canonical
+values are `chatgpt.com`, `gemini.google.com`, `perplexity.ai`,
+`copilot.microsoft.com` and `claude.ai`. Untagged entries require a matching
+HTTPS referrer domain or subdomain. The older `chat.openai.com` maps to
+ChatGPT. Generic Google and Bing visits stay unclassified. AI traffic with no
+signal is missed. Tagged links can be shared and do not prove an AI recommendation.
+
+Only the recognized name travels in `ai_ref` on internal navigation. The next page
+requires a same-origin referrer to accept it. No arbitrary URL, prompt, unique
+ID or query is copied into the campaign. The Play tags use the service as
+source, referral as medium, the app slug as campaign and `web-<page>` as
+content. They also appear once inside the encoded Android referrer. Inspect Play
+Console listing traffic under Ads and referrals by UTM source and campaign.
+A website click does not establish a store visit, install or first open.
+
+Privacy pages remain script-free. The standalone SumFall game only adds
+campaign tags to the Play link for recognized visits and loads no GA4 tag.
+The catalog's SumFall app page uses all three events. A direct AI link to Play
+bypasses the website. Run `node --test _catalog/*.test.cjs` and the Python
+verifier. Intercept analytics requests during browser tests.
+
 ## Spectrum Meter referrals
 
 Use the public guide URL with a recognized source, for example

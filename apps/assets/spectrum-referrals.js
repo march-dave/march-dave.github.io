@@ -33,7 +33,7 @@
   const source = tagged ||
     names.find(name => host === channels[name] || host.endsWith('.' + channels[name]));
 
-  if (source) {
+  if (source && !button.dataset?.aiSource) {
     const medium = tagged && selected('utm_medium', ['referral', 'social', 'email', 'video']);
     const campaign = tagged && selected('utm_campaign', ['spectrum_129', 'spectrum_202612']);
     const tags = new URLSearchParams({

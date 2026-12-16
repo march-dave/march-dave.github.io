@@ -5,6 +5,16 @@
   const play = new URL(button.href);
   if (play.origin !== 'https://play.google.com' || play.pathname !== '/store/apps/details' ||
       play.searchParams.get('id') !== 'com.blefinder') return;
+  function report(event) {
+    if (event.type === 'auxclick' && event.button !== 1) return;
+    window.gtag?.('event', 'ble_play_click', {
+      link_url: button.href, link_domain: play.hostname, outbound: true
+    });
+  }
+  button.addEventListener('click', report);
+  button.addEventListener('auxclick', report);
+  if (button.dataset?.aiSource) return;
+
   const sources = new Map([
     ['chatgpt.com', 'chatgpt.com'], ['chat.openai.com', 'chatgpt.com'],
     ['mangomarket.ai.kr', 'mangomarket'], ['youtube.com', 'youtube'],
@@ -52,12 +62,4 @@
       a.href = url.href;
     }
   }
-  function report(event) {
-    if (event.type === 'auxclick' && event.button !== 1) return;
-    window.gtag?.('event', 'ble_play_click', {
-      link_url: play.href, link_domain: play.hostname, outbound: true
-    });
-  }
-  button.addEventListener('click', report);
-  button.addEventListener('auxclick', report);
 })();
