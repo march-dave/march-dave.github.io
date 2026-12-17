@@ -138,11 +138,6 @@
       "how": "Metne dönüştür ve dil seç. İsimleri ve sayıları kontrol et."
     },
     "spectrum-meter": {
-      "press": {
-        "label": "HortiDaily’de tanıtıldı",
-        "date": "17 Aralık 2026",
-        "action": "Yazının tamamını İngilizce oku"
-      },
       "summary": "Işıkların renk sıcaklığını karşılaştır.",
       "how": "Aynı nötr yüzeye odaklan. Tahmin kameraya bağlıdır."
     },

@@ -138,11 +138,6 @@
       "how": "Transcrivez puis choisissez la langue. Vérifiez les noms et les chiffres."
     },
     "spectrum-meter": {
-      "press": {
-        "label": "À lire dans HortiDaily",
-        "date": "17 décembre 2026",
-        "action": "Lire l’article complet en anglais"
-      },
       "summary": "Comparez la température de couleur des éclairages.",
       "how": "Visez la même surface neutre. Les estimations dépendent de la caméra."
     },

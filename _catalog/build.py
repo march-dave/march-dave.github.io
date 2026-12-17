@@ -152,14 +152,6 @@ def write(lang, app=None, topic=None):
         label = tr('englishReview').format(publisher=review['publisher'])
         return (f'<a class="review-badge" href="{e(review["url"])}" target="_blank" rel="noopener noreferrer" title="{e(label)}">'
                 f'<img src="{asset}badges/{e(review["badge"])}" width="180" height="56" alt="{e(label)}">{icon("out")}</a>')
-    def press_link(a):
-        press = a['press']
-        copy = locale['apps'][a['slug']]['press']
-        return f"""<a class="press-link" id="{e(press['id'])}" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
-<strong>{e(copy['label'])}</strong>
-<cite lang="en" dir="ltr">{e(press['title'])}</cite>
-<time datetime="{e(press['date'])}">{e(copy['date'])}</time>
-<span class="watch">{e(copy['action'])} {icon('right')}</span></a>"""
     def app_languages(a):
         supported = a.get('languages', [])
         if not supported:
@@ -272,28 +264,30 @@ def write(lang, app=None, topic=None):
                 images = [images[magnetometer.GUIDES[topic][0]]]
         else:
             gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
-            media = f'<div class="screens">{gallery}</div>'
-            if 'press' in app:
-                media = f'<div class="product-media">{media}{press_link(app)}</div>'
             launch_badge = ''
             if slug == 'spectrum-meter' and code == 'en':
                 launch_badge = (
-                    '<a class="watch" href="https://fazier.com" target="_blank" rel="sponsored noopener noreferrer">'
+                    '<a class="fazier" href="https://fazier.com" target="_blank" rel="sponsored noopener noreferrer">'
                     '<img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" '
-                    'width="120" alt="Launched on Fazier" referrerpolicy="no-referrer"></a>'
+                    'width="120" height="51" alt="Launched on Fazier" referrerpolicy="no-referrer"></a>'
                 )
             elif slug == 'spectrum-meter' and code == 'ja':
                 # IDEAVALU serves the badge so that the Boost count and ranking stay current.
                 launch_badge = (
-                    '<a class="watch" href="https://www.ideavalu.com/p/spectrum-meter" target="_blank" rel="noopener noreferrer">'
+                    '<a href="https://www.ideavalu.com/p/spectrum-meter" target="_blank" rel="noopener noreferrer">'
                     '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
+            if 'press' in app:
+                press = app['press']
+                launch_badge = f"""<div class="product-badges">{launch_badge}
+<a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
+<span>Featured in</span> <strong>{e(press['publisher'])}</strong></a></div>"""
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}{launch_badge}</div>
-{media}</section>"""
+<div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
         related=sorted([a for a in APPS if a['slug']!=slug],key=lambda a:a['cat']!=app['cat'])[:4]
@@ -344,7 +338,7 @@ def write(lang, app=None, topic=None):
         if topic:
             ld[1]['author'] = ld[0]['author']
     if app and 'press' in app:
-        head += f'<link rel="stylesheet" href="{asset}press.css">'
+        head += f'<link rel="stylesheet" href="{asset}press.css?v=2">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f

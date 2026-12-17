@@ -139,11 +139,6 @@
       "how": "Trascrivi e scegli la lingua. Controlla nomi e numeri."
     },
     "spectrum-meter": {
-      "press": {
-        "label": "Su HortiDaily",
-        "date": "17 dicembre 2026",
-        "action": "Leggi l’articolo completo in inglese"
-      },
       "summary": "Confronta la temperatura di colore.",
       "how": "Inquadra la stessa superficie neutra. La stima dipende dalla fotocamera."
     },

@@ -138,11 +138,6 @@
       "how": "Transcribe el audio y elige el idioma del resumen. Comprueba los nombres y las cifras antes de compartirlo."
     },
     "spectrum-meter": {
-      "press": {
-        "label": "En HortiDaily",
-        "date": "17 de diciembre de 2026",
-        "action": "Leer el artículo completo en inglés"
-      },
       "summary": "Compara la temperatura de color de varias luces.",
       "how": "Apunta a la misma superficie neutra bajo dos luces y compara las estimaciones y las coordenadas CIE. El resultado depende de la cámara."
     },

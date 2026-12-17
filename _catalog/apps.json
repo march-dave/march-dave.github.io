@@ -355,9 +355,8 @@
     "name": "Spectrum Meter",
     "press": {
       "id": "hortidaily",
-      "url": "https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/",
-      "title": "A first look at light uniformity across the bench",
-      "date": "2026-12-17"
+      "publisher": "HortiDaily",
+      "url": "https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/"
     },
     "privacy": "/apps/spectrum-meter/privacy/",
     "privacyLanguages": ["en", "ja", "ko"],
