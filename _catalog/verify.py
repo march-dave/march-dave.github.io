@@ -130,7 +130,7 @@ for f,p in pages.items():
         assert scripts[0]==tracker['src'],f
     coverage=[d for k,d in p.tags if k=='a' and 'hortidaily.com' in d.get('href','')]
     show_press=slug=='spectrum-meter' and not topic
-    assert len(coverage)==p.links.count('/apps/assets/press.css?v=3')==int(show_press),f
+    assert len(coverage)==p.links.count('/apps/assets/press.css?v=4')==int(show_press),f
     if show_press:
         press=apps[slug]['press']
         link=coverage[0]
@@ -139,7 +139,7 @@ for f,p in pages.items():
         assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
         content=f.read_text()
         row=content.split('<div class="product-links">',1)[1].split('</div>',1)[0]
-        assert '>Featured in HortiDaily</a>' in row,f
+        assert '<span>Featured in<svg aria-hidden="true"' in row and '<strong>HortiDaily</strong></a>' in row,f
         assert '<cite' not in content and '<time' not in content,f
         if code=='en':
             assert row.index('href="https://fazier.com"') < row.index('id="hortidaily"'),f

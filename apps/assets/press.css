@@ -1,16 +1,47 @@
-.product-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:26px}
+.product-links{display:flex;align-items:center;flex-wrap:wrap;gap:20px 24px;margin-top:28px}
 .product-links img{display:block;max-width:100%;height:auto}
-.press-link{
-  padding-block:10px;
-  color:var(--muted);
-  font-size:14px;
-  letter-spacing:-.02em;
-  text-decoration:underline;
-  text-underline-offset:3px;
+.fazier{position:relative;margin-right:24px}
+.fazier::after{
+  content:"";
+  position:absolute;
+  inset:4px -24px 4px auto;
+  width:1px;
+  background:var(--line);
 }
-.press-link:is(:hover,:focus-visible){color:var(--blue)}
-@media(max-width:359px){
-  .product-links{column-gap:8px}
-  .product-links .fazier{width:112px}
-  .fazier + .press-link{font-size:max(.75rem,3.75vw)}
+.press-link{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  min-height:44px;
+  color:var(--ink);
+  line-height:1;
+}
+.press-link span{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:750;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+}
+.press-link span::before{
+  content:"";
+  width:24px;
+  height:2px;
+  background:linear-gradient(90deg,#008fbc,#97c732);
+}
+.press-link .i{width:15px;height:15px;margin:0 2px 0 auto;transition:transform .18s ease}
+.press-link strong{font:bold 34px/1 Georgia,serif;letter-spacing:-.045em}
+.press-link:is(:hover,:focus-visible) span{color:var(--blue)}
+.press-link:is(:hover,:focus-visible) .i{transform:translate(2px,-2px)}
+@media(max-width:440px){
+  .product-links{column-gap:8vw}
+  .fazier::after{right:-4vw}
+  .fazier{width:min(32vw,120px);margin-right:0}
+  .fazier + .press-link strong{font-size:min(6.7vw,28px)}
+  .fazier + .press-link span{font-size:9px;gap:6px;letter-spacing:.12em}
+  .fazier + .press-link span::before{width:14px}
 }
