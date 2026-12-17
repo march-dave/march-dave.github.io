@@ -76,6 +76,7 @@ for slug,app in apps.items():
         assert set(policies[slug])==set(app['privacyLanguages'])
         assert policies[slug]['en']==app['privacy']
 assert set(policies['tunowave-radio'])=={'en','it','ko'}
+assert set(policies['spectrum-meter'])=={'en','ja','ko'}
 pages={}
 for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glob('*/index.html'),*(site/'apps').glob('*/*/index.html'),*(site/'apps').glob('*/*/*/index.html')]:
     if f.parent.name=='sumfall':continue

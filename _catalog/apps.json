@@ -353,7 +353,8 @@
     "slug": "spectrum-meter",
     "title": "Spectrum Meter",
     "name": "Spectrum Meter",
-    "privacy": "https://sites.google.com/view/diamond-dave/home",
+    "privacy": "/apps/spectrum-meter/privacy/",
+    "privacyLanguages": ["en", "ja", "ko"],
     "count": 3
   },
   {
