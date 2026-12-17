@@ -138,6 +138,11 @@
       "how": "Átírás után válassz nyelvet. Ellenőrizd a neveket és számokat."
     },
     "spectrum-meter": {
+      "press": {
+        "label": "Bemutató a HortiDaily oldalán",
+        "date": "2026. december 17.",
+        "action": "A teljes cikk angolul"
+      },
       "summary": "Színhőmérsékletek összevetése.",
       "how": "Ugyanazt a semleges felületet célozd meg. A becslés kamerafüggő."
     },

@@ -1,0 +1,24 @@
+.product-media{min-width:0}
+.press-link{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:8px 16px;
+  margin-top:20px;
+  padding:20px 24px;
+  border:1px solid #cce5db;
+  border-radius:18px;
+  background:#f1faf6;
+  overflow-wrap:anywhere;
+}
+.press-link strong{color:#14614d;font-size:15px;font-weight:750}
+.press-link time{grid-area:1/2;color:#465f59;font-size:14px}
+.press-link cite{grid-column:1/-1;font:italic clamp(21px,2vw,26px)/1.24 Georgia,serif}
+[dir=rtl] .press-link cite{text-align:right}
+.press-link .watch{grid-column:1/-1;margin:4px 0 0;font-size:15px}
+.press-link:is(:hover,:focus-visible){background:#e6f7ef;border-color:#88c9af}
+.press-link:is(:hover,:focus-visible) .watch{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:600px){
+  .press-link{grid-template-columns:minmax(0,1fr);padding:16px 18px}
+  .press-link time{grid-area:auto}
+}

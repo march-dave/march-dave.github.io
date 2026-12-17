@@ -138,6 +138,11 @@
       "how": "Record a thought, generate a transcript, then choose the language for your summary. Check names and numbers against the recording before sharing notes."
     },
     "spectrum-meter": {
+      "press": {
+        "label": "Featured in HortiDaily",
+        "date": "December 17, 2026",
+        "action": "Read the full article"
+      },
       "summary": "Compare the color temperature of different light sources.",
       "how": "Point the camera at the same neutral surface under two lights. Compare the estimated color temperature and CIE coordinates. Results depend on the phone camera and lighting."
     },

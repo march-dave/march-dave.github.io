@@ -138,6 +138,11 @@
       "how": "Wähle die Sprache nach der Transkription. Prüfe Namen und Zahlen."
     },
     "spectrum-meter": {
+      "press": {
+        "label": "Vorgestellt bei HortiDaily",
+        "date": "17. Dezember 2026",
+        "action": "Ganzen Artikel auf Englisch lesen"
+      },
       "summary": "Farbtemperaturen vergleichen.",
       "how": "Richte die Kamera auf dieselbe neutrale Fläche. Werte sind Schätzungen."
     },

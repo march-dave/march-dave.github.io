@@ -128,6 +128,19 @@ for f,p in pages.items():
             assert tracker['data-page']=='home' and 'data-app' not in tracker and 'data-package-id' not in tracker,f
         scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
         assert scripts[0]==tracker['src'],f
+    coverage=[d for k,d in p.tags if k=='a' and 'hortidaily.com' in d.get('href','')]
+    show_press=slug=='spectrum-meter' and not topic
+    assert len(coverage)==p.links.count('/apps/assets/press.css')==int(show_press),f
+    if show_press:
+        press=apps[slug]['press']
+        copy=translations[code]['apps'][slug]['press']
+        link=coverage[0]
+        assert link['href']==press['url']=='https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/',f
+        assert link['id']=='hortidaily' and press['date']=='2026-12-17',f
+        assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
+        assert ('time',{'datetime':press['date']}) in p.tags,f
+        content=f.read_text()
+        assert escape(press['title']) in content and all(escape(copy[k]) in content for k in ('label','date','action')),f
     if topic=='privacy':
         urls=policies[slug]
         assert canonical==domain+urls[code] and 'script' not in tags,f
