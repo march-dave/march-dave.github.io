@@ -224,6 +224,14 @@ for f,p in pages.items():
     assert all(v.strip() for v in translations[code]['ui'].values())
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    ideavalu=[d for k,d in p.tags if k in ('a','img') and 'ideavalu.com' in d.get('href',d.get('src',''))]
+    assert len(ideavalu)==2*int(code=='ja' and slug=='spectrum-meter'),f
+    if ideavalu:
+        link,badge=ideavalu
+        assert link['href']=='https://www.ideavalu.com/p/spectrum-meter' and link['target']=='_blank',f
+        assert {'noopener','noreferrer'}<=set(link['rel'].split()),f
+        assert badge['src']=='https://www.ideavalu.com/badge/spectrum-meter.svg' and 'IDEAVALU' in badge['alt'],f
+        assert badge['referrerpolicy']=='no-referrer' and badge['width']=='224' and badge['height']=='56',f
     smart_links=[d for k,d in p.tags if k=='a' and 'smartphonology.it' in d.get('href','')]
     assert len(smart_links)==int(code=='it' and slug=='tunowave-radio'),f
     if smart_links:

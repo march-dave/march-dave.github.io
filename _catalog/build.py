@@ -271,6 +271,13 @@ def write(lang, app=None, topic=None):
                     '<img src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=launched&amp;theme=light" '
                     'width="120" alt="Launched on Fazier" referrerpolicy="no-referrer"></a>'
                 )
+            elif slug == 'spectrum-meter' and code == 'ja':
+                # IDEAVALU serves the badge so that the Boost count and ranking stay current.
+                launch_badge = (
+                    '<a class="watch" href="https://www.ideavalu.com/p/spectrum-meter" target="_blank" rel="noopener noreferrer">'
+                    '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
+                    'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
+                )
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
