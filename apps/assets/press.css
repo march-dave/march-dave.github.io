@@ -1,32 +1,16 @@
-.product-badges{display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;margin-top:26px}
-.product-badges img{display:block;max-width:100%;height:auto}
+.product-links{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin-top:26px}
+.product-links img{display:block;max-width:100%;height:auto}
 .press-link{
-  position:relative;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-  width:128px;
-  min-height:51px;
-  color:#117451;
-  line-height:1.15;
-  border-radius:6px;
+  padding-block:10px;
+  color:var(--muted);
+  font-size:14px;
+  letter-spacing:-.02em;
+  text-decoration:underline;
+  text-underline-offset:3px;
 }
-.press-link span{font-size:10.5px;font-weight:550;letter-spacing:.055em;text-transform:uppercase}
-.press-link strong{font-size:18px;letter-spacing:-.035em;margin-top:3px}
-.press-link::before,.press-link::after{
-  content:"";
-  position:absolute;
-  left:0;
-  width:19px;
-  height:100%;
-  background:url(badges/laurel.svg) center/contain no-repeat;
-}
-.press-link::after{left:auto;right:0;transform:scaleX(-1)}
-.press-link:is(:hover,:focus-visible) strong{text-decoration:underline;text-underline-offset:3px}
+.press-link:is(:hover,:focus-visible){color:var(--blue)}
 @media(max-width:359px){
-  .product-badges{column-gap:8px}
-  .product-badges .fazier{width:112px}
-  .press-link{width:120px;min-height:48px}
-  .press-link strong{font-size:17px}
+  .product-links{column-gap:8px}
+  .product-links .fazier{width:112px}
+  .fazier + .press-link{font-size:max(.75rem,3.75vw)}
 }

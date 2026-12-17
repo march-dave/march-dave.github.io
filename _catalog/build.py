@@ -280,9 +280,8 @@ def write(lang, app=None, topic=None):
                 )
             if 'press' in app:
                 press = app['press']
-                launch_badge = f"""<div class="product-badges">{launch_badge}
-<a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
-<span>Featured in</span> <strong>{e(press['publisher'])}</strong></a></div>"""
+                launch_badge = f"""<div class="product-links">{launch_badge}
+<a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">Featured in {e(press['publisher'])}</a></div>"""
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
@@ -338,7 +337,7 @@ def write(lang, app=None, topic=None):
         if topic:
             ld[1]['author'] = ld[0]['author']
     if app and 'press' in app:
-        head += f'<link rel="stylesheet" href="{asset}press.css?v=2">'
+        head += f'<link rel="stylesheet" href="{asset}press.css?v=3">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f
