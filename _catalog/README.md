@@ -8,7 +8,9 @@ python3 -B _catalog/verify.py
 python3 -m http.server 4180 --bind 127.0.0.1
 ```
 
-Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemap with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use a lower-case language code after the site or catalog root, for example /zh-hant/ or /apps/ko/. Leave the independent SumFall game, Google verification file, robots.txt and app-ads.txt in place.
+Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemaps with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use a lower-case language code after the site or catalog root, for example /zh-hant/ or /apps/ko/. Leave the independent SumFall game, Google verification file, robots.txt and app-ads.txt in place.
+
+The full `sitemap.xml` includes every generated page and SumFall. For a separate Search Console comparison, `sitemap-apps.xml` lists only the English detail pages of the first 15 apps in `order.json`. These URLs remain in the full sitemap.
 
 - `languages.json` lists website languages and the native names used in the language menu. English must be first.
 - `locales/<code>.json` holds all interface strings, categories, descriptions, instructions and FAQ pairs in one language. The headline and hero allow trusted HTML. Use matching keys in every locale.

@@ -408,6 +408,13 @@ def landing(lang, card):
 <footer><div class="wrap"><strong>© TechConsult Pro</strong><a href="{catalog}">diamond-dave</a><a href="#services">{tr("services")}</a><a href="#contact">{tr("contact")}</a></div></footer>
 </body></html>""",encoding='utf8')
 
+def write_sitemap(filename, urls):
+    items = ''.join(f'  <url><loc>{e(loc)}</loc></url>\n' for loc in sorted(urls))
+    (SITE/filename).write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + items + '</urlset>\n', encoding='utf8')
+
 topics = {'ble-finder':ble.GUIDES, 'magnetometer':magnetometer.GUIDES}
 locations = [DOMAIN+'/sumfall/']
 for lang in LANGS:
@@ -422,6 +429,8 @@ for lang in LANGS:
         for topic in topics.get(app['slug'], ()):
             write(lang,app,topic)
             locations.append(url(lang,app['slug']+'/'+topic))
-items = ''.join(f'  <url><loc>{e(loc)}</loc></url>\n' for loc in sorted(locations))
-(SITE/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+items+'</urlset>\n')
-print(f'{len(APPS)} apps, {len(CODES)} languages, {len(locations)} sitemap entries')
+write_sitemap('sitemap.xml', locations)
+english = CODES.index('en')
+app_locations = [url(english, app['slug']) for app in APPS[:15]]
+write_sitemap('sitemap-apps.xml', app_locations)
+print(f'{len(APPS)} apps, {len(CODES)} languages, {len(locations)} sitemap entries, {len(app_locations)} English app entries')

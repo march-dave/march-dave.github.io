@@ -49,7 +49,8 @@ domain='https://march-dave.github.io'
 names=json.loads((root/'languages.json').read_text())
 languages={('' if k=='en' else k.lower()):k for k in names}
 translations={code:json.loads((root/'locales'/f'{code}.json').read_text()) for code in names}
-anchors=json.loads((root/'order.json').read_text())['faq']
+order=json.loads((root/'order.json').read_text())
+anchors=order['faq']
 assert len(anchors)==16
 def check_faq(doc,code):
     assert list(doc.faq)==anchors,code
@@ -324,6 +325,15 @@ game_scripts=[d for k,d in game.tags if k=='script' and d.get('src')=='/apps/ass
 assert len(game_scripts)==1 and game_scripts[0]['data-page']=='game'
 assert game_scripts[0]['data-app']=='sumfall-10' and game_scripts[0]['data-package-id']==apps['sumfall-10']['id']
 assert 'https://play.google.com/store/apps/details?id='+apps['sumfall-10']['id'] in game.links
-locs=[el.text for el in xml.parse(site/'sitemap.xml').iterfind('.//{*}loc')]
-assert len(locs)==len(set(locs)) and set(locs)==expected
+def check_sitemap(filename, urls):
+    ns='{http://www.sitemaps.org/schemas/sitemap/0.9}'
+    urlset=xml.parse(site/filename).getroot()
+    assert urlset.tag==ns+'urlset',filename
+    locs=[el.text for el in urlset.findall(f'{ns}url/{ns}loc')]
+    assert len(urlset)==len(locs)==len(urls) and set(locs)==urls,filename
+
+check_sitemap('sitemap.xml',expected)
+app_urls={f'{domain}/apps/{slug}/' for slug in list(order['apps'])[:15]}
+assert len(app_urls)==15 and app_urls<=expected
+check_sitemap('sitemap-apps.xml',app_urls)
 print('Passed:',len(pages),'pages,',len(apps),'apps,',sum(len(doc.links) for doc in pages.values()),'references.')
