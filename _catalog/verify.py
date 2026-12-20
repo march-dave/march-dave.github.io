@@ -99,6 +99,10 @@ for f,p in pages.items():
     topic=parts[1] if len(parts)>1 else None
     route='/'.join(parts)
     tags=[k for k,_ in p.tags]
+    # site.js styles a select only inside .select-field and finds its label through "for".
+    selects=[d for k,d in p.tags if k=='select']
+    assert len(selects)==sum('select-field' in d.get('class','').split() for _,d in p.tags),f
+    assert all(sum(k=='label' and l.get('for')==d['id'] for k,l in p.tags)==1 for d in selects),f
     canonical=domain+'/'+f.relative_to(site).as_posix().removesuffix('index.html')
     expected.add(canonical)
     assert [d['href'] for k,d in p.tags if d.get('rel')=='canonical']==[canonical]
@@ -203,7 +207,7 @@ for f,p in pages.items():
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js?v=2')==int(catalog and slug in ('','ble-finder')),f
     for resource in ('guide.js','guide.css'):
-        assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
+        assert p.links.count(ble_assets+resource+'?v=2')==int(slug=='ble-finder'),f
     if slug=='ble-finder':
         strings=translations[code]['ble']
         assert set(strings)==set(translations['en']['ble']),code

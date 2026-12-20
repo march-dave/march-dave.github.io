@@ -114,7 +114,7 @@ def write_privacy(lang, app):
 <title>{name} · {heading}</title>
 <link rel="canonical" href="{url(lang,route)}">{alternates}
 <link rel="icon" href="/apps/assets/icons/{slug}.webp">
-<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/apps/assets/privacy.css">
+<link rel="stylesheet" href="/apps/assets/style.css?v=22"><link rel="stylesheet" href="/apps/assets/privacy.css">
 </head><body>
 <main class="policy">
 <div class="toolbar"><a class="back" href="/apps/{PREFIX[lang]}{slug}/">{icon('back')} {name}</a>
@@ -330,7 +330,7 @@ def write(lang, app=None, topic=None):
     # should not count as a visit to BLE Finder.
     head += referral_script((topic or 'overview') if app else 'catalog', app or BLE)
     if slug == 'ble-finder':
-        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css"><script defer src="{asset}ble-finder/guide.js"></script>'
+        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=2"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
     if slug == 'magnetometer':
@@ -348,7 +348,7 @@ def write(lang, app=None, topic=None):
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug=="magnetometer" else "website"}">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{asset}style.css?v=20"><script src="{asset}site.js?v=20" defer></script>{''.join(map(js,ld))}
+<link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=22" defer></script>{''.join(map(js,ld))}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
@@ -382,8 +382,8 @@ def landing(lang, card):
 <meta property="og:title" content="{tr('homeTitle')}"><meta property="og:description" content="{tr('intro')}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="/apps/assets/style.css?v=20"><link rel="stylesheet" href="/css/home.css?v=21">
-{referral_script("home")}<script src="/apps/assets/site.js?v=21" defer></script>{js(schema)}
+<link rel="stylesheet" href="/apps/assets/style.css?v=22"><link rel="stylesheet" href="/css/home.css?v=22">
+{referral_script("home")}<script src="/apps/assets/site.js?v=22" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
@@ -402,7 +402,7 @@ def landing(lang, card):
 <div id="expertise"><h3>{tr("expertise")}</h3><p dir="ltr">AWS · Azure · Google Cloud · IBM Cloud<br>Python · Java · C# · TypeScript · Go · Rust · SQL<br>React Native · Flutter · Docker · Kubernetes<br>GitLab CI/CD · Jenkins · Terraform · Ansible</p></div></section>
 <section id="contact"><div><h2>{tr("contact")}</h2><a class="watch" dir="ltr" href="tel:+16468835297">+1 (646) 883-5297</a></div>
 <div id="contactForm"><form id="contactFormSubmit" action="https://formspree.io/f/mjkrrewo" method="POST">
-{fields}<div class="wide service-field"><label id="serviceLabel" for="service">{tr("service")}</label><select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></div>
+{fields}<div class="wide select-field"><label for="service">{tr("service")}</label><select id="service" name="service"><option value="">{tr("service")}</option>{options}</select></div>
 <label class="wide" for="message">{tr("message")} *<textarea id="message" name="message" rows="5" required></textarea></label>
 <button type="submit" class="btn primary wide" id="submitBtn">{tr("send")} {icon("right")}</button></form></div></section></main>
 <footer><div class="wrap"><strong>© TechConsult Pro</strong><a href="{catalog}">diamond-dave</a><a href="#services">{tr("services")}</a><a href="#contact">{tr("contact")}</a></div></footer>

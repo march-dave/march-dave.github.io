@@ -59,19 +59,4 @@ form .btn:hover{background:var(--blue)}
 [dir=rtl] .quick a svg{scale:-1 1}
 [dir=rtl] #expertise p{text-align:right}
 @media(max-width:720px){[dir=rtl] .art>div{transform:rotate(9deg)}}
-form :is(input,textarea):focus,.service-button:focus-visible,.service-button[aria-expanded=true]{outline:2px solid transparent;border-color:var(--blue);box-shadow:0 0 0 4px #2552d91f}
-#service[hidden]{display:none}
-.service-field{position:relative}
-.service-button{position:relative;margin-top:5px;background:white;color:var(--ink);border:1px solid #ccd3e1;border-radius:12px;padding:12px;padding-inline-end:44px;font-size:16px;font-weight:450;line-height:1.4;cursor:pointer;user-select:none;-webkit-user-select:none;transition:border-color .15s,box-shadow .15s}
-.service-button:hover{border-color:#9eb0d6}
-.service-button.empty{color:var(--muted)}
-.service-button:after{content:"";position:absolute;inset-inline-end:19px;top:50%;width:7px;height:7px;border:solid var(--muted);border-width:0 1.75px 1.75px 0;transform:translateY(-70%) rotate(45deg);transition:transform .2s}
-.service-button[aria-expanded=true]:after{border-color:var(--blue);transform:translateY(-25%) rotate(225deg)}
-.service-list{position:absolute;z-index:5;top:calc(100% + 6px);inset-inline:0;margin:0;padding:6px;list-style:none;background:white;border:1px solid var(--line);border-radius:16px;box-shadow:0 14px 35px #09163224;max-height:min(340px,62vh);overflow:auto;animation:service-in .15s ease-out}
-.service-list li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:11px;font-size:15px;font-weight:500;line-height:1.35;cursor:pointer}
-.service-list li.active{background:#edf2ff;color:var(--blue)}
-.service-list [aria-selected=true]{color:var(--blue);font-weight:680}
-.service-list [aria-selected=true]:after{content:"";flex:none;width:5px;height:10px;margin-inline-end:4px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-@keyframes service-in{from{opacity:0;transform:translateY(-4px)}}
-@media(prefers-reduced-motion:reduce){.service-list{animation:none}.service-button:after{transition:none}}
-@media(forced-colors:active){.service-list li.active{outline:2px solid Highlight}}
+form :is(input,textarea):focus{outline:2px solid transparent;border-color:var(--blue);box-shadow:0 0 0 4px #2552d91f}

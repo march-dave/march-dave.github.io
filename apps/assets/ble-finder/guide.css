@@ -27,11 +27,20 @@
 .ble-check form {
   display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; align-items: end;
 }
-.ble-check label { font-size: 15px; font-weight: 680; min-width: 0; }
-.ble-check select {
-  display: block; width: 100%; background: white; color: var(--ink); border: 1px solid #aabdd7;
-  border-radius: 10px; padding: 11px; margin-top: 7px; min-height: 48px; font: 500 16px/1.35 DM,sans-serif;
+.ble-check .select-field { font-size: 15px; font-weight: 680; min-width: 0; }
+.ble-check label { display: block; }
+.ble-check select, .ble-check .select-button {
+  display: block; width: 100%; background: white; border: 1px solid #aabdd7;
+  border-radius: 12px; padding: 11px 13px; margin-top: 7px; min-height: 48px; font: 500 16px/1.35 DM,sans-serif;
 }
+.ble-check select { color: var(--ink); }
+.ble-check .select-button { padding-inline-end: 44px; }
+.ble-check .select-button:hover { border-color: #7f98c4; }
+.ble-check .select-button:focus-visible, .ble-check .select-button[aria-expanded=true] {
+  border-color: var(--blue); box-shadow: 0 0 0 4px #2552d933;
+}
+.ble-check .select-button[aria-invalid=true] { border-color: #c62f3d; }
+.ble-check .select-button[aria-invalid=true]:is(:focus-visible,[aria-expanded=true],[aria-describedby]) { box-shadow: 0 0 0 4px #c62f3d33; }
 .ble-check select:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
 .check-actions { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; grid-column: 1/-1; }
 .check-actions button[type=reset] { color: #234cb2; min-height: 44px; font-weight: 650; }

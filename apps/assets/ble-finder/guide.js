@@ -21,7 +21,7 @@
   function sync() {
     const earbuds = ['Galaxy Buds', 'AirPods', 'earbud'].includes(device.value);
     lid.disabled = !earbuds;
-    lid.closest('label').hidden = !earbuds;
+    lid.parentElement.hidden = !earbuds;
     if (!earbuds) lid.value = '';
     result.hidden = true;
   }
@@ -49,7 +49,8 @@
   });
   // Reset fires before the native form values have changed.
   form.addEventListener('reset', () => {
-    setTimeout(() => { sync(); device.focus(); }, 0);
+    // site.js replaces each select with a combobox; the select is then hidden.
+    setTimeout(() => { sync(); (form.querySelector('[role=combobox]') || device).focus(); }, 0);
   });
   sync();
   panel.hidden = false;

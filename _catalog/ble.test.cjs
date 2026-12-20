@@ -64,8 +64,9 @@ test('only activation and middle-click trigger a website click event',()=>{
 });
 test('each decision provides one local answer, hides stale advice and ignores a hidden case',()=>{
   const handlers={}, labels={}, cased={};
+  let focused;
   const controls = Object.fromEntries(['device','power','case','near'].map(name=>['#check-'+name,{
-    value:'',closest:()=>cased,focus:()=>{}
+    value:'',parentElement:cased,focus:()=>{ focused=name; }
   }]));
   const form = {querySelector:s=>controls[s],addEventListener:(event,fn)=>{ handlers[event]=fn; }};
   const outcomes = ['off','away','closed','maybe','ready'].map(outcome=>({dataset:{outcome}}));
@@ -99,4 +100,9 @@ test('each decision provides one local answer, hides stale advice and ignores a 
   for (const field of Object.values(controls)) field.value='';
   afterReset();
   assert.ok(result.hidden && cased.hidden && controls['#check-case'].disabled);
+  assert.equal(focused,'device');
+  // Once site.js has replaced the selects, the first combobox takes the focus instead.
+  controls['[role=combobox]']={focus:()=>{ focused='combobox'; }};
+  afterReset();
+  assert.equal(focused,'combobox');
 });

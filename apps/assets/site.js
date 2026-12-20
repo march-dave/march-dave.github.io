@@ -91,41 +91,47 @@ if (languages) {
   });
 }
 
-// Contact form: list the services in the site's style instead of the system menu.
-// The hidden select keeps the submitted value and stays the no-JS fallback.
-const service=document.getElementById('service');
-if (service) {
-  const label=document.getElementById('serviceLabel');
-  const choices=[...service.options].filter(option=>option.value);
-  const placeholder=service.options[0].text;
+// Forms: list a select's choices in the site's style instead of the system menu.
+// The hidden select keeps the value and stays the fallback if this script does not run.
+function styleSelect(select) {
+  const label=select.labels[0];
+  label.id ||= select.id+'Label';
+  const choices=[...select.options].filter(option=>option.value);
+  const placeholder=select.options[0].text;
   const combo=document.createElement('div');
   const list=document.createElement('ul');
-  combo.className='service-button';
+  const error=document.createElement('p');
+  combo.className='select-button';
   combo.tabIndex=0;
-  for (const [key,value] of Object.entries({role:'combobox','aria-haspopup':'listbox','aria-expanded':'false','aria-controls':'serviceList','aria-labelledby':'serviceLabel'}))
+  for (const [key,value] of Object.entries({role:'combobox','aria-haspopup':'listbox','aria-expanded':'false','aria-controls':select.id+'List','aria-labelledby':label.id}))
     combo.setAttribute(key,value);
-  list.id='serviceList';
-  list.className='service-list';
+  if (select.required) combo.setAttribute('aria-required','true');
+  list.id=select.id+'List';
+  list.className='select-list';
   list.setAttribute('role','listbox');
-  list.setAttribute('aria-labelledby','serviceLabel');
+  list.setAttribute('aria-labelledby',label.id);
   list.hidden=true;
+  error.id=select.id+'Error';
+  error.className='select-error';
+  error.hidden=true;
   const items=choices.map((choice,i)=>{
     const item=document.createElement('li');
-    item.id='serviceOption'+i;
+    item.id=select.id+'Option'+i;
     item.setAttribute('role','option');
     item.textContent=choice.text;
     return item;
   });
   list.append(...items);
-  service.hidden=true;
-  service.tabIndex=-1;
-  service.after(combo,list);
+  select.hidden=true;
+  select.tabIndex=-1;
+  select.after(combo,list,error);
 
   let active=0, typed='', typing;
   function show() {
-    combo.textContent=service.value ? service.selectedOptions[0].text : placeholder;
-    combo.classList.toggle('empty',!service.value);
+    combo.textContent=select.value ? select.selectedOptions[0].text : placeholder;
+    combo.classList.toggle('empty',!select.value);
     items.forEach((item,i)=>item.setAttribute('aria-selected',String(choices[i].selected)));
+    if (select.value) combo.removeAttribute('aria-invalid');
   }
   function highlight(i,scroll=true) {
     active=Math.max(0,Math.min(items.length-1,i));
@@ -133,8 +139,15 @@ if (service) {
     combo.setAttribute('aria-activedescendant',items[active].id);
     if (scroll) items[active].scrollIntoView({block:'nearest'});
   }
+  function explain(message) {
+    error.textContent=message;
+    error.hidden=!message;
+    if (message) combo.setAttribute('aria-describedby',error.id);
+    else combo.removeAttribute('aria-describedby');
+  }
   function open() {
     if (!list.hidden) return;
+    explain('');
     list.hidden=false;
     combo.setAttribute('aria-expanded','true');
     highlight(Math.max(0,choices.findIndex(choice=>choice.selected)));
@@ -147,13 +160,13 @@ if (service) {
   }
   function choose(i) {
     choices[i].selected=true;
-    service.dispatchEvent(new Event('change',{bubbles:true}));
+    select.dispatchEvent(new Event('change',{bubbles:true}));
     show();
     close();
   }
 
   combo.addEventListener('click',()=>list.hidden ? open() : close());
-  combo.addEventListener('blur',close);
+  combo.addEventListener('blur',()=>{close();explain('');});
   // Touch browsers may not focus the combobox, so a tap elsewhere closes it too.
   document.addEventListener('click',e=>{
     if (!combo.contains(e.target) && !list.contains(e.target)) close();
@@ -177,11 +190,11 @@ if (service) {
     else if (e.key==='Enter' || e.key===' ') closed ? open() : choose(active);
     else if (e.key==='Escape' && !closed) close();
     else if (e.key.length===1 && !e.ctrlKey && !e.metaKey && !e.altKey) {
-      // Type the first letters of a service to jump to it.
+      // Type the first letters of a choice to jump to it.
       clearTimeout(typing);
       typing=setTimeout(()=>typed='',700);
       typed+=e.key.toLocaleLowerCase();
-      // Pressing the same letter again moves to the next service with that letter.
+      // Pressing the same letter again moves to the next choice with that letter.
       const repeated=[...typed].every(letter=>letter===typed[0]);
       const query=repeated ? typed[0] : typed;
       open();
@@ -193,10 +206,28 @@ if (service) {
     else return;
     e.preventDefault();
   });
-  service.form.addEventListener('reset',()=>setTimeout(show));
+  // The browser cannot point its own message at a hidden select. As it would,
+  // only the first unanswered field takes focus and shows the browser's wording.
+  select.addEventListener('invalid',e=>{
+    e.preventDefault();
+    combo.setAttribute('aria-invalid','true');
+    if (select.form.querySelector(':invalid')===select) {
+      close();
+      combo.focus();
+      explain(select.validationMessage);
+    }
+  });
+  // Another field's answer, or a reset, can change this select without an event of its own.
+  select.form.addEventListener('change',()=>setTimeout(show));
+  select.form.addEventListener('reset',()=>setTimeout(()=>{
+    combo.removeAttribute('aria-invalid');
+    explain('');
+    show();
+  }));
   window.addEventListener('pageshow',show);
   show();
 }
+document.querySelectorAll('.select-field select').forEach(styleSelect);
 
 // Always retain native names as a no-JS fallback.
 if (typeof Intl.DisplayNames === 'function' && document.querySelector('[data-language]')) {

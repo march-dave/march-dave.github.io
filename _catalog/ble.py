@@ -29,8 +29,8 @@ def check(locale):
             return value if value in ('Galaxy Buds', 'AirPods') else b[value]
         labels = ''.join(f'<option value="{value}">{e(label(value))}</option>' for value in options)
         hidden = ' hidden' if key == 'case' else ''
-        return (f'<label{hidden}><span>{e(b[key])}</span><select id="check-{key}" required>'
-                f'<option disabled selected value="">—</option>{labels}</select></label>')
+        return (f'<div class="select-field"{hidden}><label for="check-{key}">{e(b[key])}</label><select id="check-{key}" required>'
+                f'<option disabled selected value="">—</option>{labels}</select></div>')
 
     choices = ('yes', 'no', 'unsure')
     questions = (field('device', ('Galaxy Buds','AirPods','earbud','watch','other')) +
