@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 import ble
 import magnetometer
+import skreela
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent
@@ -76,7 +77,7 @@ def url(lang, slug):
     return origin+'/'+path(lang,slug).removesuffix('index.html')
 def play(app, lang, topic=None):
     tags = dict(utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug'])
-    if app['slug']=='magnetometer':
+    if app['slug'] in ('magnetometer','skreela'):
         tags['utm_content'] = 'web-'+(topic or 'overview')
         tags['referrer'] = urlencode(tags)
     return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),**tags))
@@ -138,9 +139,9 @@ def write(lang, app=None, topic=None):
     home=link()
     guide=link('ble-finder')
     guide_title, guide_anchor, help_anchor = tr('guide'), 'guide', 'faq'
-    if slug=='magnetometer':
+    if slug in ('magnetometer','skreela'):
         guide = link(slug)
-        guide_title, guide_anchor, help_anchor = 'Magnetometer', 'main', 'topics'
+        guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'topics'
     def appicon(a):
         return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
     def store(a,secondary=False):
@@ -233,7 +234,7 @@ def write(lang, app=None, topic=None):
         description=app['summary'][lang]
         if slug=='ble-finder':
             title=tr("bleTitle")
-            description=tr("bleDesc")
+            description=overview_description=tr("bleDesc")
             images = [ble.shot(code, n) for n in ('01','02','04')]
             if topic:
                 images = [ble.shot(code, ble.GUIDES[topic][1])]
@@ -251,9 +252,18 @@ def write(lang, app=None, topic=None):
 <a class="watch" href="{e(listing['url'])}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
 <img src="{asset}badges/mangomarket.svg" width="200" height="52" alt="{e(listing['label'])}"></a>
 <p id="mangomarket-note"><small>{e(listing['notice'])}</small></p></aside>"""
+        elif slug=='skreela':
+            product = skreela.read(code)
+            copy = product['guides'][topic] if topic else product
+            title = copy['title']+' | Skreela'
+            description = copy['lead']
+            overview_description = product['lead']
+            images = skreela.screens(topic)
+            body = skreela.render(product,topic,guide,images,appicon(app),store(app),app_languages(app),zoom,icon,tr)
         elif slug=='magnetometer':
             m = locale['magnetometer']
             title, description = 'Magnetometer | '+m['headline'], m['intro']
+            overview_description = m['intro']
             if topic=='sensor-check':
                 screen_code = code.lower() if code in app['languages'] else 'en'
                 images.append(f'magnetometer/{screen_code}-sensor.webp')
@@ -314,7 +324,7 @@ def write(lang, app=None, topic=None):
         base=url(0,'')+'assets/' if origin else asset
         ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
         if topic:
-            ld[0]['description']=tr("bleDesc") if slug=='ble-finder' else locale['magnetometer']['intro']
+            ld[0]['description'] = overview_description
             ld.append({'@context':'https://schema.org','@type':'Article','headline':copy['title'],
                        'description':description, 'inLanguage':code, 'url':url(lang,route),
                        'about':{'@type':'MobileApplication','name':app['title'],'operatingSystem':'Android'},
@@ -333,8 +343,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=2"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
-    if slug == 'magnetometer':
-        head += f'<link rel="stylesheet" href="{asset}magnetometer/guide.css"><script src="{asset}magnetometer/guide.js" defer></script>'
+    if slug in ('magnetometer','skreela'):
+        head += f'<link rel="stylesheet" href="{asset}{slug}/guide.css"><script src="{asset}{slug}/guide.js" defer></script>'
         if topic:
             ld[1]['author'] = ld[0]['author']
     if app and 'press' in app:
@@ -346,7 +356,7 @@ def write(lang, app=None, topic=None):
     root.write_text(f"""<!doctype html>
 <html {language_attributes(code)}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
-<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug=="magnetometer" else "website"}">
+<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug in ("magnetometer", "skreela") else "website"}">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=22" defer></script>{''.join(map(js,ld))}
 {ANALYTICS}</head>
@@ -415,7 +425,7 @@ def write_sitemap(filename, urls):
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + items + '</urlset>\n', encoding='utf8')
 
-topics = {'ble-finder':ble.GUIDES, 'magnetometer':magnetometer.GUIDES}
+topics = {'ble-finder':ble.GUIDES, 'magnetometer':magnetometer.GUIDES, 'skreela':skreela.GUIDES}
 locations = [DOMAIN+'/sumfall/']
 for lang in LANGS:
     write(lang)

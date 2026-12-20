@@ -1,0 +1,60 @@
+{
+  "title": "Android’de tek elle ekran görüntüsü alın",
+  "lead": "Skreela ile yüzen düğmeyi kullanın, telefonu sallayın veya zamanlayıcıyı ayarlayın. Görüntüyü kırpabilir, adları mozaikle kapatabilir ve ekran kaydını duraklatabilirsiniz.",
+  "note": "Android her yeni oturumda izin ister. Bazı uygulamalar ekran görüntüsü alınmasını engeller. Görüntüler ve videolar cihazınıza kaydedilir.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Güç tuşu olmadan nasıl ekran görüntüsü alırım?",
+      "lead": "Yüzen düğmeyi açmadan başka bir uygulamanın ekranını zamanlayıcıyla yakalayın.",
+      "steps": [
+        "Kaydetmek istediğiniz ekranı açıp Skreela’ya dönün.",
+        "3 veya 5 saniyeyi seçin. Zamanlayıcılı ekran görüntüsü seçeneğine dokunun ve izin verin.",
+        "Süre dolmadan hedef ekrana geçin. Düzenleyicide resmi kırpıp kopyasını kaydedebilirsiniz."
+      ],
+      "alt": "Ekran görüntüsü zamanlayıcısı"
+    },
+    "shake-to-screenshot": {
+      "title": "Telefonu sallayarak nasıl ekran görüntüsü alırım?",
+      "lead": "Dokununca kapanan menüleri ekrana dokunmadan kaydedin.",
+      "steps": [
+        "Skreela’da Sallayarak yakala seçeneğini açın.",
+        "Menüyü açın. Telefonu sıkıca tutup kısa bir süre sallayın ve istenirse izin verin.",
+        "Galeriyi kontrol edin. Yanlışlıkla çekim olursa ayarlarda Gelişmiş kontroller seçeneğini açıp hassasiyeti azaltın."
+      ],
+      "tip": "Hareket sensörü gerekir. İşiniz bittiğinde bu özelliği kapatın.",
+      "alt": "Sallayarak yakalama seçeneği"
+    },
+    "blur-screenshot": {
+      "title": "Paylaşmadan önce bir adı nasıl gizlerim?",
+      "lead": "Kenardaki bilgileri kırpın ve ortadaki adı mozaikle kapatın.",
+      "steps": [
+        "Ekran görüntüsünü Skreela galerisinde açıp gereksiz alanları kırpın.",
+        "Mozaik aracını seçin ve adın tamamını kaplayacak bir dikdörtgen çizin. İsterseniz ok ekleyin.",
+        "Kopyayı kaydedin, büyütüp kontrol edin ve düzenlenen görüntüyü paylaşın."
+      ],
+      "tip": "Orijinal görüntü cihazda kalır. Mozaik uygulansa da yazılar okunabilir. Hassas bilgileri tamamen kırpın veya resmi paylaşmayın.",
+      "alt": "Mozaikle kapatılan ad ve kalkış saatini gösteren ok"
+    },
+    "one-handed-screenshot": {
+      "title": "Yüzen düğmeyi tek elle nasıl kullanırım?",
+      "lead": "Başparmağınızın erişebileceği bir noktadan uygulamadan çıkmadan art arda çekim yapın.",
+      "steps": [
+        "Yüzen düğmeyi açın ve Skreela’nın diğer uygulamaların üzerinde gösterilmesine izin verin.",
+        "İstediğiniz ekranı açıp düğmeyi kenara sürükleyin. Menü için yer bırakın.",
+        "Düğmeye, ardından kamera simgesine dokunun. Çekim sırasında düğme gizlenir."
+      ],
+      "alt": "Örnek bilet üzerinde yüzen kamera menüsü"
+    },
+    "pause-screen-recording": {
+      "title": "Android’de ekran kaydını nasıl duraklatıp sürdürürüm?",
+      "lead": "Beklediğiniz süreyi atlayıp aynı videoda kayda devam edin.",
+      "steps": [
+        "Sesiniz için mikrofonu açın. Zamanlayıcılı kayıt seçeneğine dokunup izin verin.",
+        "Bildirimde veya Skreela’da Duraklat seçeneğine dokunun. Hazır olunca Devam et seçeneğini kullanın.",
+        "Kaydı durdurun ve videoyu galeride izleyin."
+      ],
+      "alt": "Ekran kaydını duraklatma ve sürdürme kontrolleri"
+    }
+  },
+  "caption": "İngilizce ekran örnekleri"
+}

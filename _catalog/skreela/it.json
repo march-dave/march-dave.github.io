@@ -1,0 +1,60 @@
+{
+  "title": "Screenshot con una mano su Android",
+  "lead": "Usa il pulsante mobile di Skreela, scuoti il telefono o imposta il timer. Puoi ritagliare le immagini, coprire i nomi e mettere in pausa la registrazione dello schermo.",
+  "note": "Android chiede il consenso a ogni nuova sessione. Alcune app impediscono le catture. Le immagini e i video restano sul dispositivo.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Come fare uno screenshot senza il tasto di accensione?",
+      "lead": "Il timer permette di catturare lo schermo di un’altra app senza il pulsante mobile.",
+      "steps": [
+        "Apri la schermata che vuoi salvare e torna in Skreela.",
+        "Scegli 3 o 5 secondi e tocca Screenshot con timer. Concedi il permesso richiesto da Android.",
+        "Torna alla schermata prima della fine del conto alla rovescia. Puoi ritagliare l’immagine e salvare una copia."
+      ],
+      "alt": "Timer per lo screenshot"
+    },
+    "shake-to-screenshot": {
+      "title": "Come fare uno screenshot scuotendo il telefono?",
+      "lead": "Cattura un menu che si chiuderebbe toccando lo schermo.",
+      "steps": [
+        "Attiva Scuoti per acquisire in Skreela.",
+        "Apri il menu, tieni il telefono ben saldo e scuotilo brevemente. Autorizza la cattura se richiesto.",
+        "Controlla la Galleria. Se scatti per errore, attiva Controlli avanzati nelle impostazioni e diminuisci la sensibilità."
+      ],
+      "tip": "Serve un sensore di movimento. Disattiva il gesto al termine.",
+      "alt": "Acquisizione scuotendo il telefono"
+    },
+    "blur-screenshot": {
+      "title": "Come nascondere un nome prima di condividere uno screenshot?",
+      "lead": "Ritaglia i bordi e applica un mosaico al nome al centro dell’immagine.",
+      "steps": [
+        "Apri lo screenshot nella Galleria di Skreela e ritaglia le parti superflue.",
+        "Scegli Mosaico e trascina il dito per coprire tutto il nome. Puoi aggiungere una freccia.",
+        "Salva la copia e ingrandiscila per controllarla prima di condividerla."
+      ],
+      "tip": "L’originale rimane sul dispositivo. I dati potrebbero restare leggibili. Elimina le informazioni sensibili con il ritaglio o evita la condivisione.",
+      "alt": "Nome a mosaico e freccia verso l’ora di partenza"
+    },
+    "one-handed-screenshot": {
+      "title": "Come usare il pulsante mobile con una mano?",
+      "lead": "Metti la fotocamera a portata di pollice per fare più screenshot senza uscire dall’app.",
+      "steps": [
+        "Attiva il pulsante mobile e consenti a Skreela di apparire sopra le altre app.",
+        "Apri la schermata e trascina il pulsante vicino al bordo. Lascia spazio per il menu.",
+        "Tocca il pulsante e poi la fotocamera. Il pulsante scompare durante lo scatto."
+      ],
+      "alt": "Menu mobile su un biglietto di esempio"
+    },
+    "pause-screen-recording": {
+      "title": "Come mettere in pausa la registrazione dello schermo?",
+      "lead": "Salta le attese e continua a registrare nello stesso video.",
+      "steps": [
+        "Per commentare, attiva il microfono. Scegli Registrazione con timer e concedi il permesso.",
+        "Nella notifica o in Skreela tocca Pausa e poi Riprendi quando vuoi continuare.",
+        "Interrompi la registrazione e guarda il video nella Galleria."
+      ],
+      "alt": "Comandi per mettere in pausa e riprendere la registrazione"
+    }
+  },
+  "caption": "Esempi in inglese"
+}

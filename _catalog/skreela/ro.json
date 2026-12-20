@@ -1,0 +1,60 @@
+{
+  "title": "Capturi de ecran cu o singură mână pe Android",
+  "lead": "Folosește butonul plutitor din Skreela, scutură telefonul sau pornește temporizatorul. Poți decupa imaginea, pixeliza un nume și pune înregistrarea pe pauză.",
+  "note": "Android îți cere permisiunea la fiecare sesiune nouă. Unele aplicații blochează capturile. Imaginile și clipurile sunt salvate pe dispozitiv.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Cum fac o captură fără butonul de pornire?",
+      "lead": "Cu temporizatorul poți captura altă aplicație fără butonul plutitor.",
+      "steps": [
+        "Deschide ecranul dorit și revino în Skreela.",
+        "Alege 3 sau 5 secunde, pornește captura cu temporizator și acordă permisiunea solicitată.",
+        "Revino la ecranul dorit înainte de finalul numărătorii. În editor poți decupa imaginea și salva o copie."
+      ],
+      "alt": "Temporizator pentru captură"
+    },
+    "shake-to-screenshot": {
+      "title": "Cum fac o captură scuturând telefonul?",
+      "lead": "Păstrează deschis un meniu care dispare la atingere.",
+      "steps": [
+        "Activează captura prin scuturare în Skreela.",
+        "Deschide meniul. Ține bine telefonul, scutură-l scurt și permite captura dacă ți se cere.",
+        "Verifică galeria. Dacă apar capturi accidentale, activează comenzile avansate din setări și redu sensibilitatea."
+      ],
+      "tip": "Este necesar un senzor de mișcare. Dezactivează gestul la final.",
+      "alt": "Captură prin scuturare"
+    },
+    "blur-screenshot": {
+      "title": "Cum ascund un nume înainte să trimit o captură?",
+      "lead": "Decupează marginile și aplică un mozaic peste numele din mijloc.",
+      "steps": [
+        "Deschide captura în galeria Skreela și elimină zonele inutile prin decupare.",
+        "Alege instrumentul de estompare și trasează un dreptunghi peste tot numele. Poți adăuga o săgeată.",
+        "Salvează copia, mărește-o pentru verificare și trimite imaginea editată."
+      ],
+      "tip": "Originalul rămâne pe telefon. Textul pixelizat poate fi lizibil. Elimină datele sensibile prin decupare sau evită trimiterea imaginii.",
+      "alt": "Numele pixelizat și săgeata spre ora de plecare"
+    },
+    "one-handed-screenshot": {
+      "title": "Cum folosesc butonul plutitor cu o singură mână?",
+      "lead": "Pune butonul la îndemâna degetului mare ca să faci capturi fără să ieși din aplicație.",
+      "steps": [
+        "Activează butonul plutitor și permite afișarea Skreela peste alte aplicații.",
+        "Deschide ecranul și trage butonul spre margine. Lasă loc pentru meniu.",
+        "Atinge butonul și apoi pictograma camerei. Butonul dispare în timpul capturii."
+      ],
+      "alt": "Meniu plutitor peste un bilet demonstrativ"
+    },
+    "pause-screen-recording": {
+      "title": "Cum întrerup și reiau înregistrarea ecranului?",
+      "lead": "Sari peste pauzele de așteptare și continuă în același clip.",
+      "steps": [
+        "Activează microfonul pentru comentarii. Pornește înregistrarea cu temporizator și permite captura.",
+        "Apasă pe pauză în notificare sau în Skreela. Alege reluarea când ești gata.",
+        "Oprește înregistrarea și verifică rezultatul în galerie."
+      ],
+      "alt": "Comenzi de pauză și reluare a înregistrării"
+    }
+  },
+  "caption": "Exemple în engleză"
+}

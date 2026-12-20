@@ -5,6 +5,7 @@ import json
 import re
 import ble
 import magnetometer
+import skreela
 from html import escape
 from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as xml
@@ -87,7 +88,7 @@ for f in [*site.glob('index.html'),*site.glob('*/index.html'),*(site/'apps').glo
     doc=Audit()
     doc.feed(text)
     pages[f]=doc
-assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES)+len(magnetometer.GUIDES))+sum(map(len,policies.values())),len(pages)
+assert len(pages)==len(languages)*(len(apps)+2+len(ble.GUIDES)+len(magnetometer.GUIDES)+len(skreela.GUIDES))+sum(map(len,policies.values())),len(pages)
 expected={domain+'/sumfall/'}
 for f,p in pages.items():
     parts=list(f.relative_to(site).parts[:-1])
@@ -163,7 +164,31 @@ for f,p in pages.items():
         assert any(link.startswith('mailto:') for link in p.links),f
         continue
     assert len(parts)<=2 and (not topic or (slug=='ble-finder' and topic in ble.GUIDES)
-                              or (slug=='magnetometer' and topic in magnetometer.GUIDES)),f
+                              or (slug=='magnetometer' and topic in magnetometer.GUIDES)
+                              or (slug=='skreela' and topic in skreela.GUIDES)),f
+    for resource in ('guide.js','guide.css'):
+        assert p.links.count('/apps/assets/skreela/'+resource)==int(slug=='skreela'),f
+    if slug=='skreela':
+        text=f.read_text()
+        data=skreela.read(code)
+        copy=data['guides'][topic] if topic else data
+        links=[d['data-skreela-topic'] for k,d in p.tags if 'data-skreela-topic' in d]
+        assert set(links)==set(skreela.GUIDES)-{topic} and len(links)==len(set(links)),f
+        assert set(data['guides'])==set(skreela.GUIDES) and 'topics' in p.ids,f
+        assert p.ld[0]['description']==data['lead'] and escape(data['caption']) in text,f
+        assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+i for i in skreela.screens(topic)],f
+        assert all(guide['alt'].strip() for guide in data['guides'].values()),f
+        assert all(urlsplit(i).path in p.links for i in p.ld[0]['screenshot']),f
+        assert '<h1>'+escape(copy['title'])+'</h1>' in text,f
+        assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[copy['lead']],f
+        if topic:
+            app,article,crumbs=p.ld
+            assert article['@type']=='Article' and article['url']==canonical and article['inLanguage']==code,f
+            assert article['headline']==copy['title'] and article['description']==copy['lead'],f
+            assert article['image']==app['screenshot'][0] and article['author']==app['author'],f
+            assert crumbs['@type']=='BreadcrumbList' and crumbs['itemListElement'][-1]['item']==canonical,f
+            assert len(copy['steps'])>=3 and all(s.strip() and escape(s) in text for s in copy['steps']),f
+            assert code=='en' or copy['title']!=skreela.read('en')['guides'][topic]['title'],f
     for resource in ('guide.js','guide.css'):
         assert p.links.count('/apps/assets/magnetometer/'+resource)==int(slug=='magnetometer'),f
     if slug=='magnetometer':
@@ -297,7 +322,7 @@ for f,p in pages.items():
     assert len(play)==1
     a=apps.get(slug,apps['ble-finder'])
     params=dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']])
-    if slug=='magnetometer':
+    if slug in ('magnetometer','skreela'):
         params['utm_content']=['web-'+(topic or 'overview')]
         ref=play[0].pop('referrer')
         assert len(ref)==1 and parse_qs(ref[0])=={k:v for k,v in params.items() if k.startswith('utm_')},f
@@ -308,7 +333,7 @@ for f,p in pages.items():
         if slug in policies:
             assert 'https://sites.google.com/view/diamond-dave/home' not in p.links,f
             assert ('(English)' in f.read_text())==(code not in policies[slug]),f
-        if slug not in ('ble-finder','magnetometer'):
+        if slug not in ('ble-finder','magnetometer','skreela'):
             copy=translations[code]['apps'][slug]
             assert p.ld[0]['description']==copy['summary'] and copy['how']
             assert len(p.ld[0]['screenshot'])==a['count']

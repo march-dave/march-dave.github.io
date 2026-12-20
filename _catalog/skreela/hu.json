@@ -1,0 +1,60 @@
+{
+  "title": "Képernyőkép egy kézzel Androidon",
+  "lead": "Használd a Skreela lebegő gombját, rázd meg a telefont vagy állíts be időzítőt. Körbevághatod a képet, kitakarhatod a neveket és szüneteltetheted a felvételt.",
+  "note": "Az Android minden új munkamenet elején engedélyt kér. Egyes alkalmazások letiltják a rögzítést. A képek és videók a készüléken maradnak.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Hogyan készíthetek képernyőképet a bekapcsológomb nélkül?",
+      "lead": "Az időzítővel lebegő gomb nélkül is lefotózhatod egy másik alkalmazás képernyőjét.",
+      "steps": [
+        "Nyisd meg a kívánt képernyőt, majd térj vissza a Skreelába.",
+        "Válassz 3 vagy 5 másodpercet, indíts időzített képernyőképet és engedélyezd a rögzítést.",
+        "A visszaszámlálás végéig válts a kívánt képernyőre. A szerkesztőben körbevághatod a képet és másolatot menthetsz."
+      ],
+      "alt": "Időzített képernyőkép"
+    },
+    "shake-to-screenshot": {
+      "title": "Hogyan készíthetek képernyőképet rázással?",
+      "lead": "Így megörökíthetsz egy érintésre eltűnő menüt.",
+      "steps": [
+        "Kapcsold be a rázással történő rögzítést.",
+        "Nyisd meg a menüt. Fogd erősen a telefont, röviden rázd meg, és ha szükséges, adj engedélyt.",
+        "Nézd meg a galériát. Véletlen felvételek esetén a beállításokban kapcsold be a speciális vezérlőket és csökkentsd az érzékenységet."
+      ],
+      "tip": "A funkcióhoz mozgásérzékelő kell. Használat után kapcsold ki.",
+      "alt": "Képernyőkép rázással"
+    },
+    "blur-screenshot": {
+      "title": "Hogyan rejthetek el egy nevet megosztás előtt?",
+      "lead": "Vágd le a széleket, és mozaikozd ki a kép közepén lévő nevet.",
+      "steps": [
+        "Nyisd meg a képernyőképet a Skreela galériájában, és vágd le a felesleges részeket.",
+        "Válaszd az elmosást, és húzz téglalapot a teljes név köré. Nyilat is rajzolhatsz.",
+        "Ments másolatot, ellenőrizd nagyítva, majd a szerkesztett képet oszd meg."
+      ],
+      "tip": "Az eredeti kép megmarad. A mozaikos szöveg is olvasható lehet. Vágd le teljesen az érzékeny adatokat, vagy ne oszd meg a képet.",
+      "alt": "Kimozaikozott név és az indulási időre mutató nyíl"
+    },
+    "one-handed-screenshot": {
+      "title": "Hogyan használhatom egy kézzel a lebegő gombot?",
+      "lead": "Tedd a gombot a hüvelykujjad közelébe, hogy az alkalmazásban maradva több képet készíthess.",
+      "steps": [
+        "Kapcsold be a lebegő gombot, és engedélyezd a megjelenítést más alkalmazások felett.",
+        "Húzd a gombot a képernyő széléhez. Hagyj helyet a menünek.",
+        "Koppints a gombra, majd a kamera ikonjára. A gomb a felvétel idejére eltűnik."
+      ],
+      "alt": "Lebegő kameramenü egy menetjegy mintáján"
+    },
+    "pause-screen-recording": {
+      "title": "Hogyan szüneteltethetem és folytathatom a képernyőfelvételt?",
+      "lead": "Hagyd ki a várakozást, és folytasd a felvételt ugyanabban a videóban.",
+      "steps": [
+        "Ha beszélni is szeretnél, kapcsold be a mikrofont. Indíts időzített felvételt, és adj engedélyt.",
+        "Az értesítésben vagy a Skreelában szüneteltesd a felvételt, majd folytasd, amikor készen állsz.",
+        "Állítsd le a felvételt, és nézd vissza a galériában."
+      ],
+      "alt": "A felvétel szüneteltetése és folytatása"
+    }
+  },
+  "caption": "Angol nyelvű példák"
+}

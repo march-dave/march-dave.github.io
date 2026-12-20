@@ -1,0 +1,60 @@
+{
+  "title": "Des captures d’écran d’une seule main sur Android",
+  "lead": "Utilisez le bouton flottant de Skreela, secouez le téléphone ou lancez un compte à rebours. Recadrez la capture, floutez un nom ou suspendez un enregistrement vidéo.",
+  "note": "Android demande votre accord à chaque nouvelle session. Certaines applications bloquent la capture. Les images et vidéos sont enregistrées sur votre appareil.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Comment faire une capture sans le bouton marche/arrêt ?",
+      "lead": "La capture différée permet de photographier l’écran d’une autre application sans bouton flottant.",
+      "steps": [
+        "Ouvrez la page à conserver, puis revenez dans Skreela.",
+        "Choisissez 3 ou 5 secondes, touchez Capture différée et accordez l’autorisation demandée par Android.",
+        "Revenez sur la page avant la fin du décompte. Recadrez l’image dans l’éditeur et enregistrez une copie si besoin."
+      ],
+      "alt": "Options de capture différée"
+    },
+    "shake-to-screenshot": {
+      "title": "Comment faire une capture en secouant le téléphone ?",
+      "lead": "Gardez un menu ouvert sans toucher l’écran.",
+      "steps": [
+        "Activez Secouer pour capturer dans Skreela.",
+        "Ouvrez le menu. Tenez fermement le téléphone, secouez-le brièvement et autorisez la capture si nécessaire.",
+        "Vérifiez la Galerie. Si la capture se déclenche trop souvent, ouvrez les paramètres, activez Réglages avancés et réduisez la sensibilité."
+      ],
+      "tip": "Le téléphone doit disposer d’un capteur de mouvement. Désactivez le geste après utilisation.",
+      "alt": "Capture par secousse"
+    },
+    "blur-screenshot": {
+      "title": "Comment masquer un nom avant de partager une capture ?",
+      "lead": "Recadrez les bords et appliquez une mosaïque aux renseignements situés au centre.",
+      "steps": [
+        "Dans la Galerie de Skreela, ouvrez la capture et recadrez-la.",
+        "Sélectionnez Flou et tracez un rectangle autour du nom entier. Vous pouvez ajouter une flèche.",
+        "Enregistrez la copie, agrandissez-la pour la vérifier et partagez la version modifiée."
+      ],
+      "tip": "L’original reste sur le téléphone. Certains éléments peuvent rester lisibles. Retirez les données sensibles par recadrage ou renoncez à partager l’image.",
+      "alt": "Nom masqué par une mosaïque et flèche vers l’heure du départ"
+    },
+    "one-handed-screenshot": {
+      "title": "Comment utiliser le bouton flottant d’une seule main ?",
+      "lead": "Placez la bulle à portée du pouce pour faire plusieurs captures sans quitter l’application.",
+      "steps": [
+        "Activez le bouton flottant et autorisez Skreela à s’afficher par-dessus les autres applications.",
+        "Ouvrez l’écran voulu et faites glisser la bulle près du bord. Laissez de la place pour le menu.",
+        "Touchez la bulle puis l’icône de l’appareil photo. La bulle disparaît pendant la capture."
+      ],
+      "alt": "Menu flottant sur un exemple de billet"
+    },
+    "pause-screen-recording": {
+      "title": "Comment mettre un enregistrement d’écran en pause ?",
+      "lead": "Passez les temps d’attente et reprenez dans la même vidéo.",
+      "steps": [
+        "Pour ajouter votre voix, activez le micro. Touchez Enregistrement différé et autorisez la capture.",
+        "Dans la notification ou dans Skreela, touchez Pause, puis Reprendre au moment voulu.",
+        "Arrêtez l’enregistrement et visionnez la vidéo dans la Galerie."
+      ],
+      "alt": "Commandes pour suspendre et reprendre la vidéo"
+    }
+  },
+  "caption": "Exemples en anglais"
+}

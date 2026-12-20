@@ -1,0 +1,60 @@
+{
+  "title": "Ambil tangkapan layar Android dengan satu tangan",
+  "lead": "Gunakan tombol melayang atau timer Skreela, atau goyangkan ponsel. Anda bisa memotong gambar, memburamkan nama, dan menjeda rekaman layar.",
+  "note": "Android meminta izin setiap kali Anda memulai sesi baru. Beberapa aplikasi memblokir tangkapan layar. Gambar dan video tersimpan di perangkat Anda.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Bagaimana cara mengambil tangkapan layar tanpa tombol daya?",
+      "lead": "Gunakan timer untuk menangkap layar aplikasi lain tanpa tombol melayang.",
+      "steps": [
+        "Buka layar yang diinginkan, lalu kembali ke Skreela.",
+        "Pilih 3 atau 5 detik. Ketuk Tangkapan layar dengan timer dan izinkan perekaman layar.",
+        "Kembali ke layar tujuan sebelum waktu habis. Di editor, Anda bisa memotong gambar dan menyimpan salinan."
+      ],
+      "alt": "Timer tangkapan layar"
+    },
+    "shake-to-screenshot": {
+      "title": "Bagaimana cara mengambil tangkapan layar dengan menggoyangkan ponsel?",
+      "lead": "Simpan menu yang akan hilang jika layar disentuh.",
+      "steps": [
+        "Aktifkan Goyang untuk menangkap di Skreela.",
+        "Buka menu, genggam ponsel dengan erat dan goyangkan sebentar. Berikan izin jika diminta.",
+        "Periksa Galeri. Jika sering terpicu tanpa sengaja, aktifkan Kontrol lanjutan di pengaturan lalu turunkan sensitivitas."
+      ],
+      "tip": "Fitur ini memerlukan sensor gerak. Matikan setelah selesai.",
+      "alt": "Opsi tangkapan dengan goyangan"
+    },
+    "blur-screenshot": {
+      "title": "Bagaimana cara menyamarkan nama sebelum membagikan tangkapan layar?",
+      "lead": "Pangkas tepi gambar dan tutupi nama di bagian tengah dengan mosaik.",
+      "steps": [
+        "Buka tangkapan layar dari Galeri Skreela dan potong bagian yang tidak diperlukan.",
+        "Pilih Buram dan seret jari agar seluruh nama tertutup. Tambahkan panah jika perlu.",
+        "Simpan salinan dan perbesar untuk memeriksanya sebelum membagikan gambar yang telah diedit."
+      ],
+      "tip": "Gambar asli tetap tersimpan. Teks yang diburamkan mungkin masih terbaca. Potong sepenuhnya bagian sensitif atau jangan bagikan gambar.",
+      "alt": "Nama diburamkan dan panah menunjuk waktu keberangkatan"
+    },
+    "one-handed-screenshot": {
+      "title": "Bagaimana cara memakai tombol melayang dengan satu tangan?",
+      "lead": "Letakkan kamera dekat ibu jari untuk menangkap beberapa layar tanpa beralih aplikasi.",
+      "steps": [
+        "Aktifkan tombol melayang dan izinkan Skreela tampil di atas aplikasi lain.",
+        "Buka layar dan geser tombol ke dekat tepi. Sisakan tempat untuk menu.",
+        "Ketuk tombol lalu ikon kamera. Tombol menghilang saat layar diambil."
+      ],
+      "alt": "Menu kamera melayang di atas contoh tiket"
+    },
+    "pause-screen-recording": {
+      "title": "Bagaimana cara menjeda dan melanjutkan rekaman layar?",
+      "lead": "Lewati waktu tunggu dan teruskan rekaman dalam video yang sama.",
+      "steps": [
+        "Aktifkan mikrofon jika ingin menambahkan suara. Pilih Rekaman dengan timer dan berikan izin.",
+        "Ketuk Jeda di notifikasi atau di Skreela, lalu pilih Lanjutkan saat siap.",
+        "Hentikan rekaman dan putar video di Galeri."
+      ],
+      "alt": "Kontrol untuk menjeda dan melanjutkan rekaman"
+    }
+  },
+  "caption": "Contoh layar berbahasa Inggris"
+}

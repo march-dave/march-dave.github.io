@@ -1,0 +1,60 @@
+{
+  "title": "Tire prints com uma mão no Android",
+  "lead": "Use o botão flutuante, agite o celular ou ative o temporizador do Skreela. Recorte a captura, desfoque um nome ou pause a gravação da tela.",
+  "note": "O Android solicita permissão a cada nova sessão. Alguns apps bloqueiam capturas. As imagens e os vídeos ficam no seu aparelho.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Como tirar um print sem o botão de ligar?",
+      "lead": "Use o temporizador para capturar outro app sem ativar o botão flutuante.",
+      "steps": [
+        "Abra a tela desejada e volte ao Skreela.",
+        "Escolha 3 ou 5 segundos, toque em Captura com temporizador e autorize a captura.",
+        "Volte à tela antes do fim da contagem. No editor, recorte a imagem e salve uma cópia se quiser."
+      ],
+      "alt": "Temporizador de captura"
+    },
+    "shake-to-screenshot": {
+      "title": "Como tirar um print agitando o celular?",
+      "lead": "Capture um menu que desapareceria ao tocar na tela.",
+      "steps": [
+        "Ative Agitar para capturar.",
+        "Abra o menu, segure bem o celular e agite de leve. Autorize a captura se necessário.",
+        "Confira o resultado na Galeria. Se ocorrerem capturas acidentais, abra as configurações, ative Controles avançados e diminua a sensibilidade."
+      ],
+      "tip": "O recurso precisa de um sensor de movimento. Desative o gesto quando terminar.",
+      "alt": "Opção de captura ao agitar"
+    },
+    "blur-screenshot": {
+      "title": "Como ocultar um nome antes de compartilhar o print?",
+      "lead": "Recorte as bordas e use um mosaico no nome que estiver no meio da imagem.",
+      "steps": [
+        "Abra a captura na Galeria do Skreela. Recorte as partes que não quiser enviar.",
+        "Selecione Desfoque e arraste o dedo até cobrir o nome inteiro. Adicione uma seta para indicar o que importa.",
+        "Salve a cópia e amplie a imagem para conferir antes de compartilhar."
+      ],
+      "tip": "O original continua no celular. O mosaico pode deixar detalhes visíveis. Recorte os dados sigilosos por completo ou evite compartilhar a imagem.",
+      "alt": "Nome com mosaico e seta no horário de partida"
+    },
+    "one-handed-screenshot": {
+      "title": "Como usar o botão flutuante com uma mão?",
+      "lead": "Deixe a câmera ao alcance do polegar e tire vários prints sem sair do app.",
+      "steps": [
+        "Ative o botão flutuante e permita que o Skreela apareça sobre outros apps.",
+        "Abra a tela e arraste a bolha para perto da borda. Reserve espaço para o menu.",
+        "Toque na bolha e depois na câmera. O botão se esconde durante a captura."
+      ],
+      "alt": "Menu flutuante sobre uma passagem de exemplo"
+    },
+    "pause-screen-recording": {
+      "title": "Como pausar e retomar a gravação de tela?",
+      "lead": "Pule a espera e continue a gravação no mesmo vídeo.",
+      "steps": [
+        "Ative o microfone se quiser narrar. Toque em Gravação com temporizador e autorize a captura.",
+        "Na notificação ou no Skreela, toque em Pausar e depois em Retomar.",
+        "Pare a gravação e veja o vídeo na Galeria."
+      ],
+      "alt": "Controles para pausar e retomar a gravação"
+    }
+  },
+  "caption": "Exemplos em inglês"
+}

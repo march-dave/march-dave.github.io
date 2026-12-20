@@ -1,0 +1,60 @@
+{
+  "title": "Capturas de pantalla con una mano en Android",
+  "lead": "Haz capturas con el botón flotante de Skreela, al agitar el móvil o con un temporizador. Recorta la imagen, pixela un nombre o pausa la grabación de pantalla.",
+  "note": "Android pide permiso al iniciar cada sesión. Algunas aplicaciones bloquean las capturas. Las imágenes y los vídeos se guardan en tu dispositivo.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "¿Cómo hago una captura sin el botón de encendido?",
+      "lead": "El temporizador permite capturar otra aplicación sin activar el botón flotante.",
+      "steps": [
+        "Abre la pantalla que quieras guardar y vuelve a Skreela.",
+        "Elige 3 o 5 segundos y pulsa Captura con temporizador. Acepta la solicitud de Android.",
+        "Vuelve a la pantalla antes de que acabe la cuenta atrás. En el editor puedes recortar la imagen y guardar una copia."
+      ],
+      "alt": "Temporizador de captura"
+    },
+    "shake-to-screenshot": {
+      "title": "¿Cómo hago una captura al agitar el móvil?",
+      "lead": "Guarda un menú que desaparecería si tocaras la pantalla.",
+      "steps": [
+        "Activa Agitar para capturar en Skreela.",
+        "Abre el menú, sujeta bien el móvil y agítalo brevemente. Concede el permiso si se solicita.",
+        "Revisa la Galería. Si se activa por accidente, reduce la sensibilidad en Ajustes con Controles avanzados activados."
+      ],
+      "tip": "Hace falta un sensor de movimiento. Desactiva el gesto cuando termines.",
+      "alt": "Opción para agitar el móvil"
+    },
+    "blur-screenshot": {
+      "title": "¿Cómo oculto un nombre antes de compartir una captura?",
+      "lead": "Recorta los bordes y cubre con un mosaico los datos que queden en el centro.",
+      "steps": [
+        "Abre la captura en la Galería de Skreela y recorta lo que sobre.",
+        "Elige Pixelar y arrastra el dedo hasta cubrir todo el nombre. Puedes añadir una flecha.",
+        "Guarda la copia y amplíala para revisarla antes de compartirla."
+      ],
+      "tip": "El original se conserva. El texto pixelado podría seguir siendo legible. Recorta los datos confidenciales por completo o evita compartir la captura.",
+      "alt": "Nombre pixelado y flecha que indica la hora de salida"
+    },
+    "one-handed-screenshot": {
+      "title": "¿Cómo uso el botón flotante con una mano?",
+      "lead": "Deja el botón al alcance del pulgar para hacer varias capturas sin salir de la aplicación.",
+      "steps": [
+        "Activa el botón flotante y permite que Skreela se muestre sobre otras aplicaciones.",
+        "Abre la pantalla y arrastra la burbuja cerca del borde. Deja espacio para el menú.",
+        "Toca la burbuja y luego la cámara. El botón se oculta al hacer la captura."
+      ],
+      "alt": "Menú flotante sobre un billete de ejemplo"
+    },
+    "pause-screen-recording": {
+      "title": "¿Cómo pauso y reanudo una grabación de pantalla?",
+      "lead": "Omite los tiempos de espera y guarda todo en un único vídeo.",
+      "steps": [
+        "Activa el micrófono si quieres narrar. Pulsa Grabación con temporizador y concede el permiso.",
+        "En la notificación o en Skreela, pulsa Pausar y después Reanudar cuando quieras continuar.",
+        "Detén la grabación y revisa el vídeo en la Galería."
+      ],
+      "alt": "Controles para pausar y reanudar la grabación"
+    }
+  },
+  "caption": "Ejemplos en inglés"
+}

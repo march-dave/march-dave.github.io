@@ -1,0 +1,68 @@
+{
+  "title": "Take Android screenshots with one hand",
+  "lead": "Use a floating button, a shake or a timer to capture your screen. Crop the image, blur a name or pause a screen recording with Skreela.",
+  "note": "Android asks for permission when you start a capture session. Some apps block capture. Skreela saves your screenshots and videos on your device.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "How can I take a screenshot without the power button?",
+      "lead": "Use a three-second timer to capture a screen without pressing any hardware buttons or enabling a floating overlay.",
+      "steps": [
+        "Open the screen you want to save first. Switch to Skreela and leave Hide app before capture on in Settings.",
+        "If you see Capture in 3 seconds, tap it. Otherwise choose 3s or 5s under Timed capture on the Capture tab and tap Timed screenshot.",
+        "Approve Android’s capture request if it appears. If Android offers a choice, select the app you want to capture or the entire screen as appropriate.",
+        "Switch to the target screen before the countdown ends. Skreela opens the result in the editor. Crop the edges and save a copy if needed."
+      ],
+      "tip": "If Skreela itself appears in the image, try the five-second delay and switch screens manually. Some protected screens may appear blank.",
+      "alt": "Timed screenshot controls"
+    },
+    "shake-to-screenshot": {
+      "title": "How do I shake my phone to take a screenshot?",
+      "lead": "Keep menus and artwork visible by triggering the screenshot with a gesture instead of touching the screen.",
+      "steps": [
+        "Turn on Shake to capture in Skreela. Keep a firm grip and try it on an ordinary screen first.",
+        "Give the phone a short shake and approve the Android prompt if shown. Look for the result in Gallery.",
+        "If everyday movement triggers screenshots, open Settings, turn on Advanced controls and set Shake sensitivity to Low. Try High if a short shake goes unnoticed.",
+        "Turn off Shake to capture when you finish to avoid accidental screenshots."
+      ],
+      "tip": "A motion sensor is required. If the gesture does not work on your phone, add the Screenshot tile to Quick Settings or use Timed screenshot.",
+      "alt": "Shake to capture option"
+    },
+    "blur-screenshot": {
+      "title": "How do I blur a name in a screenshot before sharing?",
+      "lead": "Crop away an address or draw a mosaic over a name, then save the edited screenshot as a separate copy.",
+      "steps": [
+        "Open your screenshot in Skreela’s Gallery or tap the saved preview when it appears.",
+        "If the detail is near an edge, select Crop, move the frame to exclude it and tap Done.",
+        "Select Blur and drag a rectangle over the entire name. Use an arrow to point out the part you want the recipient to see.",
+        "Tap the checkmark to save. Open the edited copy, check it at full size and share that copy. The original remains on your phone."
+      ],
+      "tip": "Pixelation can leave details readable. For sensitive information, crop it out completely or avoid sharing the image.",
+      "alt": "The editor shows a pixelated passenger name and an arrow marking departure time"
+    },
+    "one-handed-screenshot": {
+      "title": "How do I use a floating screenshot button with one hand?",
+      "lead": "Move the camera bubble within reach of your thumb and capture several screens while staying in the same app.",
+      "steps": [
+        "In Skreela, tap Turn on the button or enable Floating button in Settings. If Android opens its special access settings, allow Skreela to display over other apps and return.",
+        "Open the screen you need. Drag the bubble to a convenient spot near the edge, leaving room for its menu.",
+        "Tap the bubble, then the camera icon. Approve screen capture if prompted. The bubble hides while the screenshot is taken.",
+        "Open the next screen and repeat. To remove the bubble, turn off Floating button in Skreela."
+      ],
+      "tip": "If your device does not allow overlays, use Timed screenshot. Android may still require capture permission for each new session.",
+      "alt": "Floating camera menu over a sample travel ticket"
+    },
+    "pause-screen-recording": {
+      "title": "How do I pause and resume a screen recording on Android?",
+      "lead": "Skip a wait or rearrange your screen and continue recording in the same video. Paused time is left out of the saved file.",
+      "steps": [
+        "In Settings, turn on Record microphone only if you want narration. Grant microphone access if prompted.",
+        "Choose Timed recording in Skreela, approve Android’s capture prompt and switch to the screen you want to show.",
+        "Tap Pause in Skreela or in the recording notification. When you are ready, tap Resume. With the floating button enabled, you can also open the bubble and use the pause and play icons.",
+        "Tap Stop to finish. Open the video in Gallery and play it back before sharing."
+      ],
+      "tip": "If the recording notification is hidden, open Skreela for the same controls. Videos are saved in Movies/Skreela.",
+      "alt": "Paused recording with resume and stop controls in the floating menu"
+    }
+  },
+  "caption": "Example screens in English"
+}

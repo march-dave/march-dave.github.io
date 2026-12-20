@@ -1,0 +1,60 @@
+{
+  "title": "Android-Screenshots mit einer Hand",
+  "lead": "Nutze die schwebende Taste oder den Timer von Skreela oder schüttle dein Handy. Du kannst Bilder zuschneiden, Namen verpixeln und Bildschirmaufnahmen pausieren.",
+  "note": "Android fragt bei jeder neuen Sitzung nach deiner Zustimmung. Manche Apps sperren die Aufnahme. Bilder und Videos werden auf deinem Gerät gespeichert.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Wie mache ich einen Screenshot ohne Ein/Aus-Taste?",
+      "lead": "Mit dem Timer kannst du eine andere App ohne schwebende Taste aufnehmen.",
+      "steps": [
+        "Öffne zuerst die gewünschte Ansicht und wechsle dann zu Skreela.",
+        "Wähle 3 oder 5 Sekunden und tippe auf Screenshot mit Timer. Erlaube Android die Aufnahme.",
+        "Kehre vor Ablauf der Zeit zur gewünschten Ansicht zurück. Im Editor kannst du das Bild zuschneiden und als Kopie speichern."
+      ],
+      "alt": "Screenshot-Timer"
+    },
+    "shake-to-screenshot": {
+      "title": "Wie löse ich einen Screenshot durch Schütteln aus?",
+      "lead": "So bleibt ein Menü geöffnet, das bei einer Berührung verschwinden würde.",
+      "steps": [
+        "Aktiviere Schütteln zum Aufnehmen in Skreela.",
+        "Öffne das Menü. Halte dein Handy gut fest, schüttle es kurz und erlaube bei Bedarf die Aufnahme.",
+        "Prüfe die Galerie. Bei versehentlichen Aufnahmen aktiviere Erweiterte Optionen in den Einstellungen und senke die Empfindlichkeit."
+      ],
+      "tip": "Dafür ist ein Bewegungssensor nötig. Schalte die Funktion nach Gebrauch aus.",
+      "alt": "Aufnahme durch Schütteln"
+    },
+    "blur-screenshot": {
+      "title": "Wie verpixele ich einen Namen vor dem Teilen?",
+      "lead": "Schneide die Ränder ab und verdecke einen Namen mitten im Bild mit einem Mosaik.",
+      "steps": [
+        "Öffne den Screenshot in der Skreela-Galerie und schneide unnötige Bereiche ab.",
+        "Wähle Verpixeln und ziehe ein Rechteck über den ganzen Namen. Markiere bei Bedarf etwas mit einem Pfeil.",
+        "Speichere die Kopie, vergrößere sie zur Kontrolle und teile die bearbeitete Version."
+      ],
+      "tip": "Das Original bleibt erhalten. Verpixelte Angaben können noch lesbar sein. Schneide sensible Daten ganz heraus oder verzichte auf das Teilen.",
+      "alt": "Verpixelter Name und Pfeil zur Abfahrtszeit im Editor"
+    },
+    "one-handed-screenshot": {
+      "title": "Wie bediene ich die schwebende Taste mit einer Hand?",
+      "lead": "Platziere die Taste in Daumenreichweite, um mehrere Bilder in einer App aufzunehmen.",
+      "steps": [
+        "Aktiviere die schwebende Taste und erlaube Skreela, andere Apps zu überlagern.",
+        "Öffne die gewünschte Ansicht und ziehe die Taste in die Nähe des Bildschirmrands. Lass Platz für das Menü.",
+        "Tippe auf die Taste und dann auf das Kamerasymbol. Die Taste wird während der Aufnahme ausgeblendet."
+      ],
+      "alt": "Schwebendes Kameramenü über einer Musterfahrkarte"
+    },
+    "pause-screen-recording": {
+      "title": "Wie pausiere ich eine Bildschirmaufnahme auf Android?",
+      "lead": "Überspringe Wartezeiten und nimm danach im selben Video weiter auf.",
+      "steps": [
+        "Schalte für Kommentare das Mikrofon ein. Wähle Aufnahme mit Timer und erlaube die Aufnahme.",
+        "Tippe in der Benachrichtigung oder in Skreela auf Pause und später auf Fortsetzen.",
+        "Beende die Aufnahme und spiele das Video in der Galerie ab."
+      ],
+      "alt": "Steuerung zum Pausieren und Fortsetzen der Aufnahme"
+    }
+  },
+  "caption": "Beispiele auf Englisch"
+}

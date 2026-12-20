@@ -1,0 +1,60 @@
+{
+  "title": "Chụp màn hình Android bằng một tay",
+  "lead": "Dùng nút nổi, lắc điện thoại hoặc đặt hẹn giờ trong Skreela. Bạn có thể cắt ảnh, làm mờ tên và tạm dừng quay màn hình.",
+  "note": "Android sẽ hỏi quyền khi bạn bắt đầu mỗi phiên mới. Một số ứng dụng chặn chụp màn hình. Ảnh và video được lưu trên thiết bị.",
+  "guides": {
+    "screenshot-without-power-button": {
+      "title": "Làm sao để chụp màn hình mà không cần nút nguồn?",
+      "lead": "Dùng hẹn giờ để chụp ứng dụng khác mà không cần bật nút nổi.",
+      "steps": [
+        "Mở màn hình cần chụp rồi quay lại Skreela.",
+        "Chọn 3 hoặc 5 giây, nhấn Chụp màn hình hẹn giờ và cấp quyền khi được hỏi.",
+        "Chuyển sang màn hình cần chụp trước khi hết giờ. Bạn có thể cắt ảnh và lưu một bản sao trong trình chỉnh sửa."
+      ],
+      "alt": "Hẹn giờ chụp màn hình"
+    },
+    "shake-to-screenshot": {
+      "title": "Làm sao để chụp màn hình bằng cách lắc điện thoại?",
+      "lead": "Chụp lại trình đơn sẽ biến mất khi bạn chạm vào màn hình.",
+      "steps": [
+        "Bật Lắc để chụp trong Skreela.",
+        "Mở trình đơn, giữ chắc điện thoại và lắc nhẹ. Cấp quyền nếu được hỏi.",
+        "Xem ảnh trong Thư viện. Nếu thường xuyên chụp nhầm, bật Tùy chọn nâng cao trong phần cài đặt và giảm độ nhạy."
+      ],
+      "tip": "Tính năng này cần cảm biến chuyển động. Hãy tắt sau khi dùng xong.",
+      "alt": "Tùy chọn lắc để chụp"
+    },
+    "blur-screenshot": {
+      "title": "Làm sao để che tên trước khi chia sẻ ảnh chụp màn hình?",
+      "lead": "Cắt phần rìa và dùng hiệu ứng khảm để che tên ở giữa ảnh.",
+      "steps": [
+        "Mở ảnh chụp trong Thư viện của Skreela rồi cắt phần thừa.",
+        "Chọn Làm mờ và kéo một hình chữ nhật phủ kín tên. Thêm mũi tên nếu cần.",
+        "Lưu bản sao, phóng to để kiểm tra rồi chia sẻ ảnh đã chỉnh sửa."
+      ],
+      "tip": "Ảnh gốc vẫn còn trên điện thoại. Chữ đã làm mờ có thể vẫn đọc được. Hãy cắt bỏ hoàn toàn thông tin nhạy cảm hoặc tránh chia sẻ ảnh.",
+      "alt": "Tên hành khách được làm mờ và mũi tên chỉ giờ khởi hành"
+    },
+    "one-handed-screenshot": {
+      "title": "Làm sao để dùng nút nổi bằng một tay?",
+      "lead": "Đặt nút trong tầm ngón cái để chụp nhiều màn hình mà không cần thoát ứng dụng.",
+      "steps": [
+        "Bật nút nổi và cho phép Skreela hiển thị trên các ứng dụng khác.",
+        "Mở màn hình cần chụp và kéo nút đến gần mép. Chừa chỗ cho trình đơn.",
+        "Nhấn nút rồi nhấn biểu tượng máy ảnh. Nút sẽ ẩn đi trong lúc chụp."
+      ],
+      "alt": "Trình đơn máy ảnh nổi trên vé mẫu"
+    },
+    "pause-screen-recording": {
+      "title": "Làm sao để tạm dừng rồi tiếp tục quay màn hình?",
+      "lead": "Bỏ qua thời gian chờ và quay tiếp trong cùng một video.",
+      "steps": [
+        "Bật micrô nếu muốn thuyết minh. Chọn Quay hẹn giờ rồi cấp quyền.",
+        "Nhấn Tạm dừng trong thông báo hoặc trong Skreela. Khi sẵn sàng, chọn Tiếp tục.",
+        "Dừng quay và xem lại video trong Thư viện."
+      ],
+      "alt": "Nút tạm dừng và tiếp tục quay"
+    }
+  },
+  "caption": "Màn hình minh họa bằng tiếng Anh"
+}

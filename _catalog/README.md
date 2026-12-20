@@ -150,3 +150,22 @@ or Link URL. Each Play URL carries `utm_campaign=magnetometer` and
 referrer. This event records outbound clicks. Check search impressions,
 store traffic and first opens separately. Run the catalog verifier and
 `node --test _catalog/*.test.cjs` before publishing.
+
+## Skreela
+
+The five guide routes in `skreela.py` share an overview and localized
+instructions under `skreela/<code>.json`. Regenerate the full sitemap after
+changes. The uncaptioned English UI images show a sample ticket, demonstration
+edits and real Android controls. Keep the translated captions and alt text
+aligned with the corresponding lossless 1080 × 2160 WebP files.
+
+Use `https://march-dave.github.io/apps/skreela/one-handed-screenshot/?ref=youtube`
+for the floating-button tutorial. Use the other guide slugs for the matching
+topics. The optional source value accepts only youtube, instagram, reddit
+or tiktok and travels between Skreela pages and languages. Recognized AI
+sources keep the shared AI referral tags. The ordinary Play link uses
+`utm_source=diamond_dave`, `utm_campaign=skreela` and a page-specific
+`utm_content=web-<topic>` or `web-overview`. Tags are repeated in the encoded
+Android referrer. The website event `skreela_play_click` counts outbound
+activations. Measure Play traffic and installs separately. Run the Python
+verifier and `node --test _catalog/*.test.cjs` after building.
