@@ -41,7 +41,7 @@ def app_navi_badge(code):
 <img src="https://appnavi.dev/badge/{lang}-light.svg" alt="{labels[lang]}: Skreela: Floating Screenshot" width="{width}" height="44" referrerpolicy="no-referrer"></a>"""
 
 
-def render(code, topic, home, images, badge, button, languages, zoom, icon, tr):
+def render(code, topic, home, images, badge, button, languages, listings, zoom, icon, tr):
     data = read(code)
 
     def photo(path):
@@ -66,7 +66,7 @@ def render(code, topic, home, images, badge, button, languages, zoom, icon, tr):
 <p>{e(data['lead'])}</p>
 <div class="actions">{button}<a href="#topics" class="btn sub">{e(tr('how'))} ↓</a></div>
 {languages}
-{app_navi_badge(code)}</div>{gallery}</section>
+{listings}</div>{gallery}</section>
 <div class="sk-note"><span aria-hidden="true">i</span><p>{e(data['note'])}</p></div>{topics}"""
     story=data['guides'][topic]
     steps=''.join('<li>'+e(line)+'</li>' for line in story['steps'])

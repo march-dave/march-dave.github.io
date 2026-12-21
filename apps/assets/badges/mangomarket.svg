@@ -1,16 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="200" height="52" viewBox="0 0 200 52" role="img" aria-label="검은망고에서 만나보세요">
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="50" viewBox="0 0 230 50" role="img" aria-label="검은망고에서 만나보세요 — 검은망고 등록 서비스">
   <title>검은망고에서 만나보세요</title>
-  <rect x="0.75" y="0.75" width="198.5" height="50.5" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+  <defs><filter id="bmSh" x="-20%" y="-30%" width="140%" height="180%"><feDropShadow dx="0" dy="3.5" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.09"/></filter></defs>
+  <rect x="0.5" y="0.5" width="229" height="49" rx="12" fill="#FFFFFF" filter="url(#bmSh)"/>
+  <rect x="0.5" y="0.5" width="229" height="49" rx="12" fill="none" stroke="#E3E8F0"/>
   <g>
-    <ellipse cx="24" cy="27.4" rx="13.2" ry="12.4" fill="#111827"/>
-    <path d="M12.4 22.6c1.3-3.7 4.7-6.2 8.8-6.2 1.4 0 2.7.3 3.9.8-2.1 1.4-3.5 3.6-3.9 6.2-.4 2.9.7 5.7 2.9 7.6-4.7 1.1-9.5-.9-11.4-5-.4-1.1-.6-2.3-.3-3.4Z" fill="#3B4353" opacity="0.45"/>
-    <path d="M25.6 15.8c-.2-1.7.1-3 .9-3.9" fill="none" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M29.6 14.6c2.9-2.6 6.9-2.9 9.9-.8-2.1 2.8-6 3.6-9.9.8Z" fill="#2563EB"/>
-    <ellipse cx="20.4" cy="26.6" rx="1.9" ry="2.4" fill="#FFFFFF"/>
-    <path d="M25.6 27.4q1.8-2.1 3.6 0" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M21.6 30.8q1.8 1.7 3.6 0" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"/>
+    <rect x="9" y="8" width="34" height="34" rx="10" fill="#0F172A"/>
+    <g transform="translate(9 8) scale(0.9444)" fill="#FFFFFF"><path d="M7.74 23.52C7.90 23.74 8.34 24.45 8.70 24.85C9.06 25.25 9.48 25.54 9.90 25.90C10.32 26.26 10.73 26.67 11.20 27.00C11.67 27.33 12.12 27.66 12.70 27.86C13.28 28.06 14.07 28.18 14.70 28.21C15.32 28.24 15.82 28.19 16.45 28.05C17.07 27.91 17.78 27.67 18.45 27.35C19.12 27.03 19.87 26.58 20.45 26.15C21.03 25.72 21.50 25.25 21.95 24.75C22.40 24.25 22.79 23.69 23.15 23.15C23.51 22.61 23.86 22.04 24.10 21.50C24.34 20.96 24.50 20.50 24.60 19.90C24.71 19.30 24.73 18.54 24.73 17.90C24.73 17.26 24.75 16.65 24.58 16.05C24.41 15.45 24.07 14.83 23.70 14.30C23.33 13.78 22.89 13.32 22.35 12.90C21.81 12.48 21.22 12.12 20.45 11.80C19.68 11.48 18.61 11.09 17.75 10.99C16.89 10.89 16.07 11.04 15.30 11.20C14.53 11.36 13.77 11.61 13.10 11.95C12.43 12.29 11.78 12.73 11.30 13.25C10.82 13.77 10.47 14.48 10.20 15.05C9.93 15.62 9.81 16.12 9.68 16.70C9.55 17.27 9.50 17.94 9.42 18.50C9.34 19.06 9.29 19.58 9.22 20.05C9.15 20.52 9.15 20.90 9.00 21.30C8.85 21.70 8.42 22.26 8.30 22.45Z"/><path d="M18.35 6.35C18.74 6.34 19.23 6.71 19.60 7.00C19.98 7.29 20.37 7.78 20.60 8.10C20.83 8.42 21.00 8.63 21.00 8.90C21.00 9.17 20.77 9.49 20.60 9.70C20.43 9.91 20.28 10.20 20.00 10.15C19.72 10.10 19.23 9.66 18.90 9.40C18.57 9.14 18.27 8.87 18.00 8.60C17.73 8.33 17.43 8.06 17.30 7.80C17.18 7.54 17.07 7.29 17.25 7.05C17.43 6.81 17.96 6.36 18.35 6.35Z"/><path d="M21.90 8.90C22.41 8.67 23.18 8.73 23.80 8.75C24.42 8.77 25.03 8.81 25.60 9.00C26.17 9.19 26.70 9.53 27.20 9.90C27.70 10.27 28.23 10.72 28.60 11.20C28.97 11.68 29.29 12.33 29.42 12.80C29.55 13.28 29.70 13.83 29.40 14.05C29.10 14.28 28.23 14.21 27.60 14.15C26.97 14.09 26.20 13.91 25.60 13.70C25.00 13.49 24.47 13.20 24.00 12.90C23.53 12.60 23.15 12.22 22.80 11.90C22.45 11.58 22.24 11.29 21.90 11.00C21.56 10.71 20.75 10.50 20.75 10.15C20.75 9.80 21.39 9.13 21.90 8.90Z"/></g>
   </g>
-  <text x="46" y="23" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="12.5" font-weight="800" fill="#111827" letter-spacing="-0.4">검은망고</text>
-  <text x="46" y="38" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif" font-size="11.5" font-weight="600" fill="#6B7280" letter-spacing="-0.2">에서 만나보세요</text>
-  <path d="M176 26h9m-3.4-3.4L185 26l-3.4 3.4" fill="none" stroke="#1D4ED8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="52" y="21.6" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="8.4" font-weight="800" letter-spacing="1.55" fill="#2563EB">FEATURED ON</text>
+  <text x="52" y="38.2" font-family="Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',system-ui,sans-serif" font-size="13.05" font-weight="800" letter-spacing="-0.25" fill="#0B1120">검은망고에서 만나보세요</text>
 </svg>

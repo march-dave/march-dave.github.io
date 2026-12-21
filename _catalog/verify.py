@@ -302,16 +302,24 @@ for f,p in pages.items():
     review=apps.get(slug,{}).get('review')
     badges=[d for k,d in p.tags if k=='a' and d.get('class')=='review-badge']
     images=[d for k,d in p.tags if k=='img' and d.get('src','').startswith('/apps/assets/badges/')]
-    mango=code=='ko' and slug=='ble-finder' and not topic
+    mango=code=='ko' and slug in ('ble-finder','skreela') and not topic
     assert len(badges)==int(bool(review)) and len(images)==len(badges)+int(mango),f
     referrals=[d for k,d in p.tags if k=='a' and 'mangomarket.ai.kr' in d.get('href','')]
-    assert len(referrals)==int(mango),f
+    assert len(referrals)==p.links.count('/apps/assets/badges/listings.css')==int(mango),f
     if mango:
         link=referrals[0]
-        assert link['href']=='https://www.mangomarket.ai.kr/service/blefinder?ref=blefinder',f
+        service='blefinder' if slug=='ble-finder' else 'skreela'
+        assert link['href']==f'https://www.mangomarket.ai.kr/service/{service}?ref={service}',f
         assert link['target']=='_blank' and {'sponsored','noopener','noreferrer'}<=set(link['rel'].split()),f
         assert images[0]['src']=='/apps/assets/badges/mangomarket.svg' and '검은망고' in images[0]['alt'],f
-        assert link['aria-describedby'] in p.ids and 'mangomarket' in p.ids,f
+        assert images[0]['width']=='202' and images[0]['height']=='44',f
+        assert apps[slug]['name'] in images[0]['alt'] and link['id']=='mangomarket' and 'data-locale-only' in link,f
+        assert link['aria-describedby']=='mangomarket-note' and 'mangomarket-note' in p.ids,f
+        intro=f.read_text().split('</section>',1)[0]
+        row=intro.split('class="listing-badges">',1)[1].split('</div>',1)[0]
+        assert intro.index('class="app-languages"') < intro.index('class="listing-badges"'),f
+        assert 'id="mangomarket"' in row and escape(translations[code]['mangomarket']['notice']) in row,f
+        assert ('id="appnavi"' in row)==(slug=='skreela'),f
     if review:
         link=badges[0]
         assert link['href']==review['url'] and link['target']=='_blank',f

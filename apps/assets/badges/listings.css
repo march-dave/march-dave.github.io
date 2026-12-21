@@ -1,0 +1,8 @@
+/* 202px + 14px + 190px fits one row. Let APP NAVI match the first badge's width when it wraps. */
+.listing-badges{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;max-width:406px;margin-top:16px}
+.listing-badges #appnavi{margin-top:0;flex:1 0 190px;max-width:min(100%,202px)}
+.listing-badges #appnavi img{width:100%}
+#mangomarket{display:block;max-width:100%;border-radius:10px}
+#mangomarket img{display:block;max-width:100%}
+#mangomarket:is(:hover,:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+#mangomarket-note{flex-basis:100%;font-size:13px;line-height:1.5;color:#d0dcf4;text-wrap:balance}
