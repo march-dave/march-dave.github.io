@@ -17,6 +17,7 @@ def read_json(name):
 ANALYTICS = (BASE / 'analytics.html').read_text(encoding='utf8')
 
 languages = read_json('languages')
+APP_LANGUAGE_NAMES = {**languages, 'pt':'Português', 'pl':'Polski'}
 CODES = tuple(languages)
 NAMES = tuple(languages.values())
 PREFIX = tuple('' if code == 'en' else code.lower()+'/' for code in CODES)
@@ -142,6 +143,8 @@ def write(lang, app=None, topic=None):
     if slug in ('magnetometer','skreela'):
         guide = link(slug)
         guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'topics'
+    def app_title(a, short=False):
+        return locale['apps'][a['slug']].get('title', a['name'] if short else a['title'])
     def appicon(a):
         return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
     def store(a,secondary=False):
@@ -157,13 +160,13 @@ def write(lang, app=None, topic=None):
         supported = a.get('languages', [])
         if not supported:
             return ''
-        labels = ' · '.join(f'<bdi data-language="{lc}" lang="{lc}">{languages[lc]}</bdi>' for lc in supported)
+        labels = ' · '.join(f'<bdi data-language="{lc}" lang="{lc}">{APP_LANGUAGE_NAMES[lc]}</bdi>' for lc in supported)
         return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)})</summary><p>{labels}</p></details>'
     def card(a):
         keywords = a['title']+' '+a['summary'][0]+' '+a['how'][lang]
         return f"""<article data-group="{a['cat']}" data-keywords="{e(keywords)}">
 <a class="card" href="{link(a['slug'])}">{appicon(a)} {icon('right')}
-<h3>{e(a['name'])}</h3><p>{e(a['summary'][lang])}</p></a></article>"""
+<h3>{e(app_title(a, short=True))}</h3><p>{e(a['summary'][lang])}</p></a></article>"""
     if not app:
         landing(lang,card)
     listings = skreela.app_navi_badge(code) if slug == 'skreela' and not topic else ''
@@ -234,11 +237,12 @@ def write(lang, app=None, topic=None):
 <div class="cards" id="catalog">{cards}</div>
 <div hidden id="empty">{tr("empty")} <button>{tr("clear")}</button></div></section>"""
         ld=[{'@context':'https://schema.org','@type':'Organization','name':'diamond-dave','sameAs':DEVELOPER},
-           {'@context':'https://schema.org','@type':'ItemList','itemListElement':[dict({'@type':'ListItem'}, position=i,name=a['title'],url=url(lang,a['slug']) if origin else link(a['slug'])) for i,a in enumerate(APPS,1)]}]
+           {'@context':'https://schema.org','@type':'ItemList','itemListElement':[dict({'@type':'ListItem'}, position=i,name=app_title(a),url=url(lang,a['slug']) if origin else link(a['slug'])) for i,a in enumerate(APPS,1)]}]
     else:
-        name=e(app['name'])
+        display_name=app_title(app, short=True)
+        name=e(display_name)
         images=screenshots(app,code)
-        title=app['name']+' · '+CATEGORIES[app['cat']][lang]+' · diamond-dave'
+        title=display_name+' · '+CATEGORIES[app['cat']][lang]+' · diamond-dave'
         description=app['summary'][lang]
         if slug=='ble-finder':
             title=tr("bleTitle")
@@ -323,7 +327,7 @@ def write(lang, app=None, topic=None):
 <a href="https://www.smartphonology.it/" aria-describedby="smartphonology-note">Smartphonology {icon('out')}</a>
 <small id="smartphonology-note">{e(notice)}</small></aside>"""
         base=url(0,'')+'assets/' if origin else asset
-        ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app['title'],'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
+        ld=[{'@context':'https://schema.org','@type':'MobileApplication','operatingSystem':'Android','name':app_title(app),'description':description,'inLanguage':code,'image':base+'icons/'+slug+'.webp','author':{'@type':'Organization','name':'diamond-dave'},'downloadUrl':PLAY+'details?id='+app['id'],'screenshot':[base+image for image in images]}]
         if topic:
             ld[0]['description'] = overview_description
             ld.append({'@context':'https://schema.org','@type':'Article','headline':copy['title'],

@@ -341,6 +341,31 @@
     "count": 2
   },
   {
+    "id": "com.davelee.solwing99",
+    "slug": "solwing-99",
+    "title": "Solwing 99: Space Shooter",
+    "name": "Solwing 99",
+    "privacy": "https://solwing99-davelee.web.app/",
+    "count": 3,
+    "languages": [
+      "en",
+      "ko",
+      "ja",
+      "zh-Hans",
+      "zh-Hant",
+      "es",
+      "pt",
+      "fr",
+      "de",
+      "it",
+      "ru",
+      "tr",
+      "id",
+      "vi",
+      "pl"
+    ]
+  },
+  {
     "id": "com.sonicmask.voice",
     "slug": "sonic-mask-voice",
     "title": "Sonic Mask Voice",

@@ -357,8 +357,11 @@ for f,p in pages.items():
             copy=translations[code]['apps'][slug]
             assert p.ld[0]['description']==copy['summary'] and copy['how']
             assert len(p.ld[0]['screenshot'])==a['count']
-            if slug=='chef-scan' and code in supported:
-                folder='' if code=='en' else code.lower()+'/'
+            if 'title' in copy:
+                assert p.ld[0]['name']==copy['title'] and '<h1>'+escape(copy['title'])+'</h1>' in f.read_text(),f
+            if slug in ('chef-scan','solwing-99'):
+                has_translation=code in supported or (code=='pt-BR' and 'pt' in supported)
+                folder=code.lower()+'/' if has_translation and code!='en' else ''
                 assert p.ld[0]['screenshot']==[
                     f'{domain}/apps/assets/shots/{folder}{slug}-{i}.webp' for i in range(1,a['count']+1)
                 ],f
@@ -366,7 +369,13 @@ for f,p in pages.items():
                 assert urlsplit(shot).path in p.links
         for shot in p.ld[0]['screenshot']:
             assert (site/urlsplit(shot).path.lstrip('/')).is_file(),shot
-    else:assert tags.count('article')==len(apps)
+    else:
+        assert tags.count('article')==len(apps)
+        items=p.ld[1]['itemListElement']
+        assert [item['name'] for item in items]==[
+            translations[code]['apps'][key].get('title',apps[key]['title']) for key in order['apps']
+        ],f
+        assert [item['url'] for item in items]==[canonical+key+'/' for key in order['apps']],f
 game=Audit()
 game.feed((site/'sumfall/index.html').read_text())
 assert analytics not in (site/'sumfall/index.html').read_text()

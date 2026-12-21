@@ -217,6 +217,11 @@
       "summary": "Akşam yemeği için çarkı çevir.",
       "how": "Tercihlerini belirle ve tarifin malzemelerine bak."
     },
+    "solwing-99": {
+      "title": "Solwing 99: Güneş Muhafızları",
+      "summary": "Bu çevrimdışı uzay oyununda Ay’ı savun ve 10 farklı amiral gemisiyle savaş.",
+      "how": "Lazerle ateş etmek için ekrana basılı tut. Gelen atışlardan kaçmak için parmağını kaydır. Arcade modunda her görevde 99 düşman gemisini düşürdüğünde amiral gemisi ortaya çıkar."
+    },
     "partynaut": {
       "summary": "Tek telefonda grup oyunları oyna.",
       "how": "Oyuncuları ekle ve her turda telefonu devret."
