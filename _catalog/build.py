@@ -259,7 +259,7 @@ def write(lang, app=None, topic=None):
             description = copy['lead']
             overview_description = product['lead']
             images = skreela.screens(topic)
-            body = skreela.render(product,topic,guide,images,appicon(app),store(app),app_languages(app),zoom,icon,tr)
+            body = skreela.render(code,topic,guide,images,appicon(app),store(app),app_languages(app),zoom,icon,tr)
         elif slug=='magnetometer':
             m = locale['magnetometer']
             title, description = 'Magnetometer | '+m['headline'], m['intro']

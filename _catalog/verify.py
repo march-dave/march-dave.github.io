@@ -151,6 +151,18 @@ for f,p in pages.items():
             assert row.index('href="https://fazier.com"') < row.index('id="hortidaily"'),f
         if code=='ja':
             assert row.index('href="https://www.ideavalu.com/p/spectrum-meter"') < row.index('id="hortidaily"'),f
+    appnavi=[d for k,d in p.tags if k in ('a','img') and 'appnavi.dev' in d.get('href',d.get('src',''))]
+    assert len(appnavi)==2*int(slug=='skreela' and not topic),f
+    if appnavi:
+        link,badge=appnavi
+        lang=code if code in ('ko','ja','es','de','hi','ar') else 'en'
+        if code in ('zh-Hans','zh-Hant'): lang='zh'
+        assert link['id']=='appnavi' and link['lang']==lang,f
+        assert link['href']==f'https://appnavi.dev/{lang}/apps/skreela-floating-screenshot/',f
+        assert link['target']=='_blank' and {'noopener','noreferrer'}<=set(link['rel'].split()),f
+        assert badge['src']==f'https://appnavi.dev/badge/{lang}-light.svg' and badge['referrerpolicy']=='no-referrer',f
+        assert 'APP NAVI' in badge['alt'] and apps[slug]['title'] in badge['alt'],f
+        assert badge['width']==('236' if lang=='de' else '190') and badge['height']=='44',f
     if topic=='privacy':
         urls=policies[slug]
         assert canonical==domain+urls[code] and 'script' not in tags,f

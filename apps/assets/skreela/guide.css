@@ -9,6 +9,9 @@
 .sk-cover p,.sk-guide .sk-lead{font-size:clamp(17px,1.35vw,20px);line-height:1.55;font-weight:480}
 .sk-cover p,.sk-cover .app-languages summary{color:#e0e6ff}
 .sk-cover .app-languages p{font-size:15px}
+.sk-cover #appnavi{display:block;position:relative;z-index:1;width:fit-content;max-width:100%;margin-top:16px;border-radius:10px}
+.sk-cover #appnavi img{display:block;max-width:100%;height:auto}
+.sk-cover #appnavi:hover{outline:2px solid var(--mint);outline-offset:3px}
 .sk-cover :focus-visible{outline-color:#b4ffe7}
 .sk-photos{display:flex;gap:5%;align-items:center;justify-content:center;isolation:isolate;position:relative;min-width:0}
 .sk-cover .sk-photos:before,.sk-guide .sk-photos:before{content:"";position:absolute;width:95%;aspect-ratio:1;z-index:-1;border-radius:50%;border:1px solid #bce6ff52;box-shadow:0 0 0 22px #a3e5ff11,0 0 0 58px #c9bcff12;background:linear-gradient(45deg,#a9fff52a,#c5b6ff30)}
