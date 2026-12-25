@@ -231,6 +231,7 @@ def write(lang, app=None, topic=None):
 <div class="ends" dir="ltr"><span>−100 dBm</span><span>−40 dBm</span></div></div>
 <div dir="ltr" class="meter" aria-hidden="true"><div><b>70</b><span> / 100</span></div></div></section>"""
     ld=[]
+    free_use = None
     if not app:
         title=tr("catalog")
         description=tr("catalogDesc")
@@ -285,7 +286,16 @@ def write(lang, app=None, topic=None):
                 title, description = copy['title']+' | Magnetometer', copy['lead']
                 images = [images[magnetometer.GUIDES[topic][0]]]
         else:
-            gallery=''.join(zoom(asset+image,f'{name} · {tr("screen")} {i}') for i,image in enumerate(images,1))
+            details = locale['apps'][slug]
+            title = details.get('pageTitle', title)
+            intro = details.get('intro', description)
+            free_use = details.get('freeUse')
+            offer = ''
+            if free_use:
+                offer = f'<p class="free-use"><strong>{e(free_use["heading"])}</strong>{e(free_use["text"])}</p>'
+                description = f'{intro} {free_use["heading"]}. {free_use["text"]}'
+            labels = details.get('screenLabels', [f'{tr("screen")} {i}' for i in range(1,len(images)+1)])
+            gallery=''.join(zoom(asset+image,f'{display_name} · {label}') for image,label in zip(images,labels,strict=True))
             launch_badge = ''
             if slug == 'spectrum-meter' and code == 'en':
                 launch_badge = (
@@ -311,7 +321,7 @@ def write(lang, app=None, topic=None):
                 product_links = f'<div class="product-links">{product_links}</div>'
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
+<p class="intro">{e(intro)}</p>{offer}{store(app)}{app_languages(app)}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
@@ -363,6 +373,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}{slug}/guide.css"><script src="{asset}{slug}/guide.js" defer></script>'
         if topic:
             ld[1]['author'] = ld[0]['author']
+    if free_use:
+        head += f'<link rel="stylesheet" href="{asset}free-use.css">'
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if mango or hunt:

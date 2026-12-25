@@ -374,7 +374,19 @@ for f,p in pages.items():
             assert ('(English)' in f.read_text())==(code not in policies[slug]),f
         if slug not in ('ble-finder','magnetometer','skreela'):
             copy=translations[code]['apps'][slug]
-            assert p.ld[0]['description']==copy['summary'] and copy['how']
+            description=copy['summary']
+            if 'freeUse' in copy:
+                offer=copy['freeUse']
+                description=f'{copy["intro"]} {offer["heading"]}. {offer["text"]}'
+                content=f.read_text()
+                notice=f'<p class="free-use"><strong>{escape(offer["heading"])}</strong>{escape(offer["text"])}</p>'
+                assert content.index(notice) < content.index('class="btn primary"'),f
+                assert '/apps/assets/free-use.css' in p.links,f
+                assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
+            assert p.ld[0]['description']==description and copy['how'],f
+            if 'pageTitle' in copy:
+                assert '<title>'+escape(copy['pageTitle'])+'</title>' in f.read_text(),f
+                assert [d['content'] for k,d in p.tags if d.get('property')=='og:title']==[copy['pageTitle']],f
             assert len(p.ld[0]['screenshot'])==a['count']
             if 'title' in copy:
                 assert p.ld[0]['name']==copy['title'] and '<h1>'+escape(copy['title'])+'</h1>' in f.read_text(),f

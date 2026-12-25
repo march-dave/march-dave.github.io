@@ -1,0 +1,15 @@
+.product .intro{margin-bottom:18px;text-wrap:balance}
+.product .free-use{
+  margin:0 0 24px;
+  padding-inline-start:14px;
+  border-inline-start:3px solid var(--mint);
+  font-size:15px;
+  text-wrap:pretty
+}
+.free-use strong{
+  display:block;
+  margin-bottom:3px;
+  color:var(--ink);
+  font-size:17px;
+  text-wrap:balance
+}
