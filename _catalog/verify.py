@@ -308,7 +308,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    assert p.links.count('/apps/assets/badges/listings.css')==int(mango or hunt),f
+    assert p.links.count('/apps/assets/badges/listings.css?v=2')==int(mango or hunt),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
         anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'
