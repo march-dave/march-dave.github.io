@@ -305,7 +305,7 @@ for f,p in pages.items():
     mango=code=='ko' and slug in ('ble-finder','skreela') and not topic
     assert len(badges)==int(bool(review)) and len(images)==len(badges)+int(mango),f
     referrals=[d for k,d in p.tags if k=='a' and 'mangomarket.ai.kr' in d.get('href','')]
-    hunt=slug in ('lunacycle','skreela') and not topic
+    hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
     assert p.links.count('/apps/assets/badges/listings.css?v=2')==int(mango or hunt),f

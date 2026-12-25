@@ -170,7 +170,7 @@ def write(lang, app=None, topic=None):
     if not app:
         landing(lang,card)
     listings = skreela.app_navi_badge(code) if slug == 'skreela' and not topic else ''
-    hunt = slug in ('lunacycle','skreela') and not topic
+    hunt = slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     if hunt:
         listings += f"""<a id="producthunt" lang="en" dir="ltr" href="https://www.producthunt.com/posts/{slug}" target="_blank" rel="noopener noreferrer">
 <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#da552f"/><path fill="white" fill-rule="evenodd" d="M10 8h8a6 6 0 0 1 0 12h-4v5h-4zm4 4v4h4a2 2 0 0 0 0-4z"/></svg>
