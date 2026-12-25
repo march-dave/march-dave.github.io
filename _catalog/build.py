@@ -180,8 +180,8 @@ def write(lang, app=None, topic=None):
         label = locale['mangomarket']['label'].format(app=app['name'])
         listings = f"""<div class="listing-badges">
 <a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
-<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}</div>
-<small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>"""
+<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>
+<small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>{listings}</div>"""
     elif hunt and slug == 'skreela':
         listings = f'<div class="listing-badges">{listings}</div>'
     def hero(main):
@@ -366,7 +366,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if mango or hunt:
-        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=3">'
+        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=4">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f

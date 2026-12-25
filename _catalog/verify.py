@@ -310,7 +310,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    assert p.links.count('/apps/assets/badges/listings.css?v=3')==int(mango or hunt),f
+    assert p.links.count('/apps/assets/badges/listings.css?v=4')==int(mango or hunt),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
         anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'
@@ -335,7 +335,9 @@ for f,p in pages.items():
         intro=f.read_text().split('</section>',1)[0]
         row=intro.split('class="listing-badges">',1)[1].split('</div>',1)[0]
         assert intro.index('class="app-languages"') < intro.index('class="listing-badges"'),f
-        assert 'id="mangomarket"' in row and escape(translations[code]['mangomarket']['notice']) in intro,f
+        note = escape(translations[code]['mangomarket']['notice'])
+        assert 'id="mangomarket"' in row and row.split('</a>',1)[1].lstrip().startswith(
+            f'<small id="mangomarket-note" data-locale-only>{note}</small>'),f
         assert ('id="appnavi"' in row)==(slug=='skreela'),f
     if review:
         link=badges[0]
