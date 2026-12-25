@@ -136,7 +136,7 @@ for f,p in pages.items():
         assert scripts[0]==tracker['src'],f
     coverage=[d for k,d in p.tags if k=='a' and 'hortidaily.com' in d.get('href','')]
     show_press=slug=='spectrum-meter' and not topic
-    assert len(coverage)==p.links.count('/apps/assets/press.css?v=4')==int(show_press),f
+    assert len(coverage)==p.links.count('/apps/assets/press.css?v=5')==int(show_press),f
     if show_press:
         press=apps[slug]['press']
         link=coverage[0]
@@ -145,12 +145,14 @@ for f,p in pages.items():
         assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
         content=f.read_text()
         row=content.split('<div class="product-links">',1)[1].split('</div>',1)[0]
-        assert '<span>Featured in<svg aria-hidden="true"' in row and '<strong>HortiDaily</strong></a>' in row,f
+        assert '<span>Featured in</span>' in row and '<strong>HortiDaily</strong></a>' in row,f
         assert '<cite' not in content and '<time' not in content,f
+        expected_links=['https://www.producthunt.com/posts/spectrum-meter',press['url']]
         if code=='en':
-            assert row.index('href="https://fazier.com"') < row.index('id="hortidaily"'),f
+            expected_links.append('https://fazier.com')
         if code=='ja':
-            assert row.index('href="https://www.ideavalu.com/p/spectrum-meter"') < row.index('id="hortidaily"'),f
+            expected_links.append('https://www.ideavalu.com/p/spectrum-meter')
+        assert re.findall(r'<a [^>]*href="([^"]+)"',row)==expected_links,f
     appnavi=[d for k,d in p.tags if k in ('a','img') and 'appnavi.dev' in d.get('href',d.get('src',''))]
     assert len(appnavi)==2*int(slug=='skreela' and not topic),f
     if appnavi:
