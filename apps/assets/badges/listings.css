@@ -48,6 +48,19 @@
 }
 .product .product-links:has(.fazier)>a{--badges:480px}
 
+/* Match the Hand Daily artwork at its native size, then scale both links together. */
+.product .product-links:has(>.review-badge){
+  display:grid;grid-template-columns:repeat(2,minmax(0,180px));justify-content:start
+}
+.product .product-links:has(>.review-badge)>a{zoom:1;width:100%;border-radius:10px}
+.product-links .review-badge img{width:100%;height:auto}
+.product-links:has(>.review-badge) #producthunt{
+  width:100%;height:auto;aspect-ratio:180/56;container-type:inline-size;gap:5%
+}
+.product-links:has(>.review-badge) #producthunt svg{width:17cqw;height:auto}
+.product-links:has(>.review-badge) #producthunt span{font-size:5.6cqw}
+.product-links:has(>.review-badge) #producthunt strong{font-size:9cqw}
+
 /* In the three-badge grid, scale the contents with the column, not the note. */
 .listing-badges:has(#mangomarket) #producthunt{container-type:inline-size;gap:4%}
 .listing-badges:has(#mangomarket) #producthunt svg{width:15cqw;height:auto}

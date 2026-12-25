@@ -366,7 +366,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if mango or hunt:
-        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=4">'
+        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f
