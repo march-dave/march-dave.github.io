@@ -318,6 +318,9 @@ for f,p in pages.items():
             row=intro.split('<div class="product-links">',1)[1].split('</div>',1)[0]
             assert intro.index('</h2>') < intro.index('id="producthunt"'),f
             assert 'id="producthunt"' in row and ('class="review-badge"' in row)==bool(review),f
+            if review:
+                assert row.index('id="producthunt"') < row.index('class="review-badge"'),f
+                assert '<svg' not in row.split('class="review-badge"',1)[1].split('</a>',1)[0],f
     if mango:
         link=referrals[0]
         service='blefinder' if slug=='ble-finder' else 'skreela'

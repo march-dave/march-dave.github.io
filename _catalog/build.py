@@ -155,7 +155,7 @@ def write(lang, app=None, topic=None):
             return ''
         label = tr('englishReview').format(publisher=review['publisher'])
         return (f'<a class="review-badge" href="{e(review["url"])}" target="_blank" rel="noopener noreferrer" title="{e(label)}">'
-                f'<img src="{asset}badges/{e(review["badge"])}" width="180" height="56" alt="{e(label)}">{icon("out")}</a>')
+                f'<img src="{asset}badges/{e(review["badge"])}" width="180" height="56" alt="{e(label)}"></a>')
     def app_languages(a):
         supported = a.get('languages', [])
         if not supported:
@@ -300,7 +300,7 @@ def write(lang, app=None, topic=None):
                     '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
-            launch_badge = review_badge(app) + launch_badge + listings
+            launch_badge = launch_badge + listings + review_badge(app)
             if 'press' in app:
                 press = app['press']
                 launch_badge = f"""<div class="product-links">{launch_badge}
