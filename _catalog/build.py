@@ -180,9 +180,9 @@ def write(lang, app=None, topic=None):
         label = locale['mangomarket']['label'].format(app=app['name'])
         listings = f"""<div class="listing-badges">
 <a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
-<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}
-<small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small></div>"""
-    elif hunt:
+<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}</div>
+<small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>"""
+    elif hunt and slug == 'skreela':
         listings = f'<div class="listing-badges">{listings}</div>'
     def hero(main):
         small = appicon(BLE)+'BLE Finder'
@@ -300,15 +300,18 @@ def write(lang, app=None, topic=None):
                     '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
+            launch_badge = review_badge(app) + launch_badge + listings
             if 'press' in app:
                 press = app['press']
                 launch_badge = f"""<div class="product-links">{launch_badge}
 <a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
 <span>Featured in{icon("out")}</span> <strong>{e(press['publisher'])}</strong></a></div>"""
+            elif launch_badge:
+                launch_badge = f'<div class="product-links">{launch_badge}</div>'
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}{listings}
-<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}{launch_badge}</div>
+<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
+<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{launch_badge}</div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
@@ -362,7 +365,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=4">'
     if mango or hunt:
-        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=2">'
+        head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=3">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     root=OUT/f

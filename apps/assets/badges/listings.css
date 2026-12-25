@@ -4,7 +4,34 @@
 .listing-badges #appnavi img,#mangomarket img{display:block;width:100%;height:44px;object-fit:contain}
 #mangomarket{display:block}
 #mangomarket:is(:hover,:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
-#mangomarket-note{flex-basis:100%;font-size:13px;line-height:1.5;color:#d0dcf4;text-wrap:balance}
+#mangomarket-note{display:block;margin-top:10px;font-size:13px;line-height:1.5;color:#d0dcf4;text-wrap:balance}
 #producthunt{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #da552f;background:white;color:#ba421f;text-decoration:none;font:700 10px/1.1 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 #producthunt strong{display:block;font:bold 18px/1.1 Arial,sans-serif;letter-spacing:normal;text-transform:none}
 #producthunt:is(:hover,:focus-visible){outline:2px solid #da552f;outline-offset:3px}
+
+/* Keep each app's launch and review links together below the instructions. */
+.product .product-links,.sk-cover .listing-badges{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:12px;overflow-x:auto;padding-block:6px;
+  max-width:100%;container-type:inline-size
+}
+.product .product-links{margin-top:16px}
+.product .product-links .review-badge{margin-top:0}
+.product-links #producthunt{width:202px;height:44px;border-radius:10px}
+.product-links .fazier{margin:0;width:120px}
+.product-links .fazier::after{display:none}
+.product-links .press-link strong{font-size:30px}
+.product-links .press-link span{letter-spacing:.1em;gap:5px}
+.product-links .press-link span::before{width:14px}
+
+/* Fit each row to its column. Scroll horizontally before labels get too small. */
+:is(.product-links,.listing-badges)>a{flex-shrink:0}
+:is(.product-links,.listing-badges):has(>a:nth-of-type(2))>a{
+  --badges:404px;
+  --gaps:24px;
+  zoom:clamp(.62,tan(atan2(100cqw - var(--gaps),var(--badges))),1)
+}
+:is(.product-links,.listing-badges):has(>a:nth-of-type(3))>a{
+  --badges:606px;
+  --gaps:38px
+}
+.product .product-links:has(.fazier)>a{--badges:480px}
