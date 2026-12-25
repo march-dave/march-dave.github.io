@@ -305,7 +305,15 @@ for f,p in pages.items():
     mango=code=='ko' and slug in ('ble-finder','skreela') and not topic
     assert len(badges)==int(bool(review)) and len(images)==len(badges)+int(mango),f
     referrals=[d for k,d in p.tags if k=='a' and 'mangomarket.ai.kr' in d.get('href','')]
-    assert len(referrals)==p.links.count('/apps/assets/badges/listings.css')==int(mango),f
+    hunt=slug in ('lunacycle','skreela') and not topic
+    launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
+    assert len(launches)==int(hunt) and len(referrals)==int(mango),f
+    assert p.links.count('/apps/assets/badges/listings.css')==int(mango or hunt),f
+    if hunt:
+        assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
+        anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'
+        intro = f.read_text().split("</section>",1)[0]
+        assert intro.index(anchor) < intro.index('id="producthunt"'),f
     if mango:
         link=referrals[0]
         service='blefinder' if slug=='ble-finder' else 'skreela'

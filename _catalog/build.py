@@ -170,6 +170,11 @@ def write(lang, app=None, topic=None):
     if not app:
         landing(lang,card)
     listings = skreela.app_navi_badge(code) if slug == 'skreela' and not topic else ''
+    hunt = slug in ('lunacycle','skreela') and not topic
+    if hunt:
+        listings += f"""<a id="producthunt" lang="en" dir="ltr" href="https://www.producthunt.com/posts/{slug}" target="_blank" rel="noopener noreferrer">
+<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#da552f"/><path fill="white" fill-rule="evenodd" d="M10 8h8a6 6 0 0 1 0 12h-4v5h-4zm4 4v4h4a2 2 0 0 0 0-4z"/></svg>
+<span>Launched on<strong>Product Hunt</strong></span></a>"""
     mango = locale['apps'][slug].get('mangomarket') if app and not topic else None
     if mango:
         label = locale['mangomarket']['label'].format(app=app['name'])
@@ -177,6 +182,8 @@ def write(lang, app=None, topic=None):
 <a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
 <img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}
 <small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small></div>"""
+    elif hunt:
+        listings = f'<div class="listing-badges">{listings}</div>'
     def hero(main):
         small = appicon(BLE)+'BLE Finder'
         title = tr("headline")
@@ -300,7 +307,7 @@ def write(lang, app=None, topic=None):
 <span>Featured in{icon("out")}</span> <strong>{e(press['publisher'])}</strong></a></div>"""
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}
+<p class="intro">{e(app['summary'][lang])}</p>{store(app)}{app_languages(app)}{listings}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{review_badge(app)}{launch_badge}</div>
 <div class="screens">{gallery}</div></section>"""
         if slug=='sumfall-10':
@@ -354,7 +361,7 @@ def write(lang, app=None, topic=None):
             ld[1]['author'] = ld[0]['author']
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=4">'
-    if mango:
+    if mango or hunt:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
