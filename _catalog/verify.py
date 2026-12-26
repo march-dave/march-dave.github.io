@@ -6,6 +6,7 @@ import re
 import ble
 import magnetometer
 import skreela
+import solwing
 from html import escape
 from urllib.parse import parse_qs, urlsplit
 import xml.etree.ElementTree as xml
@@ -286,6 +287,24 @@ for f,p in pages.items():
     assert all(v.strip() for v in translations[code]['ui'].values())
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    show_film=slug=='solwing-99' and not topic
+    assert ('film' in p.ids)==show_film,f
+    film_assets='/apps/assets/solwing-99/'
+    for item in ('film.css','film.js'):
+        assert p.links.count(film_assets+item)==int(show_film),f
+    if show_film:
+        versions={d['lang']:d for k,d in p.tags if k=='a' and 'data-poster' in d}
+        assert len(versions)==len({a['href'] for a in versions.values()})==15,f
+        assert set(versions)==set(solwing.FILMS),f
+        for lang,(video,title) in solwing.FILMS.items():
+            version=versions[lang]
+            assert version['href']=='https://www.youtube.com/watch?v='+video,f
+            assert version['data-title']==title and version['data-poster']==film_assets+lang+'.jpg',f
+            assert (site/version['data-poster'].lstrip('/')).is_file(),f
+        default=versions.get(code,versions['en'])
+        assert p.links.count('#film')==p.links.count(default['data-poster'])==1,f
+        assert p.links.count(default['href'])==3 and 'iframe' not in tags,f
+        assert any(d.get('id')=='film-title' and d['lang']==default['lang'] for _,d in p.tags),f
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f

@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 import ble
 import magnetometer
 import skreela
+import solwing
 
 BASE = Path(__file__).resolve().parent
 SITE = BASE.parent
@@ -297,8 +298,9 @@ def write(lang, app=None, topic=None):
             labels = details.get('screenLabels', [f'{tr("screen")} {i}' for i in range(1,len(images)+1)])
             gallery=''.join(zoom(asset+image,f'{display_name} · {label}') for image,label in zip(images,labels,strict=True))
             # PixelPicked verifies the live image URL on the game's website.
-            pixelpicked = ''
+            pixelpicked = film_jump = film_panel = ''
             if slug == 'solwing-99' and not topic:
+                film_jump, film_panel = solwing.render(code, asset, APP_LANGUAGE_NAMES, icon)
                 pixelpicked = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>"""
             launch_badge = ''
@@ -326,9 +328,9 @@ def write(lang, app=None, topic=None):
                 product_links = f'<div class="product-links">{product_links}</div>'
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(intro)}</p>{offer}{store(app)}{pixelpicked}{app_languages(app)}
+<p class="intro">{e(intro)}</p>{offer}{store(app)}{pixelpicked}{film_jump}{app_languages(app)}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>
-<div class="screens">{gallery}</div></section>"""
+<div class="screens">{gallery}</div></section>{film_panel}"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
         related=sorted([a for a in APPS if a['slug']!=slug],key=lambda a:a['cat']!=app['cat'])[:4]
@@ -384,6 +386,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if slug == 'solwing-99' and not topic:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css">'
+        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css"><script defer src="{asset}solwing-99/film.js"></script>'
     if mango or hunt:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
