@@ -286,6 +286,19 @@ for f,p in pages.items():
     assert all(v.strip() for v in translations[code]['ui'].values())
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
+    pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
+    show_pixelpicked=slug=='solwing-99' and not topic
+    assert len(pixelpicked)==2*int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css')==int(show_pixelpicked),f
+    if pixelpicked:
+        link,badge=pixelpicked
+        assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f
+        assert link['target']=='_blank' and {'noopener','noreferrer'}<=set(link['rel'].split()),f
+        assert badge['src']=='https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light',f
+        assert 'PixelPicked' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
+        assert (badge['width'],badge['height'])==('250','54'),f
+        intro=f.read_text().split('</section>',1)[0]
+        assert intro.index('class="btn primary"') < intro.index('id="pixelpicked"') < intro.index('<h2>'),f
     ideavalu=[d for k,d in p.tags if k in ('a','img') and 'ideavalu.com' in d.get('href',d.get('src',''))]
     assert len(ideavalu)==2*int(code=='ja' and slug=='spectrum-meter'),f
     if ideavalu:
