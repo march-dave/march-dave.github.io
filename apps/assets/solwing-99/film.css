@@ -9,31 +9,22 @@
 }
 .film-jump:hover,.film-youtube:hover { text-decoration:underline;text-underline-offset:4px }
 #film {
-  display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2fr);
-  margin-top:28px;gap:4%;padding:3.5%;border-radius:26px;
-  background:linear-gradient(115deg,#142241,#0b1020);color:white;
+  margin-top:28px;padding:0 clamp(14px,2vw,26px) clamp(14px,2vw,26px);
+  background:var(--ink);border-radius:26px;color:white;
 }
-#film .film-kicker {
-  display:flex;align-items:center;gap:9px;font-size:15px;font-weight:700;
-  color:var(--mint);line-height:1.35;
+#film .film-info,.film-meta,.film-youtube {
+  display:flex;align-items:center;gap:16px;
 }
+#film .film-info { justify-content:space-between;padding:18px 4px }
 #film h2 {
-  margin:12px 0 24px;font-size:clamp(26px,2.55vw,36px);line-height:1.2;
+  font-size:clamp(23px,2.1vw,32px);line-height:1.25;
   text-wrap:balance;overflow-wrap:anywhere;
 }
 [dir=rtl] #film h2 { text-align:right }
-#film-label { color:#c3cfe5;font-size:14px;font-weight:600;margin-bottom:6px }
-.film-options { display:flex;flex-wrap:wrap;gap:6px 12px }
-.film-options a { text-decoration:underline }
-.film-options select {
-  font:inherit;color:white;color-scheme:dark;background:#223153;cursor:pointer;
-  border:1px solid #64779b;border-radius:10px;max-width:100%;width:245px;
-  min-height:46px;padding:8px 12px;
-}
-.film-options select:hover { border-color:var(--mint) }
+.film-meta { color:#c3cfe5;font-size:14px;flex-shrink:0 }
+.film-meta time { color:var(--mint);font-weight:700;font-variant-numeric:tabular-nums }
 #film .film-youtube {
-  display:inline-flex;align-items:center;gap:6px;margin-top:16px;
-  min-height:36px;font-size:15px;font-weight:650;color:white;
+  gap:6px;min-height:40px;font-size:15px;font-weight:650;color:white;
 }
 .film-screen iframe,.film-poster,.film-poster img {
   display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border-radius:16px;
@@ -49,10 +40,10 @@
 }
 .film-poster:is(:hover,:focus-visible) .film-play { background:var(--mint);border-color:var(--mint);color:var(--ink) }
 #film :focus-visible { outline-color:var(--mint) }
-@media(max-width:800px) {
-  #film { grid-template-columns:minmax(0,1fr);gap:16px;padding:24px 19px 19px }
-  #film h2 { margin:10px 0 18px }
-  .film-options select { width:100% }
-  #film .film-youtube { margin-top:10px }
+@media(max-width:740px) {
+  #film { border-radius:20px }
+  #film .film-info { display:block;padding:18px 3px 8px }
+  .film-meta { flex-wrap:wrap;gap:0 10px;margin-top:4px }
+  #film .film-youtube { margin-inline-start:auto;font-size:14px }
   .film-screen iframe,.film-poster,.film-poster img { border-radius:10px }
 }

@@ -20,57 +20,55 @@ FILMS = {
     'pl': ('hxR7YrQgT6A', 'Twoja gwiazdka wskazała nam drogę do domu'),
 }
 
-# Watch link, audio selector and direct YouTube link in the page's language.
+# Film shortcut and direct YouTube link in the page language.
 LABELS = {
-    'en': ('Watch the short film', 'Audio language', 'Watch on YouTube'),
-    'ko': ('단편 영화 보기', '음성 언어', 'YouTube에서 보기'),
-    'ja': ('短編映画を観る', '音声言語', 'YouTube で観る'),
-    'zh-Hans': ('观看短片', '音频语言', '在 YouTube 上观看'),
-    'zh-Hant': ('觀看短片', '音訊語言', '在 YouTube 上觀看'),
-    'es': ('Ver el cortometraje', 'Idioma del audio', 'Ver en YouTube'),
-    'pt-BR': ('Assistir ao curta', 'Idioma do áudio', 'Assistir no YouTube'),
-    'fr': ('Voir le court métrage', 'Langue audio', 'Voir sur YouTube'),
-    'de': ('Kurzfilm ansehen', 'Audiosprache', 'Auf YouTube ansehen'),
-    'it': ('Guarda il cortometraggio', 'Lingua audio', 'Guarda su YouTube'),
-    'id': ('Tonton film pendek', 'Bahasa audio', 'Tonton di YouTube'),
-    'hi': ('लघु फ़िल्म देखें', 'ऑडियो की भाषा', 'YouTube पर देखें'),
-    'ar': ('شاهد الفيلم القصير', 'لغة الصوت', 'شاهد على YouTube'),
-    'tr': ('Kısa filmi izle', 'Ses dili', 'YouTube’da izle'),
-    'ro': ('Vezi scurtmetrajul', 'Limba audio', 'Vezi pe YouTube'),
-    'hu': ('Kisfilm megtekintése', 'Hang nyelve', 'Megtekintés a YouTube-on'),
-    'ru': ('Смотреть короткометражку', 'Язык озвучки', 'Смотреть на YouTube'),
-    'th': ('ชมภาพยนตร์สั้น', 'ภาษาของเสียง', 'ชมบน YouTube'),
-    'vi': ('Xem phim ngắn', 'Ngôn ngữ âm thanh', 'Xem trên YouTube'),
-    'fa': ('تماشای فیلم کوتاه', 'زبان صدا', 'تماشا در YouTube'),
+    'en': ('Watch the short film', 'Watch on YouTube'),
+    'ko': ('단편 영화 보기', 'YouTube에서 보기'),
+    'ja': ('短編映画を観る', 'YouTube で観る'),
+    'zh-Hans': ('观看短片', '在 YouTube 上观看'),
+    'zh-Hant': ('觀看短片', '在 YouTube 上觀看'),
+    'es': ('Ver el cortometraje', 'Ver en YouTube'),
+    'pt-BR': ('Assistir ao curta', 'Assistir no YouTube'),
+    'fr': ('Voir le court métrage', 'Voir sur YouTube'),
+    'de': ('Kurzfilm ansehen', 'Auf YouTube ansehen'),
+    'it': ('Guarda il cortometraggio', 'Guarda su YouTube'),
+    'id': ('Tonton film pendek', 'Tonton di YouTube'),
+    'hi': ('लघु फ़िल्म देखें', 'YouTube पर देखें'),
+    'ar': ('شاهد الفيلم القصير', 'شاهد على YouTube'),
+    'tr': ('Kısa filmi izle', 'YouTube’da izle'),
+    'ro': ('Vezi scurtmetrajul', 'Vezi pe YouTube'),
+    'hu': ('Kisfilm megtekintése', 'Megtekintés a YouTube-on'),
+    'ru': ('Смотреть короткометражку', 'Смотреть на YouTube'),
+    'th': ('ชมภาพยนตร์สั้น', 'ชมบน YouTube'),
+    'vi': ('Xem phim ngắn', 'Xem trên YouTube'),
+    'fa': ('تماشای فیلم کوتاه', 'تماشا در YouTube'),
 }
 
 
-def render(code, asset, names, icon):
-    watch, audio, youtube = map(e, LABELS[code])
+def render(code, asset, icon):
+    watch, youtube = map(e, LABELS[code])
     language = code if code in FILMS else 'en'
     video, title = FILMS[language]
-    url = 'https://www.youtube.com/watch?v='
+    url = 'https://www.youtube.com/watch?v=' + video
     folder = asset + 'solwing-99/'
     external = 'target="_blank" rel="noopener noreferrer"'
     duration = '<time datetime="PT4M49S" dir="ltr">4:49</time>'
     jump = f'<a class="film-jump" href="#film">{icon("play")}{watch} {duration}</a>'
-    # These links also work when scripting is disabled.
-    links = ''.join(
-        f'<a lang="{lang}" data-title="{e(name)}" data-poster="{folder}{lang}.jpg" '
-        f'href="{url}{key}" {external}>{e(names[lang])}</a>'
-        for lang, (key, name) in FILMS.items()
-    )
+    fallback = '<bdi lang="en">English</bdi>' if code != language else ''
+    # Preserve the previously shared Polish URL. There is no Polish catalog locale.
+    polish = ''
+    if code == 'en':
+        key, name = FILMS['pl']
+        polish = f' data-pl-video="{key}" data-pl-title="{e(name)}" data-pl-poster="{folder}pl.jpg"'
     panel = f"""
-<section id="film" aria-labelledby="film-title">
+<section id="film" aria-labelledby="film-title"{polish}>
 <div class="film-info">
-<p class="film-kicker">{watch} <span aria-hidden="true">·</span> {duration}</p>
-<h2 id="film-title" lang="{language}" dir="auto" aria-live="polite">{e(title)}</h2>
-<div id="film-label">{audio}</div>
-<div class="film-options">{links}</div>
-<a class="film-youtube" href="{url}{video}" {external}>{youtube} {icon("out")}</a>
+<h2 id="film-title" lang="{language}" dir="auto">{e(title)}</h2>
+<div class="film-meta">{duration}{fallback}
+<a class="film-youtube" href="{url}" {external}>{youtube} {icon("out")}</a></div>
 </div>
 <div class="film-screen">
-<a class="film-poster" href="{url}{video}" {external} aria-labelledby="film-play film-title">
+<a class="film-poster" href="{url}" {external} aria-labelledby="film-play film-title">
 <span id="film-play" hidden>{watch}</span>
 <img src="{folder}{language}.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
 <span class="film-play">{icon("play")}</span></a>

@@ -290,21 +290,19 @@ for f,p in pages.items():
     show_film=slug=='solwing-99' and not topic
     assert ('film' in p.ids)==show_film,f
     film_assets='/apps/assets/solwing-99/'
-    for item in ('film.css','film.js'):
+    for item in ('film.css?v=2','film.js?v=2'):
         assert p.links.count(film_assets+item)==int(show_film),f
     if show_film:
-        versions={d['lang']:d for k,d in p.tags if k=='a' and 'data-poster' in d}
-        assert len(versions)==len({a['href'] for a in versions.values()})==15,f
-        assert set(versions)==set(solwing.FILMS),f
-        for lang,(video,title) in solwing.FILMS.items():
-            version=versions[lang]
-            assert version['href']=='https://www.youtube.com/watch?v='+video,f
-            assert version['data-title']==title and version['data-poster']==film_assets+lang+'.jpg',f
-            assert (site/version['data-poster'].lstrip('/')).is_file(),f
-        default=versions.get(code,versions['en'])
-        assert p.links.count('#film')==p.links.count(default['data-poster'])==1,f
-        assert p.links.count(default['href'])==3 and 'iframe' not in tags,f
-        assert any(d.get('id')=='film-title' and d['lang']==default['lang'] for _,d in p.tags),f
+        language=code if code in solwing.FILMS else 'en'
+        video,title=solwing.FILMS[language]
+        watch='https://www.youtube.com/watch?v='+video
+        assert p.links.count('#film')==p.links.count(film_assets+language+'.jpg')==1,f
+        assert [d['href'] for k,d in p.tags if d.get('class') in ('film-poster','film-youtube')]==[watch,watch],f
+        assert 'select' not in tags and 'iframe' not in tags and 'film-label' not in p.ids,f
+        assert not any('film-options' in d.get('class','') for _,d in p.tags),f
+        assert any(d.get('id')=='film-title' and d['lang']==language for _,d in p.tags),f
+        assert [d['data-pl-video'] for _,d in p.tags if 'data-pl-video' in d]==([solwing.FILMS['pl'][0]] if code=='en' else []),f
+        assert (site/film_assets.lstrip('/')/'pl.jpg').is_file(),f
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f

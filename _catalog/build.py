@@ -300,7 +300,7 @@ def write(lang, app=None, topic=None):
             # PixelPicked verifies the live image URL on the game's website.
             pixelpicked = film_jump = film_panel = ''
             if slug == 'solwing-99' and not topic:
-                film_jump, film_panel = solwing.render(code, asset, APP_LANGUAGE_NAMES, icon)
+                film_jump, film_panel = solwing.render(code, asset, icon)
                 pixelpicked = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>"""
             launch_badge = ''
@@ -386,7 +386,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if slug == 'solwing-99' and not topic:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css">'
-        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css"><script defer src="{asset}solwing-99/film.js"></script>'
+        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=2"><script defer src="{asset}solwing-99/film.js?v=2"></script>'
     if mango or hunt:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
