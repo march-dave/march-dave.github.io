@@ -1,3 +1,3 @@
-#pixelpicked{display:block;width:min(100%,250px);margin-top:16px;border-radius:9px}
-#pixelpicked img{display:block;width:100%;height:auto}
-#pixelpicked:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
+#pixelpicked{display:block;width:min(100%,202px);border-radius:10px}
+#pixelpicked img{display:block;width:100%;height:44px;object-fit:contain}
+#pixelpicked:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:-1px}

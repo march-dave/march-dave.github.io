@@ -171,6 +171,7 @@ def write(lang, app=None, topic=None):
     if not app:
         landing(lang,card)
     listings = skreela.app_navi_badge(code) if slug == 'skreela' and not topic else ''
+    is_solwing = slug == 'solwing-99' and not topic
     hunt = slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     if hunt:
         listings += f"""<a id="producthunt" lang="en" dir="ltr" href="https://www.producthunt.com/posts/{slug}" target="_blank" rel="noopener noreferrer">
@@ -297,11 +298,11 @@ def write(lang, app=None, topic=None):
                 description = f'{intro} {free_use["heading"]}. {free_use["text"]}'
             labels = details.get('screenLabels', [f'{tr("screen")} {i}' for i in range(1,len(images)+1)])
             gallery=''.join(zoom(asset+image,f'{display_name} · {label}') for image,label in zip(images,labels,strict=True))
-            # PixelPicked verifies the live image URL on the game's website.
-            pixelpicked = film_jump = film_panel = ''
-            if slug == 'solwing-99' and not topic:
+            film_jump = film_panel = ''
+            if is_solwing:
                 film_jump, film_panel = solwing.render(code, asset, icon)
-                pixelpicked = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
+                # Keep the verified live badge in the shared row below the instructions.
+                listings += """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>"""
             launch_badge = ''
             if slug == 'spectrum-meter' and code == 'en':
@@ -328,7 +329,7 @@ def write(lang, app=None, topic=None):
                 product_links = f'<div class="product-links">{product_links}</div>'
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
-<p class="intro">{e(intro)}</p>{offer}{store(app)}{pixelpicked}{film_jump}{app_languages(app)}
+<p class="intro">{e(intro)}</p>{offer}{store(app)}{film_jump}{app_languages(app)}
 <h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>
 <div class="screens">{gallery}</div></section>{film_panel}"""
         if slug=='sumfall-10':
@@ -384,10 +385,10 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}free-use.css">'
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
-    if slug == 'solwing-99' and not topic:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css">'
+    if is_solwing:
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=2">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=2"><script defer src="{asset}solwing-99/film.js?v=2"></script>'
-    if mango or hunt:
+    if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'

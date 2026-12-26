@@ -306,7 +306,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=2')==int(show_pixelpicked),f
     if pixelpicked:
         link,badge=pixelpicked
         assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f
@@ -315,7 +315,9 @@ for f,p in pages.items():
         assert 'PixelPicked' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
         assert (badge['width'],badge['height'])==('250','54'),f
         intro=f.read_text().split('</section>',1)[0]
-        assert intro.index('class="btn primary"') < intro.index('id="pixelpicked"') < intro.index('<h2>'),f
+        before,row=intro.split('<div class="product-links">')
+        assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
+        assert before.endswith('</p>') and 'id="pixelpicked"' in row.split('</div>',1)[0],f
     ideavalu=[d for k,d in p.tags if k in ('a','img') and 'ideavalu.com' in d.get('href',d.get('src',''))]
     assert len(ideavalu)==2*int(code=='ja' and slug=='spectrum-meter'),f
     if ideavalu:
@@ -340,7 +342,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    assert p.links.count('/apps/assets/badges/listings.css?v=5')==int(mango or hunt),f
+    assert p.links.count('/apps/assets/badges/listings.css?v=5')==int(mango or hunt or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
         anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'
