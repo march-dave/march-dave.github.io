@@ -288,6 +288,7 @@ for f,p in pages.items():
     supported=apps.get(slug,{}).get('languages',[])
     assert [d['data-language'] for k,d in p.tags if 'data-language' in d]==supported
     show_film=slug=='solwing-99' and not topic
+    assert p.links.count('https://imho.run/')==int(show_film and code=='en'),f
     assert ('film' in p.ids)==show_film,f
     film_assets='/apps/assets/solwing-99/'
     for item in ('film.css?v=2','film.js?v=2'):

@@ -392,6 +392,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
+    # Developer verification on the canonical English game page only.
+    footer_extra = '<a href="https://imho.run/" rel="nofollow noreferrer">imho.run</a>' if is_solwing and code == 'en' else ''
     root=OUT/f
     root.parent.mkdir(parents=True,exist_ok=True)
     root.write_text(f"""<!doctype html>
@@ -406,7 +408,7 @@ def write(lang, app=None, topic=None):
 <nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#{guide_anchor}">{guide_title}</a><a href="{guide}#{help_anchor}">{tr("faq")}</a></nav>
 <div class="links">{switch(lang,lambda n: link(route,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
-<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a></div></footer></body></html>""",encoding='utf8')
+<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a>{footer_extra}</div></footer></body></html>""",encoding='utf8')
 
 def landing(lang, card):
     def tr(key): return locales[lang]['ui'][key]
