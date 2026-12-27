@@ -319,8 +319,7 @@ def write(lang, app=None, topic=None):
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
             product_links = listings + review_badge(app)
-            if 'press' in app:
-                press = app['press']
+            for press in app.get('press', []):
                 product_links += f"""
 <a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
 <span>Featured in</span> <strong>{e(press['publisher'])}</strong></a>"""
@@ -386,7 +385,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=3">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=4">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=2"><script defer src="{asset}solwing-99/film.js?v=2"></script>'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
