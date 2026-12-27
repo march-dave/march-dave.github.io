@@ -301,9 +301,11 @@ def write(lang, app=None, topic=None):
             film_jump = film_panel = ''
             if is_solwing:
                 film_jump, film_panel = solwing.render(code, asset, icon)
-                # Keep the verified live badge in the shared row below the instructions.
+                # Keep both live directory badges above the press links.
                 listings += """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
-<img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>"""
+<img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>
+<a id="projpilot" lang="en" dir="ltr" href="https://projpilot.com/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
+<img src="https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&amp;size=md" width="185" height="50" alt="Solwing 99: Space Shooter on ProjPilot" referrerpolicy="no-referrer"></a>"""
             launch_badge = ''
             if slug == 'spectrum-meter' and code == 'en':
                 launch_badge = (
@@ -385,7 +387,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=4">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=5">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'

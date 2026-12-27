@@ -155,7 +155,10 @@ for f,p in pages.items():
             assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
             assert f"<span>Featured in</span> <strong>{item['publisher']}</strong></a>" in row,f
         if slug=='solwing-99':
-            expected_links=['https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter']
+            expected_links=[
+                'https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',
+                'https://projpilot.com/games/solwing-99-space-shooter/'
+            ]
         else:
             assert '<cite' not in content and '<time' not in content,f
             expected_links=['https://www.producthunt.com/posts/spectrum-meter']
@@ -323,7 +326,16 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=4')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=5')==int(show_pixelpicked),f
+    projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
+    assert len(projpilot)==2*int(show_pixelpicked),f
+    if projpilot:
+        link,badge=projpilot
+        assert link['id']=='projpilot' and link['target']=='_blank',f
+        assert set(link['rel'].split())=={'noopener','noreferrer'},f
+        assert badge['src']=='https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&size=md',f
+        assert 'ProjPilot' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
+        assert (badge['width'],badge['height'])==('185','50'),f
     if pixelpicked:
         link,badge=pixelpicked
         assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f
