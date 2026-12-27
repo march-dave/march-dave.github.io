@@ -345,6 +345,11 @@
     "slug": "solwing-99",
     "title": "Solwing 99: Space Shooter",
     "name": "Solwing 99",
+    "press": {
+      "id": "gamenewsdaily",
+      "publisher": "GameNewsDaily",
+      "url": "https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/"
+    },
     "privacy": "https://solwing99-davelee.web.app/",
     "count": 3,
     "languages": [

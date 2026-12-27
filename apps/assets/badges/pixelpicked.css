@@ -1,3 +1,10 @@
 #pixelpicked{display:block;width:min(100%,202px);border-radius:10px}
 #pixelpicked img{display:block;width:100%;height:44px;object-fit:contain}
 #pixelpicked:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:-1px}
+
+/* Keep the live badge and press name readable without scrolling the row. */
+.product .product-links:has(>#gamenewsdaily){flex-wrap:wrap;overflow:visible}
+.product-links:has(>#gamenewsdaily)>a{flex:1 1 134px;max-width:202px;zoom:1}
+#gamenewsdaily{container-type:inline-size}
+#gamenewsdaily strong{font-size:min(25px,12cqw)}
+#gamenewsdaily:focus-visible{outline:2px solid var(--blue);outline-offset:2px}

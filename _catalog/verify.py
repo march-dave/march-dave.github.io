@@ -135,24 +135,31 @@ for f,p in pages.items():
             assert tracker['data-page']=='home' and 'data-app' not in tracker and 'data-package-id' not in tracker,f
         scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
         assert scripts[0]==tracker['src'],f
-    coverage=[d for k,d in p.tags if k=='a' and 'hortidaily.com' in d.get('href','')]
-    show_press=slug=='spectrum-meter' and not topic
+    coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link']
+    show_press=slug in ('spectrum-meter','solwing-99') and not topic
     assert len(coverage)==p.links.count('/apps/assets/press.css?v=5')==int(show_press),f
     if show_press:
         press=apps[slug]['press']
         link=coverage[0]
-        assert link['href']==press['url']=='https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/',f
-        assert link['id']=='hortidaily' and link['lang']=='en' and link['dir']=='ltr',f
+        assert link['href']==press['url'] and p.links.count(press['url'])==1,f
+        assert link['id']==press['id'] and link['lang']=='en' and link['dir']=='ltr',f
         assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
         content=f.read_text()
         row=content.split('<div class="product-links">',1)[1].split('</div>',1)[0]
-        assert '<span>Featured in</span>' in row and '<strong>HortiDaily</strong></a>' in row,f
-        assert '<cite' not in content and '<time' not in content,f
-        expected_links=['https://www.producthunt.com/posts/spectrum-meter',press['url']]
-        if code=='en':
-            expected_links.append('https://fazier.com')
-        if code=='ja':
-            expected_links.append('https://www.ideavalu.com/p/spectrum-meter')
+        assert '<span>Featured in</span>' in row and f"<strong>{press['publisher']}</strong></a>" in row,f
+        if slug=='solwing-99':
+            assert (press['id'],press['publisher'])==('gamenewsdaily','GameNewsDaily'),f
+            assert press['url']=='https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/',f
+            expected_links=['https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',press['url']]
+        else:
+            assert (press['id'],press['publisher'])==('hortidaily','HortiDaily'),f
+            assert press['url']=='https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/',f
+            assert '<cite' not in content and '<time' not in content,f
+            expected_links=['https://www.producthunt.com/posts/spectrum-meter',press['url']]
+            if code=='en':
+                expected_links.append('https://fazier.com')
+            if code=='ja':
+                expected_links.append('https://www.ideavalu.com/p/spectrum-meter')
         assert re.findall(r'<a [^>]*href="([^"]+)"',row)==expected_links,f
     appnavi=[d for k,d in p.tags if k in ('a','img') and 'appnavi.dev' in d.get('href',d.get('src',''))]
     assert len(appnavi)==2*int(slug=='skreela' and not topic),f
@@ -307,7 +314,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=2')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=3')==int(show_pixelpicked),f
     if pixelpicked:
         link,badge=pixelpicked
         assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f

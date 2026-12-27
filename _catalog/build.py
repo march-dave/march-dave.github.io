@@ -386,7 +386,7 @@ def write(lang, app=None, topic=None):
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=2">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=3">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=2"><script defer src="{asset}solwing-99/film.js?v=2"></script>'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
