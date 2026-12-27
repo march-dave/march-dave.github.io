@@ -27,14 +27,15 @@
   gap:6px;min-height:40px;font-size:15px;font-weight:650;color:white;
 }
 .film-screen iframe,.film-poster,.film-poster img {
-  display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border-radius:16px;
+  display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;
 }
-.film-screen iframe { border:0;background:#000 }
+.film-screen iframe { border:0;background:#000;min-height:200px }
 .film-poster img { object-fit:contain }
 .film-poster { position:relative;background:#080d19 }
 .film-play {
-  position:absolute;inset:0;margin:auto;display:grid;place-items:center;
-  width:clamp(52px,5vw,76px);aspect-ratio:1;border-radius:50%;
+  --edge:clamp(12px,2vw,28px);
+  position:absolute;left:var(--edge);bottom:var(--edge);display:grid;place-items:center;
+  width:clamp(44px,6vw,76px);aspect-ratio:1;border-radius:50%;
   background:#10192ded;color:white;box-shadow:0 4px 22px #0006;
   border:2px solid #fffd;font-size:clamp(21px,2.2vw,32px);
 }

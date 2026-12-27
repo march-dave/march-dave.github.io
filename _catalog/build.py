@@ -386,7 +386,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=4">'
-        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=2"><script defer src="{asset}solwing-99/film.js?v=2"></script>'
+        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
     if slug == 'spectrum-meter':
@@ -466,6 +466,12 @@ def write_sitemap(filename, urls):
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + items + '</urlset>\n', encoding='utf8')
+
+# Older links and cached pages still reference the language-specific poster URLs.
+film_dir = OUT / 'assets' / 'solwing-99'
+poster = (film_dir / 'pilot.jpg').read_bytes()
+for locale in solwing.FILMS:
+    (film_dir / f'{locale}.jpg').write_bytes(poster)
 
 topics = {'ble-finder':ble.GUIDES, 'magnetometer':magnetometer.GUIDES, 'skreela':skreela.GUIDES}
 locations = [DOMAIN+'/sumfall/']

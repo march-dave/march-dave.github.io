@@ -7,7 +7,6 @@
   if (film.dataset.plVideo && new URLSearchParams(location.search).get('film') === 'pl') {
     title.lang = 'pl';
     title.textContent = film.dataset.plTitle;
-    poster.querySelector('img').src = film.dataset.plPoster;
     poster.href = 'https://www.youtube.com/watch?v=' + film.dataset.plVideo;
     film.querySelector('.film-youtube').href = poster.href;
   }

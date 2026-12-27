@@ -302,19 +302,24 @@ for f,p in pages.items():
     assert p.links.count('https://imho.run/')==int(show_film and code=='en'),f
     assert ('film' in p.ids)==show_film,f
     film_assets='/apps/assets/solwing-99/'
-    for item in ('film.css?v=2','film.js?v=2'):
+    for item in ('film.css?v=3','film.js?v=3'):
         assert p.links.count(film_assets+item)==int(show_film),f
     if show_film:
         language=code if code in solwing.FILMS else 'en'
         video,title=solwing.FILMS[language]
         watch='https://www.youtube.com/watch?v='+video
-        assert p.links.count('#film')==p.links.count(film_assets+language+'.jpg')==1,f
+        assert p.links.count('#film')==p.links.count(film_assets+'pilot.jpg')==1,f
+        assert not any('data-pl-poster' in d for _,d in p.tags),f
         assert [d['href'] for k,d in p.tags if d.get('class') in ('film-poster','film-youtube')]==[watch,watch],f
         assert 'select' not in tags and 'iframe' not in tags and 'film-label' not in p.ids,f
         assert not any('film-options' in d.get('class','') for _,d in p.tags),f
         assert any(d.get('id')=='film-title' and d['lang']==language for _,d in p.tags),f
         assert [d['data-pl-video'] for _,d in p.tags if 'data-pl-video' in d]==([solwing.FILMS['pl'][0]] if code=='en' else []),f
-        assert (site/film_assets.lstrip('/')/'pl.jpg').is_file(),f
+        if code=='en':
+            film_dir=site/film_assets.lstrip('/')
+            poster=(film_dir/'pilot.jpg').read_bytes()
+            for locale in solwing.FILMS:
+                assert (film_dir/f'{locale}.jpg').read_bytes()==poster,locale
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f

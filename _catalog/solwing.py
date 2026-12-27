@@ -1,4 +1,4 @@
-"""Localized SOLWING 99 short film panel. Poster files use the film's language code."""
+"""Localized SOLWING 99 short films with one text-free poster."""
 from html import escape as e
 
 # Full versions on @ysangy, not the promotional Shorts.
@@ -59,7 +59,7 @@ def render(code, asset, icon):
     polish = ''
     if code == 'en':
         key, name = FILMS['pl']
-        polish = f' data-pl-video="{key}" data-pl-title="{e(name)}" data-pl-poster="{folder}pl.jpg"'
+        polish = f' data-pl-video="{key}" data-pl-title="{e(name)}"'
     panel = f"""
 <section id="film" aria-labelledby="film-title"{polish}>
 <div class="film-info">
@@ -70,7 +70,7 @@ def render(code, asset, icon):
 <div class="film-screen">
 <a class="film-poster" href="{url}" {external} aria-labelledby="film-play film-title">
 <span id="film-play" hidden>{watch}</span>
-<img src="{folder}{language}.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+<img src="{folder}pilot.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
 <span class="film-play">{icon("play")}</span></a>
 </div></section>"""
     return jump, panel
