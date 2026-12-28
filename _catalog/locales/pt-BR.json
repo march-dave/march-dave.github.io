@@ -33,7 +33,7 @@
     "saveBody": "Quando encontrar, toque no lápis e dê um nome fácil de lembrar, como “Chaves”.",
     "conditions": "O aparelho precisa estar ligado e emitir Bluetooth de baixa energia dentro do alcance. Um estojo fechado pode interromper o sinal. O indicador mostra a intensidade relativa, sem medir a distância exata nem a posição GPS.",
     "guideTitle": "Como encontrar um dispositivo BLE próximo",
-    "version": "BLE Finder 1.2.1 em inglês. Nomes e leituras de sinal são exemplos.",
+    "version": "BLE Finder 1.2.3 em português do Brasil. Os nomes dos dispositivos e os níveis de sinal são exemplos.",
     "video": "2FR-nsHfqjM",
     "watch": "Ver tutorial no YouTube (em inglês)",
     "strength": "Qual é a intensidade do sinal?",

@@ -33,7 +33,7 @@
     "saveBody": "点击铅笔图标，输入容易辨认的名称，例如“钥匙”。",
     "conditions": "设备必须已开机并在范围内发送低功耗蓝牙信号。关闭耳机盒可能会中断信号。读数表示相对强度，无法提供精确距离或 GPS 位置。",
     "guideTitle": "如何寻找附近的低功耗蓝牙设备",
-    "version": "BLE Finder 1.2.1 英文界面。设备名称和信号读数为示例。",
+    "version": "BLE Finder 1.2.3 简体中文界面。设备名称和信号读数为示例。",
     "video": "2FR-nsHfqjM",
     "watch": "在 YouTube 观看英文教程",
     "strength": "信号有多强？",

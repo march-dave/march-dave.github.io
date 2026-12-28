@@ -33,7 +33,7 @@
     "saveBody": "Touchez le crayon et entrez un nom facile à reconnaître, par exemple « Clés ».",
     "conditions": "L’appareil doit être allumé et émettre en BLE à portée du téléphone. Un boîtier fermé peut couper le signal. La jauge ne donne ni distance exacte ni position GPS.",
     "guideTitle": "Retrouver un appareil BLE à proximité",
-    "version": "BLE Finder 1.2.1 en anglais. Les noms et les mesures sont des exemples.",
+    "version": "BLE Finder 1.2.3 en français. Les noms des appareils et les mesures du signal sont des exemples.",
     "video": "2FR-nsHfqjM",
     "watch": "Voir le tutoriel en anglais sur YouTube",
     "strength": "Quelle est la force du signal ?",

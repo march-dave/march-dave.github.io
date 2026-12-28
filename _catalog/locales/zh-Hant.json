@@ -33,7 +33,7 @@
     "saveBody": "點選鉛筆圖示，輸入容易辨認的名稱，例如「鑰匙」。",
     "conditions": "裝置必須已開機並在範圍內傳送低功耗藍牙訊號。關閉耳機盒可能會中斷訊號。讀數表示相對強度，無法提供精確距離或 GPS 位置。",
     "guideTitle": "如何尋找附近的低功耗藍牙裝置",
-    "version": "BLE Finder 1.2.1 英文版畫面。裝置名稱和訊號讀數為範例。",
+    "version": "BLE Finder 1.2.3 繁體中文版畫面。裝置名稱和訊號讀數為範例。",
     "video": "2FR-nsHfqjM",
     "watch": "在 YouTube 觀看英文教學",
     "strength": "訊號有多強？",

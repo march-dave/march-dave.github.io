@@ -262,8 +262,11 @@ for f,p in pages.items():
         assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js?v=2')==int(catalog and slug in ('','ble-finder')),f
-    for resource in ('guide.js','guide.css'):
-        assert p.links.count(ble_assets+resource+'?v=2')==int(slug=='ble-finder'),f
+    for resource in ('guide.css?v=3','guide.js?v=2'):
+        assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
+    ble_locale = code if code in apps['ble-finder']['languages'] else 'en'
+    if catalog and not slug:
+        assert ble_assets+f'{ble_locale.lower()}-123-03.webp' in p.links,f
     if slug=='ble-finder':
         strings=translations[code]['ble']
         assert set(strings)==set(translations['en']['ble']),code
@@ -271,7 +274,13 @@ for f,p in pages.items():
         assert all(v.strip() for k,v in strings.items() if k!='guides'),code
         assert set(d['data-topic'] for k,d in p.tags if 'data-topic' in d)==set(ble.GUIDES)-{topic},f
         assert ('check' in p.ids)==(not topic),f
-        assert '1.1.4' not in f.read_text() and '1.2.1' in f.read_text(),f
+        assert all(old not in f.read_text() for old in ('1.1.4','1.2.1','-121-')),f
+        assert '1.2.3' in translations[code]['ui']['version'] and escape(translations[code]['ui']['version']) in f.read_text(),f
+        expected_links = [urlsplit(alts[lc]).path for lc in apps[slug]['languages'] if lc!=code]
+        assert [d['href'] for k,d in p.tags if k=='a' and d.get('class')=='ble-language']==expected_links,f
+        screen_ids = [ble.GUIDES[topic][1]] if topic else ['03','01','03','04']
+        sources = [d['src'] for k,d in p.tags if k=='img' and d.get('src','').startswith(ble_assets)]
+        assert sources==[ble_assets+f'{ble_locale.lower()}-123-{n}.webp' for n in screen_ids],f
         if topic:
             content=strings['guides'][topic]
             assert set(content)=={'title','lead','tip'} and all(v.strip() for v in content.values()),f
@@ -281,18 +290,18 @@ for f,p in pages.items():
             assert p.ld[1]['@type']=='Article' and p.ld[1]['description']==content['lead'],f
             assert p.ld[1]['headline']==content['title'] and p.ld[1]['inLanguage']==code,f
             assert p.ld[1]['url']==domain+'/'+f.relative_to(site).parent.as_posix()+'/',f
-            assert p.ld[1]['image']==domain+'/apps/assets/'+ble.shot(code,ble.GUIDES[topic][1]),f
+            assert p.ld[1]['image']==domain+'/apps/assets/'+ble.shot(ble_locale,ble.GUIDES[topic][1]),f
             assert urlsplit(p.ld[1]['image']).path in p.links,f
         else:
             assert {d.get('data-outcome') for _,d in p.tags if 'data-outcome' in d}=={'off','away','ready','closed','maybe'},f
             assert tags.count('select')==4 and tags.count('form')==1
-            assert all('/apps/assets/'+ble.shot(code,i) in p.links for i in ('01','02','04')),f
+            assert all('/apps/assets/'+ble.shot(ble_locale,i) in p.links for i in ('01','03','04')),f
         if topic:
             assert p.ld[0]['screenshot']==[p.ld[1]['image']],f
             assert p.ld[2]['@type']=='BreadcrumbList' and p.ld[2]['itemListElement'][-1]['item']==p.ld[1]['url'],f
             assert any(href.endswith('/ble-finder/#check') for href in p.links),f
         else:
-            assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(code,n) for n in ('01','02','04')],f
+            assert p.ld[0]['screenshot']==[domain+'/apps/assets/'+ble.shot(ble_locale,n) for n in ('01','03','04')],f
     referral_scripts = [d for k,d in p.tags if k=='script' and d.get('src')=='/apps/assets/spectrum-referrals.js?v=2']
     assert len(referral_scripts)==int(slug=='spectrum-meter'),f
     if referral_scripts:

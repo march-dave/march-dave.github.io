@@ -1,5 +1,9 @@
 /* BLE Finder guides use the catalog's type, colors and focus treatment. */
-.ble-jump, .ble-parent, .check-result a { text-decoration: underline; text-underline-offset: .23em; }
+.ble-language, .ble-jump, .ble-parent, .check-result a { text-decoration: underline; text-underline-offset: .23em; }
+.ble-language { display: inline-block; color: var(--blue); padding-block: 3px; }
+.hero .ble-language { color: var(--mint); }
+.ble-language:is(:hover,:focus-visible) { text-decoration-thickness: 2px; }
+.app-languages p > bdi { font-weight: 700; }
 .ble-jump { flex-basis: 100%; color: var(--mint); font-weight: 640; padding-block: 5px; }
 .ble-topics, .ble-check { margin-block-start: clamp(34px, 4vw, 56px); }
 .ble-topics > div {

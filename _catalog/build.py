@@ -161,7 +161,12 @@ def write(lang, app=None, topic=None):
         supported = a.get('languages', [])
         if not supported:
             return ''
-        labels = ' · '.join(f'<bdi data-language="{lc}" lang="{lc}">{APP_LANGUAGE_NAMES[lc]}</bdi>' for lc in supported)
+        def label(lc):
+            name = f'<bdi data-language="{lc}" lang="{lc}">{e(APP_LANGUAGE_NAMES[lc])}</bdi>'
+            if a['slug'] != 'ble-finder' or lc == code:
+                return name
+            return f'<a class="ble-language" href="{link(route, CODES.index(lc))}">{name}</a>'
+        labels = ' · '.join(label(lc) for lc in supported)
         version = f' · <bdi dir="ltr">v{e(a["languagesSince"])}+</bdi>' if a.get('languagesSince') else ''
         return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)}){version}</summary><p>{labels}</p></details>'
     def card(a):
@@ -187,6 +192,7 @@ def write(lang, app=None, topic=None):
 <small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>{listings}</div>"""
     elif hunt and slug == 'skreela':
         listings = f'<div class="listing-badges">{listings}</div>'
+    ble_locale = code if code in BLE['languages'] else 'en'
     def hero(main):
         small = appicon(BLE)+'BLE Finder'
         title = tr("headline")
@@ -199,7 +205,7 @@ def write(lang, app=None, topic=None):
 <div class="actions">{primary}{secondary}</div>{"" if main else app_languages(BLE)}{listings}</div>
 <div class="stage"><div class="orbit" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <span class="token blue">{icon('bt')}</span><span class="token mint">{icon('buds')}</span>
-<div class="phone"><img src="{asset}{ble.shot(code,'02')}" width="1080" height="2160" alt="{alt}"></div></div></section>"""
+<div class="phone"><img src="{asset}{ble.shot(ble_locale,'03')}" width="1080" height="1920" alt="{alt}"></div></div></section>"""
     def faq():
         parts=locales[lang]['faq']
         sections=[tr("find"),tr("signal"),tr("settings")]
@@ -217,9 +223,9 @@ def write(lang, app=None, topic=None):
     def tutorial():
         steps=[
         ('01',tr("scan"), tr("scanBody")),
-        ('02',tr("gauge"), tr("gaugeBody")),
+        ('03',tr("gauge"), tr("gaugeBody")),
         ('04',tr("save"), tr("saveBody"))]
-        blocks=''.join(f'<figure>{zoom(asset+ble.shot(code,n),"BLE Finder · "+h)}<figcaption><h3><span>0{i}</span>{h}</h3><p>{b}</p></figcaption></figure>' for i,(n,h,b) in enumerate(steps,1))
+        blocks=''.join(f'<figure>{zoom(asset+ble.shot(ble_locale,n),"BLE Finder · "+h)}<figcaption><h3><span>0{i}</span>{h}</h3><p>{b}</p></figcaption></figure>' for i,(n,h,b) in enumerate(steps,1))
         conditions=tr("conditions")
         return f"""<section class="steps" id="guide"><h2>{tr("guideTitle")}</h2>
 <p>{conditions}</p><div class="gallery">{blocks}</div>
@@ -258,13 +264,13 @@ def write(lang, app=None, topic=None):
         if slug=='ble-finder':
             title=tr("bleTitle")
             description=overview_description=tr("bleDesc")
-            images = [ble.shot(code, n) for n in ('01','02','04')]
+            images = [ble.shot(ble_locale, n) for n in ('01','03','04')]
             if topic:
-                images = [ble.shot(code, ble.GUIDES[topic][1])]
+                images = [ble.shot(ble_locale, ble.GUIDES[topic][1])]
                 copy = locale['ble']['guides'][topic]
                 title = copy['title']+' | BLE Finder'
                 description = copy['lead']
-                body = ble.article(locale, code, topic, guide, store(BLE), app_languages(BLE), zoom, icon, demo)
+                body = ble.article(locale, ble_locale, topic, guide, store(BLE), app_languages(BLE), zoom, icon, demo)
                 body += ble.topics(locale, guide, icon, topic)
             else:
                 body = hero(False)+ble.topics(locale, guide, icon)+ble.check(locale)+tutorial()+demo()+faq()
@@ -377,7 +383,7 @@ def write(lang, app=None, topic=None):
     # should not count as a visit to BLE Finder.
     head += referral_script((topic or 'overview') if app else 'catalog', app or BLE)
     if slug == 'ble-finder':
-        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=2"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
+        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=3"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
     if slug in ('magnetometer','skreela'):

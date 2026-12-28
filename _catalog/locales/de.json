@@ -33,7 +33,7 @@
     "saveBody": "Tippe auf den Stift und vergib einen Namen wie „Schlüssel“.",
     "conditions": "Das Gerät muss eingeschaltet sein und in Reichweite ein BLE-Signal senden. Ein geschlossenes Ladeetui kann es unterbrechen. Die Anzeige liefert weder eine genaue Entfernung noch GPS-Koordinaten.",
     "guideTitle": "BLE-Geräte in der Nähe finden",
-    "version": "BLE Finder 1.2.1 auf Englisch. Gerätenamen und Messwerte sind Beispiele.",
+    "version": "BLE Finder 1.2.3 auf Deutsch. Gerätenamen und Messwerte sind Beispiele.",
     "video": "2FR-nsHfqjM",
     "watch": "Englisches Video auf YouTube ansehen",
     "strength": "Wie stark ist das Signal?",

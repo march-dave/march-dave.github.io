@@ -33,7 +33,7 @@
     "saveBody": "Apasă creionul și scrie un nume ușor de recunoscut, de exemplu „Chei”.",
     "conditions": "Dispozitivul trebuie să fie pornit și să emită BLE în raza telefonului. O carcasă închisă poate opri semnalul. Indicatorul nu arată distanța exactă sau poziția GPS.",
     "guideTitle": "Cum găsești dispozitive BLE în apropiere",
-    "version": "BLE Finder 1.2.1 în engleză. Numele și valorile semnalului sunt exemple.",
+    "version": "BLE Finder 1.2.3 în engleză. Numele și valorile semnalului sunt exemple.",
     "video": "2FR-nsHfqjM",
     "watch": "Vezi ghidul în engleză pe YouTube",
     "strength": "Cât de puternic este semnalul?",
@@ -362,7 +362,7 @@
       "unnamed-device": {
         "title": "Care dintre dispozitivele fără nume este al meu?",
         "lead": "Unele căști și etichete emit semnale fără nume. Urmărește ID-ul de pe fiecare rând. Semnalul cel mai puternic poate veni de la alt dispozitiv.",
-        "tip": "În BLE Finder 1.2.1, apasă „Compare signals” în timpul scanării. Fă câțiva pași, oprește-te și compară săgețile de lângă fiecare ID. Întoarce-te pe același drum și vezi dacă semnalul aceluiași ID se schimbă din nou."
+        "tip": "În BLE Finder 1.2.3, apasă „Compare signals” în timpul scanării. Fă câțiva pași, oprește-te și compară săgețile de lângă fiecare ID. Întoarce-te pe același drum și vezi dacă semnalul aceluiași ID se schimbă din nou."
       },
       "free-scanner": {
         "title": "Scanare BLE gratuită",

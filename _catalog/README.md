@@ -109,15 +109,19 @@ task guides under each localized BLE Finder URL. Keep the stable English path
 keys in `ble.GUIDES` and translate the titles, leads and practical tips in
 `ble.guides` for every locale. Each task links back to the app guide and the local eligibility check.
 The device-not-showing page covers an empty scan. The unnamed-device page
-explains the signal comparison and uses screenshot 03. Only Korean uses the
-Korean button label. Other guides show the English app button in context.
+explains signal comparison with screenshot 02. Use the actual Android button
+names for each supported locale. In the app language list, each language
+links to the same guide in that language, except the current selection.
 The check uses only predefined choices, without Bluetooth, location or storage.
 All tutorials and FAQs remain readable without JavaScript.
 
-The 1.2.1 screenshots come from the Android app's list and finder screens
-rendered on an emulator using example names and signal readings. Korean uses
-the Korean UI, and the other locales identify the English UI in the caption.
-When changing versions, update the images, caption and signal alt text together.
+The 1.2.3 screenshots are lossless WebP copies of the ad-free Android captures
+with sample device names and signals. Use the lowercase website language code
+in `apps/assets/ble-finder/<code>-123-<number>.webp`. The four images show
+scan instructions (01), comparison (02), signal strength (03) and naming (04).
+The 15 app languages are listed in `apps.json`. The five additional website
+languages identify the English screenshots in the caption. Keep the images,
+caption, button names and alternative text in sync when updating versions.
 
 The catalog and BLE Finder pages preserve recognized sources when following
 BLE Finder links or switching languages. Only approved source names are

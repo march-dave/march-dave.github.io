@@ -1,25 +1,24 @@
-"""Localized BLE Finder pages. Only the two app UI languages have screenshots."""
+"""Localized BLE Finder pages. Screenshots use the Android UI language when available."""
 from html import escape as e
 
 # topic: icon path, screenshot, relevant FAQs, optional manufacturer's instructions
 GUIDES = {
     'galaxy-buds': ('M12 8C8 2 2 6 3 12s8 6 9 1c1 5 8 7 9-1s-5-10-9-4ZM6 10h1m10 0h1', '01', ('earbuds','missing'),
                     ('Samsung', 'https://www.samsung.com/us/support/answer/ANS10003616/')),
-    'airpods-android': ('M8 12a5 5 0 1 1 3-5v11a2 2 0 0 1-4 0v-6M16 5a4 4 0 0 1 0 8v6a1.5 1.5 0 0 0 3 0v-7', '02', ('pair','gps'),
+    'airpods-android': ('M8 12a5 5 0 1 1 3-5v11a2 2 0 0 1-4 0v-6M16 5a4 4 0 0 1 0 8v6a1.5 1.5 0 0 0 3 0v-7', '03', ('pair','gps'),
                          ('Apple', 'https://support.apple.com/guide/airpods/find-your-airpods-dev8e8b93d71/web')),
-    'one-earbud': ('M10 13a5 5 0 1 1 5-5v11a2 2 0 1 1-4 0v-6h-1ZM8 7v2m10-4q3 3 0 6', '02', ('name','direction'), None),
+    'one-earbud': ('M10 13a5 5 0 1 1 5-5v11a2 2 0 1 1-4 0v-6h-1ZM8 7v2m10-4q3 3 0 6', '03', ('name','direction'), None),
     'smartwatch': ('M8 5l1-3h6l1 3M8 19l1 3h6l1-3M8 5h8q3 0 3 3v8q0 3-3 3H8q-3 0-3-3V8q0-3 3-3m4 4v3l2 1', '04', ('fitness','off'),
                    ('Google · Wear OS', 'https://support.google.com/wearos/answer/9377785')),
-    'signal-strength': ('M4 20v-3m5 3v-7m6 7V9m5 11V4', '02', ('fluctuations','distance'), None),
+    'signal-strength': ('M4 20v-3m5 3v-7m6 7V9m5 11V4', '03', ('fluctuations','distance'), None),
     'device-not-showing': ('M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0ZM15 15l6 6M10 7v3m0 3h.01', '01', ('permissions','off'), None),
-    'unnamed-device': ('M4 20V8m-3 3 3-3 3 3m5-7v16m5-9 3 3 3-3m-3 3V4', '03', ('name','saved'), None),
+    'unnamed-device': ('M4 20V8m-3 3 3-3 3 3m5-7v16m5-9 3 3 3-3m-3 3V4', '02', ('name','saved'), None),
     'free-scanner': ('M6 12h2l2-4 4 8 2-4h2M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4', '01', ('permissions','price'), None),
 }
 
 
 def shot(code, number):
-    language = 'ko' if code == 'ko' else 'en'
-    return f'ble-finder/{language}-121-{number}.webp'
+    return f'ble-finder/{code.lower()}-123-{number}.webp'
 
 
 def check(locale):
@@ -83,7 +82,7 @@ def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo)
     if help_link:
         source, href = help_link
         reference = f'<a class="watch" href="{href}"><bdi>{source}</bdi> {icon("out")}</a>'
-    alt = copy['title'] if number == '03' else ui[{'01':'scan','02':'strong','04':'save'}[number]]
+    alt = copy['title'] if number == '02' else ui[{'01':'scan','03':'strong','04':'save'}[number]]
     screenshot = zoom('/apps/assets/'+shot(code,number), 'BLE Finder · '+alt)
     return f"""
 <article class="ble-article">

@@ -33,7 +33,7 @@
     "saveBody": "After you find it, tap the pencil in the list. Save a label such as “Keys” so you can recognize the device next time.",
     "conditions": "The device needs power and must be broadcasting a Bluetooth Low Energy signal within range. A closed earbud case can stop the signal. The gauge shows relative strength, so it cannot give an exact distance or a GPS location.",
     "guideTitle": "How to find a nearby BLE device",
-    "version": "BLE Finder 1.2.1 in English. Device names and signal readings are examples.",
+    "version": "BLE Finder 1.2.3 in English. Device names and signal readings are examples.",
     "video": "2FR-nsHfqjM",
     "watch": "Watch the walkthrough on YouTube",
     "strength": "How strong is the signal?",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Which unnamed device is mine?",
         "lead": "Some earbuds and tags send a signal without a name. Note the ID on each row. The strongest signal alone cannot tell you which one is yours.",
-        "tip": "In BLE Finder 1.2.1, tap “Compare signals” while scanning. Walk a few steps, pause and compare the arrows beside each ID. Retrace your steps and check whether the same signal changes again."
+        "tip": "In BLE Finder 1.2.3, tap “Compare signals” while scanning. Walk a few steps, pause and compare the arrows beside each ID. Retrace your steps and check whether the same signal changes again."
       },
       "free-scanner": {
         "title": "Scan for BLE devices for free",

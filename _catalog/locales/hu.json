@@ -33,7 +33,7 @@
     "saveBody": "Koppints a ceruzára és adj meg egy nevet, például „Kulcs”.",
     "conditions": "A bekapcsolt eszköznek hatótávon belül BLE-jelet kell adnia. A zárt tok megszakíthatja a jelet. A kijelző nem mutat pontos távolságot vagy GPS-helyzetet.",
     "guideTitle": "Közeli BLE-eszköz keresése",
-    "version": "A BLE Finder 1.2.1 angol képernyői. Az eszköznevek és a mért értékek példák.",
+    "version": "A BLE Finder 1.2.3 angol képernyői. Az eszköznevek és a mért értékek példák.",
     "video": "2FR-nsHfqjM",
     "watch": "Angol útmutató a YouTube-on",
     "strength": "Milyen erős a jel?",
@@ -362,7 +362,7 @@
       "unnamed-device": {
         "title": "Melyik névtelen eszköz az enyém?",
         "lead": "Egyes fülhallgatók és címkék név nélkül sugároznak. Figyeld meg az azonosítót minden sorban. A legerősebb jel más eszközről is érkezhet.",
-        "tip": "A BLE Finder 1.2.1-ben keresés közben koppints a „Compare signals” gombra. Lépj párat, állj meg, és hasonlítsd össze az azonosítók melletti nyilakat. Menj vissza ugyanazon az úton, és nézd meg, újra változik-e ugyanannak az eszköznek a jele."
+        "tip": "A BLE Finder 1.2.3-ban keresés közben koppints a „Compare signals” gombra. Lépj párat, állj meg, és hasonlítsd össze az azonosítók melletti nyilakat. Menj vissza ugyanazon az úton, és nézd meg, újra változik-e ugyanannak az eszköznek a jele."
       },
       "free-scanner": {
         "title": "BLE-eszközök ingyenes keresése",

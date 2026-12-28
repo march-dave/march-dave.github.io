@@ -33,7 +33,7 @@
     "saveBody": "Tocca la matita e scrivi un nome riconoscibile, ad esempio “Chiavi”.",
     "conditions": "Il dispositivo deve essere acceso ed emettere un segnale BLE nel raggio del telefono. La custodia chiusa può interromperlo. La scala non indica la distanza esatta o la posizione GPS.",
     "guideTitle": "Trovare dispositivi BLE vicini",
-    "version": "BLE Finder 1.2.1 in inglese. I nomi e le letture del segnale sono esempi.",
+    "version": "BLE Finder 1.2.3 in italiano. I nomi dei dispositivi e i valori del segnale sono esempi.",
     "video": "2FR-nsHfqjM",
     "watch": "Guarda il video in inglese su YouTube",
     "strength": "Quanto è forte il segnale?",

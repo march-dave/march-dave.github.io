@@ -33,7 +33,7 @@
     "saveBody": "Cuando lo encuentres, toca el lápiz y ponle un nombre fácil de recordar, como «Llaves».",
     "conditions": "El dispositivo debe estar encendido y emitir Bluetooth de baja energía dentro del alcance. Un estuche cerrado puede bloquear la señal. El indicador muestra intensidad relativa, sin medir la distancia exacta ni la posición GPS.",
     "guideTitle": "Cómo encontrar un dispositivo BLE cercano",
-    "version": "BLE Finder 1.2.1 en inglés. Los nombres y las lecturas de señal son ejemplos.",
+    "version": "BLE Finder 1.2.3 en español. Los nombres de los dispositivos y las lecturas de señal son ejemplos.",
     "video": "2FR-nsHfqjM",
     "watch": "Ver el tutorial en YouTube (en inglés)",
     "strength": "¿Qué intensidad tiene la señal?",
