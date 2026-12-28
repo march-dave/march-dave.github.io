@@ -301,13 +301,6 @@ def write(lang, app=None, topic=None):
             film_jump = film_panel = ''
             if is_solwing:
                 film_jump, film_panel = solwing.render(code, asset, icon)
-                # Keep the directory badges above the press links.
-                listings += """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
-<img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>
-<a id="projpilot" lang="en" dir="ltr" href="https://projpilot.com/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
-<img src="https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&amp;size=md" width="185" height="50" alt="Solwing 99: Space Shooter on ProjPilot" referrerpolicy="no-referrer"></a>
-<a id="frontrow" lang="en" dir="ltr" href="https://frontrow.games/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
-<img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>"""
             launch_badge = ''
             if slug == 'spectrum-meter' and code == 'en':
                 launch_badge = (
@@ -322,18 +315,24 @@ def write(lang, app=None, topic=None):
                     '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
-            product_links = listings + review_badge(app)
-            for press in app.get('press', []):
-                product_links += f"""
+            # Keep the five SOLWING links in the intro, with room to span both columns.
+            wide_links = ''
+            if is_solwing:
+                product_links = ''
+                wide_links = solwing.render_links(code, app['press'])
+            else:
+                product_links = listings + review_badge(app)
+                for press in app.get('press', []):
+                    product_links += f"""
 <a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
 <span>Featured in</span> <strong>{e(press['publisher'])}</strong></a>"""
-            product_links += launch_badge
-            if product_links:
-                product_links = f'<div class="product-links">{product_links}</div>'
+                product_links += launch_badge
+                if product_links:
+                    product_links = f'<div class="product-links">{product_links}</div>'
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(intro)}</p>{offer}{store(app)}{film_jump}{app_languages(app)}
-<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>
+<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>{wide_links}
 <div class="screens">{gallery}</div></section>{film_panel}"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
@@ -388,11 +387,11 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}free-use.css">'
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
-    if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=6">'
-        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=5">'
+    if is_solwing:
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
+        head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
     # Developer verification on the canonical English game page only.

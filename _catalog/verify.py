@@ -153,7 +153,8 @@ for f,p in pages.items():
             assert link['href']==item['url'] and p.links.count(item['url'])==1,f
             assert link['id']==item['id'] and link['lang']=='en' and link['dir']=='ltr',f
             assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
-            assert f"<span>Featured in</span> <strong>{item['publisher']}</strong></a>" in row,f
+            prefix='' if slug=='solwing-99' else '<span>Featured in</span> '
+            assert f"{prefix}<strong>{item['publisher']}</strong></a>" in row,f
         if slug=='solwing-99':
             expected_links=[
                 'https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',
@@ -327,7 +328,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=6')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=7')==int(show_pixelpicked),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
     assert len(projpilot)==2*int(show_pixelpicked),f
     if projpilot:
@@ -356,7 +357,14 @@ for f,p in pages.items():
         intro=f.read_text().split('</section>',1)[0]
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
-        assert before.endswith('</p>') and 'id="pixelpicked"' in row.split('</div>',1)[0],f
+        assert before.endswith('</p></div>') and '<div class="screens">' in row,f
+        assert p.links.index('/apps/assets/badges/listings.css?v=5') < p.links.index('/apps/assets/badges/pixelpicked.css?v=7'),f
+        group=row.split('</div>',1)[0]
+        assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="gamenewsdaily"'),f
+        for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):
+            assert group.count(f'aria-labelledby="{key}"')==1,f
+            assert group.count(f'<span class="link-title" id="{key}">{escape(label)}</span>')==1,f
+        assert '<span>Featured in</span>' not in group,f
     ideavalu=[d for k,d in p.tags if k in ('a','img') and 'ideavalu.com' in d.get('href',d.get('src',''))]
     assert len(ideavalu)==2*int(code=='ja' and slug=='spectrum-meter'),f
     if ideavalu:

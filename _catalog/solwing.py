@@ -1,4 +1,4 @@
-"""Localized SOLWING 99 short films with one text-free poster."""
+"""Localized SOLWING 99 game directories, press coverage and short films."""
 from html import escape as e
 
 # Full versions on @ysangy, not the promotional Shorts.
@@ -74,3 +74,52 @@ def render(code, asset, icon):
 <span class="film-play">{icon("play")}</span></a>
 </div></section>"""
     return jump, panel
+
+
+LINK_LABELS = {
+    'en': ('Listed on', 'Featured in'),
+    'ko': ('게임 디렉터리', '언론 보도'),
+    'ja': ('ゲーム掲載サイト', 'メディア掲載'),
+    'zh-Hans': ('游戏收录平台', '媒体报道'),
+    'zh-Hant': ('遊戲收錄平台', '媒體報導'),
+    'es': ('Directorios de juegos', 'En la prensa'),
+    'pt-BR': ('Catálogos de jogos', 'Na imprensa'),
+    'fr': ('Catalogues de jeux', 'Dans la presse'),
+    'de': ('Spieleverzeichnisse', 'In der Presse'),
+    'it': ('Cataloghi di giochi', 'Rassegna stampa'),
+    'id': ('Direktori game', 'Liputan media'),
+    'hi': ('गेम डायरेक्टरी', 'मीडिया कवरेज'),
+    'ar': ('أدلة الألعاب', 'التغطية الإعلامية'),
+    'tr': ('Oyun katalogları', 'Basında'),
+    'ro': ('Cataloage de jocuri', 'În presă'),
+    'hu': ('Játékkatalógusok', 'Sajtómegjelenések'),
+    'ru': ('Каталоги игр', 'В прессе'),
+    'th': ('แค็ตตาล็อกเกม', 'ข่าวจากสื่อ'),
+    'vi': ('Danh mục trò chơi', 'Báo chí'),
+    'fa': ('فهرست‌های بازی', 'بازتاب در رسانه‌ها'),
+}
+
+
+def render_links(code, press):
+    directory, coverage = map(e, LINK_LABELS[code])
+    badges = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
+<img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>
+<a id="projpilot" lang="en" dir="ltr" href="https://projpilot.com/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
+<img src="https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&amp;size=md" width="185" height="50" alt="Solwing 99: Space Shooter on ProjPilot" referrerpolicy="no-referrer"></a>
+<a id="frontrow" lang="en" dir="ltr" href="https://frontrow.games/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
+<img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>"""
+    articles = '\n'.join(
+        f'<a class="press-link" id="{e(item["id"])}" lang="en" dir="ltr" href="{e(item["url"])}" '
+        f'target="_blank" rel="noopener noreferrer"><strong>{e(item["publisher"])}</strong></a>'
+        for item in press
+    )
+    return f"""<div class="product-links">
+<span class="directory-links" role="group" aria-labelledby="directory-title">
+<span class="link-title" id="directory-title">{directory}</span>
+{badges}
+</span>
+<span class="press-links" role="group" aria-labelledby="coverage-title">
+<span class="link-title" id="coverage-title">{coverage}</span>
+{articles}
+</span>
+</div>"""
