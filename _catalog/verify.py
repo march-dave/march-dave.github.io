@@ -81,6 +81,7 @@ for slug,app in apps.items():
 text_link_urls={(code,slug):app['textLink']['url'] for code,loc in translations.items()
                 for slug,app in loc['apps'].items() if 'textLink' in app}
 assert text_link_urls=={
+    ('en','skreela'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
     ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
 }

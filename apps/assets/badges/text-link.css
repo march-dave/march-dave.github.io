@@ -30,3 +30,5 @@
   .sk-cover .listing-badges:has(>.text-link)>a{--gaps:24px}
   .sk-cover .text-link strong{font-size:23px}
 }
+/* Accessible Android: too long to fit beside full-size badges, so it goes below them. */
+.sk-cover .listing-badges:has(>#accessible-android)>a{--gaps:24px}

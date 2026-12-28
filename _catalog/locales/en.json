@@ -163,7 +163,13 @@
     },
     "skreela": {
       "summary": "Capture and edit screenshots or record your screen.",
-      "how": "Place the floating capture button out of the way, open the screen you need and choose a screenshot or recording. Android will ask you to approve screen capture."
+      "how": "Place the floating capture button out of the way, open the screen you need and choose a screenshot or recording. Android will ask you to approve screen capture.",
+      "textLink": {
+        "id": "accessible-android",
+        "label": "Listed on",
+        "name": "Accessible Android",
+        "url": "https://accessibleandroid.com/app/skreela-floating-screenshot/"
+      }
     },
     "sweep-pulse": {
       "summary": "Review files in a chosen folder and check battery status.",
