@@ -246,7 +246,11 @@ html:lang(th) :is(h1,h2,h3,summary,p,nav,.btn,.app-label){letter-spacing:normal;
 html:is(:lang(fa),:lang(th)) .hero h1{line-height:1.35}
 .app-languages{border:0;margin-top:16px}
 .app-languages summary{padding:6px 0;font-size:15px;justify-content:flex-start;gap:12px;width:fit-content;color:var(--blue)}
-.app-languages summary:after{font-size:20px}
+/* Firefox sizes a row with the letter spacing of a lone character but places the character
+   without it. The row was then 0.3px too narrow and the text beside the character broke:
+   the label before the +, and the Korean menu after its first entry. */
+.app-languages summary:after{font-size:20px;letter-spacing:0}
+:lang(ko) header nav a:first-child{letter-spacing:0}
 .app-languages p{font-size:14px;line-height:1.75;padding:5px 0}
 .hero .app-languages summary{color:#ddf2ff}
 @media(min-width:961px){.languages div{width:518px;grid-template-columns:repeat(3,minmax(0,1fr))}}
