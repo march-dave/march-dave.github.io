@@ -437,14 +437,10 @@ for f,p in pages.items():
         assert images[0]['src']=='/apps/assets/badges/mangomarket.svg' and '검은망고' in images[0]['alt'],f
         assert images[0]['width']=='202' and images[0]['height']=='44',f
         assert apps[slug]['name'] in images[0]['alt'] and link['id']=='mangomarket' and 'data-locale-only' in link,f
-        assert link['aria-describedby']=='mangomarket-note' and 'mangomarket-note' in p.ids,f
         intro=f.read_text().split('</section>',1)[0]
         row=intro.split('class="listing-badges">',1)[1].split('</div>',1)[0]
         assert intro.index('class="app-languages"') < intro.index('class="listing-badges"'),f
-        note = escape(translations[code]['mangomarket']['notice'])
-        assert 'id="mangomarket"' in row and row.split('</a>',1)[1].lstrip().startswith(
-            f'<small id="mangomarket-note" data-locale-only>{note}</small>'),f
-        assert ('id="appnavi"' in row)==(slug=='skreela'),f
+        assert 'id="mangomarket"' in row and ('id="appnavi"' in row)==(slug=='skreela'),f
     if review:
         link=badges[0]
         assert link['href']==review['url'] and link['target']=='_blank',f

@@ -192,9 +192,8 @@ def write(lang, app=None, topic=None):
     if mango:
         label = locale['mangomarket']['label'].format(app=app['name'])
         listings = f"""<div class="listing-badges">
-<a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer" aria-describedby="mangomarket-note">
-<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>
-<small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>{listings}</div>"""
+<a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer">
+<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}</div>"""
     elif hunt and slug == 'skreela':
         listings = f'<div class="listing-badges">{listings}</div>'
     ble_locale = code if code in BLE['languages'] else 'en'
