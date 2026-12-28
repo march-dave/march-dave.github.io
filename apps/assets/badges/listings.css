@@ -3,7 +3,9 @@
 .listing-badges #appnavi{margin-top:0;width:202px;background:white;overflow:hidden}
 .listing-badges #appnavi img,#mangomarket img{display:block;width:100%;height:44px;object-fit:contain}
 #mangomarket{display:block}
-#mangomarket:is(:hover,:focus-visible){outline:2px solid var(--mint);outline-offset:3px}
+#mangomarket:is(:hover,:focus-visible),.hero #appnavi:is(:hover,:focus-visible){
+  outline:2px solid var(--mint);outline-offset:3px
+}
 /* With the Black Mango badge, equal columns shrink together. */
 .listing-badges:has(#mangomarket){
   display:grid;grid-auto-flow:column;grid-auto-columns:minmax(125px,202px);
@@ -13,6 +15,23 @@
   width:100%;height:auto;aspect-ratio:202/44;zoom:1
 }
 .listing-badges:has(#mangomarket) img{height:100%}
+/* BLE Finder: APP NAVI keeps the shape of its artwork. The German badge is wider. Next to
+   Black Mango, the columns follow both shapes so that the heights match. */
+.hero .listing-badges #appnavi{background:none;overflow:visible}
+.hero .listing-badges:not(:has(#mangomarket)) #appnavi{width:190px;zoom:1}
+.hero .listing-badges:not(:has(#mangomarket)) #appnavi:lang(de){width:236px}
+.hero .listing-badges:has(#mangomarket){
+  grid-template-columns:minmax(0,202fr) minmax(0,190fr);max-width:406px
+}
+.hero .listing-badges:has(#mangomarket) #appnavi{aspect-ratio:190/44}
+/* Small tablets: stay clear of the tilted phone. */
+@media(min-width:721px) and (max-width:820px){
+  .hero .listing-badges:has(#mangomarket){max-width:calc(100% - 16px)}
+}
+@media(max-width:345px){
+  .hero .listing-badges:has(#mangomarket){grid-template-columns:202px;grid-auto-flow:row}
+  .hero .listing-badges:has(#mangomarket) #appnavi{width:190px}
+}
 #producthunt{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid #da552f;background:white;color:#ba421f;text-decoration:none;font:700 10px/1.1 Arial,sans-serif;text-transform:uppercase;letter-spacing:.08em}
 #producthunt strong{display:block;font:bold 18px/1.1 Arial,sans-serif;letter-spacing:normal;text-transform:none}
 #producthunt:is(:hover,:focus-visible){outline:2px solid #da552f;outline-offset:3px}
@@ -22,13 +41,20 @@
    margins keep the first link in line with the text above. */
 .product .product-links,.sk-cover .listing-badges{
   display:flex;align-items:center;flex-wrap:nowrap;gap:12px;overflow-x:auto;
-  padding:8px;margin:14px -8px -2px;scroll-padding-inline:8px;
-  max-width:none;container-type:inline-size
+  padding:8px;margin:14px -8px -2px;scroll-padding-inline:8px;max-width:none
+}
+/* Rows with two or more links scale to their width. A single link needs no container, and
+   in Safari 26.0 (not 26.5) one can keep the page from following a resize. */
+:is(.product .product-links,.sk-cover .listing-badges):has(>a:nth-of-type(2)){
+  container-type:inline-size
 }
 /* Skreela: keep the badges in front of the circle behind the screenshots. */
 .sk-cover .listing-badges{position:relative;z-index:1}
 .product .product-links .review-badge{margin-top:0}
 .product-links #producthunt{width:202px;height:44px;border-radius:10px}
+.product-links #appnavi{max-width:100%;border-radius:10px}
+.product-links #appnavi img{display:block;max-width:100%;height:44px;object-fit:contain}
+.product-links #appnavi:is(:hover,:focus-visible){outline:2px solid var(--blue);outline-offset:3px}
 .product-links .fazier{margin:0;width:120px}
 .product-links .fazier::after{display:none}
 .product-links .press-link strong{font-size:30px}

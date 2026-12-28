@@ -84,6 +84,12 @@ assert text_link_urls=={
     ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
 }
+app_navi={slug:app['appNavi'] for slug,app in apps.items() if 'appNavi' in app}
+assert app_navi=={
+    'ble-finder':'ble-finder-bluetooth-scanner',
+    'skreela':'skreela-floating-screenshot',
+    'tunowave-radio':'tunowave-radio',
+}
 assert set(policies['tunowave-radio'])=={'en','it','ko'}
 assert set(policies['spectrum-meter'])=={'en','ja','ko'}
 pages={}
@@ -177,13 +183,13 @@ for f,p in pages.items():
             expected_links.append('https://www.ideavalu.com/p/spectrum-meter')
         assert re.findall(r'<a [^>]*href="([^"]+)"',row)==expected_links,f
     appnavi=[d for k,d in p.tags if k in ('a','img') and 'appnavi.dev' in d.get('href',d.get('src',''))]
-    assert len(appnavi)==2*int(slug=='skreela' and not topic),f
+    assert len(appnavi)==2*int(slug in app_navi and not topic),f
     if appnavi:
         link,badge=appnavi
         lang=code if code in ('ko','ja','es','de','hi','ar') else 'en'
         if code in ('zh-Hans','zh-Hant'): lang='zh'
         assert link['id']=='appnavi' and link['lang']==lang,f
-        assert link['href']==f'https://appnavi.dev/{lang}/apps/skreela-floating-screenshot/',f
+        assert link['href']==f'https://appnavi.dev/{lang}/apps/{app_navi[slug]}/',f
         assert link['target']=='_blank' and {'noopener','noreferrer'}<=set(link['rel'].split()),f
         assert badge['src']==f'https://appnavi.dev/badge/{lang}-light.svg' and badge['referrerpolicy']=='no-referrer',f
         assert 'APP NAVI' in badge['alt'] and apps[slug]['title'] in badge['alt'],f
@@ -416,7 +422,8 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(mango or hunt or show_pixelpicked),f
+    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+([text_link['id']] if text_link else [])
+    assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(bool(ids) or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
         anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'
@@ -437,10 +444,15 @@ for f,p in pages.items():
         assert images[0]['src']=='/apps/assets/badges/mangomarket.svg' and '검은망고' in images[0]['alt'],f
         assert images[0]['width']=='202' and images[0]['height']=='44',f
         assert apps[slug]['name'] in images[0]['alt'] and link['id']=='mangomarket' and 'data-locale-only' in link,f
+    if ids:
+        # Listing links open one row, directly below the app languages in a dark intro and
+        # directly below the instructions elsewhere.
+        holder,above=('listing-badges','</details>') if slug in ('ble-finder','skreela') else ('product-links','</p>')
         intro=f.read_text().split('</section>',1)[0]
-        row=intro.split('class="listing-badges">',1)[1].split('</div>',1)[0]
-        assert intro.index('class="app-languages"') < intro.index('class="listing-badges"'),f
-        assert 'id="mangomarket"' in row and ('id="appnavi"' in row)==(slug=='skreela'),f
+        assert intro.count(f'<div class="{holder}">')==1,f
+        before,row=intro.split(f'<div class="{holder}">')
+        row=row.split('</div>',1)[0]
+        assert before.rstrip().endswith(above) and re.findall(r'<a [^>]*?id="([^"]+)"',row)[:len(ids)]==ids,f
     if review:
         link=badges[0]
         assert link['href']==review['url'] and link['target']=='_blank',f

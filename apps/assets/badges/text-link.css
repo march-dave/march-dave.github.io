@@ -15,8 +15,8 @@
 .text-link strong{font:bold 26px/1 Georgia,serif;letter-spacing:-.045em}
 .text-link:hover :is(span,strong){color:var(--mint)}
 
-/* BLE Finder: below the app languages, with a Japanese name. */
-#suzaku{margin-top:16px;gap:6px}
+/* BLE Finder: beside the APP NAVI badge, or below it on phones. The name is Japanese. */
+#suzaku{gap:6px}
 #suzaku strong{
   font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em
 }
@@ -25,7 +25,7 @@
    shrink with the badges. */
 .sk-cover .listing-badges:has(>.text-link){flex-wrap:wrap}
 .sk-cover .listing-badges:has(>.text-link)>a{--badges:404px;--gaps:132px}
-.sk-cover .listing-badges>.text-link{width:auto;zoom:1}
+:is(.hero,.sk-cover) .listing-badges>.text-link{width:auto;zoom:1}
 @container (max-width:430px){
   .sk-cover .listing-badges:has(>.text-link)>a{--gaps:24px}
   .sk-cover .text-link strong{font-size:23px}

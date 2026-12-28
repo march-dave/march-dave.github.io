@@ -25,22 +25,6 @@ def screens(topic):
     return ['skreela/en-'+GUIDES[key][0]+'.webp' for key in keys]
 
 
-def app_navi_badge(code):
-    # APP NAVI offers one Chinese listing and a wider German badge.
-    labels = {
-        'en': 'Listed on APP NAVI', 'ko': 'APP NAVI에 게재됨',
-        'ja': 'APP NAVI に掲載中', 'zh': '已收录于 APP NAVI',
-        'es': 'Publicada en APP NAVI', 'de': 'Auf APP NAVI veröffentlicht',
-        'hi': 'APP NAVI पर सूचीबद्ध', 'ar': 'مدرج في APP NAVI',
-    }
-    lang = code.split('-')[0]
-    if lang not in labels:
-        lang = 'en'
-    width = 236 if lang == 'de' else 190
-    return f"""<a id="appnavi" lang="{lang}" href="https://appnavi.dev/{lang}/apps/skreela-floating-screenshot/" target="_blank" rel="noopener noreferrer">
-<img src="https://appnavi.dev/badge/{lang}-light.svg" alt="{labels[lang]}: Skreela: Floating Screenshot" width="{width}" height="44" referrerpolicy="no-referrer"></a>"""
-
-
 def render(code, topic, home, images, badge, button, languages, listings, zoom, icon, tr):
     data = read(code)
 

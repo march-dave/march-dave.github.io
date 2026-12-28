@@ -56,6 +56,21 @@ def screenshots(app,code):
 def language_attributes(code):
     return f'lang="{code}"' + (' dir="rtl"' if code in ('ar','fa') else '')
 
+def app_navi_badge(app,code):
+    # APP NAVI offers one Chinese listing and a wider German badge.
+    labels = {
+        'en': 'Listed on APP NAVI', 'ko': 'APP NAVI에 게재됨',
+        'ja': 'APP NAVI に掲載中', 'zh': '已收录于 APP NAVI',
+        'es': 'Publicada en APP NAVI', 'de': 'Auf APP NAVI veröffentlicht',
+        'hi': 'APP NAVI पर सूचीबद्ध', 'ar': 'مدرج في APP NAVI',
+    }
+    lang = code.split('-')[0]
+    if lang not in labels:
+        lang = 'en'
+    width = 236 if lang == 'de' else 190
+    return f"""<a id="appnavi" lang="{lang}" href="https://appnavi.dev/{lang}/apps/{e(app['appNavi'])}/" target="_blank" rel="noopener noreferrer">
+<img src="https://appnavi.dev/badge/{lang}-light.svg" alt="{labels[lang]}: {e(app['title'])}" width="{width}" height="44" referrerpolicy="no-referrer"></a>"""
+
 BLE = by_slug['ble-finder']
 assert APPS[0]['slug'] == BLE['slug']
 ICONS = {
@@ -176,7 +191,7 @@ def write(lang, app=None, topic=None):
 <h3>{e(app_title(a, short=True))}</h3><p>{e(a['summary'][lang])}</p></a></article>"""
     if not app:
         landing(lang,card)
-    listings = skreela.app_navi_badge(code) if slug == 'skreela' and not topic else ''
+    listings = app_navi_badge(app,code) if app and 'appNavi' in app and not topic else ''
     is_solwing = slug == 'solwing-99' and not topic
     hunt = slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     if hunt:
@@ -191,10 +206,11 @@ def write(lang, app=None, topic=None):
     mango = locale['apps'][slug].get('mangomarket') if app and not topic else None
     if mango:
         label = locale['mangomarket']['label'].format(app=app['name'])
-        listings = f"""<div class="listing-badges">
+        listings = f"""
 <a id="mangomarket" data-locale-only href="{e(mango)}" target="_blank" rel="sponsored noopener noreferrer">
-<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}</div>"""
-    elif hunt and slug == 'skreela':
+<img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>{listings}"""
+    # Both have a dark intro. Other apps show these links below the instructions.
+    if listings and slug in ('ble-finder','skreela'):
         listings = f'<div class="listing-badges">{listings}</div>'
     ble_locale = code if code in BLE['languages'] else 'en'
     def hero(main):
@@ -398,7 +414,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}free-use.css">'
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
-    if mango or hunt or is_solwing:
+    if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
     if text_link:
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css">'
