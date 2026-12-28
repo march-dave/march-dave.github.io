@@ -157,7 +157,8 @@ for f,p in pages.items():
         if slug=='solwing-99':
             expected_links=[
                 'https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',
-                'https://projpilot.com/games/solwing-99-space-shooter/'
+                'https://projpilot.com/games/solwing-99-space-shooter/',
+                'https://frontrow.games/games/solwing-99-space-shooter/'
             ]
         else:
             assert '<cite' not in content and '<time' not in content,f
@@ -326,7 +327,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=5')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=6')==int(show_pixelpicked),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
     assert len(projpilot)==2*int(show_pixelpicked),f
     if projpilot:
@@ -336,6 +337,15 @@ for f,p in pages.items():
         assert badge['src']=='https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&size=md',f
         assert 'ProjPilot' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
         assert (badge['width'],badge['height'])==('185','50'),f
+    frontrow=[d for k,d in p.tags if k in ('a','img') and 'frontrow.games/' in d.get('href',d.get('src',''))]
+    assert len(frontrow)==2*int(show_pixelpicked),f
+    if frontrow:
+        link,badge=frontrow
+        assert link['id']=='frontrow' and link['target']=='_blank',f
+        assert set(link['rel'].split())=={'noopener','noreferrer'},f
+        assert badge['src']=='https://frontrow.games/badge/listed-light.png',f
+        assert 'Front Row' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
+        assert (badge['width'],badge['height'])==('200','56'),f
     if pixelpicked:
         link,badge=pixelpicked
         assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f

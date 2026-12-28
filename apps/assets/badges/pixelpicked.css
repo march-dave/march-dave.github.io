@@ -4,15 +4,17 @@
   width:min(100%,383px);gap:8px 14px;overflow:visible
 }
 .product-links:has(>#projpilot)>a{zoom:1;justify-self:start}
-#pixelpicked,#projpilot{display:grid;align-items:center;min-height:44px;border-radius:10px}
+#pixelpicked,#projpilot,#frontrow{display:grid;align-items:center;min-height:44px;border-radius:10px}
 #pixelpicked{width:min(100%,205px)}
 #projpilot{width:min(100%,164px)}
-:is(#pixelpicked,#projpilot) img{width:100%;height:auto}
-:is(#pixelpicked,#projpilot):is(:hover,:focus-visible),.product-links .press-link:focus-visible{
+#frontrow{grid-column:1/-1;justify-self:center;width:min(100%,158px,41cqw)}
+:is(#pixelpicked,#projpilot,#frontrow) img{width:100%;height:auto}
+:is(#pixelpicked,#projpilot,#frontrow):is(:hover,:focus-visible),.product-links .press-link:focus-visible{
   outline:2px solid var(--blue);outline-offset:2px
 }
 .product-links:has(>#projpilot) .press-link strong{font-size:clamp(15px,6.6cqw,24px)}
 @container (max-width:309px){
   #pixelpicked,#projpilot{grid-column:1/-1}
+  #frontrow{justify-self:start;width:min(100%,158px)}
   .product-links:has(>#projpilot) .press-link span{letter-spacing:.06em;font-size:9px}
 }
