@@ -17,7 +17,11 @@
 /* English labels look like those in the badges and press links. */
 .text-link:lang(en) span{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 
-/* BLE Finder: beside the APP NAVI badge, or below it on phones. The name is Japanese. */
+/* BLE Finder: beside the APP NAVI badge, or below it when the row is narrow. The name is
+   about the size of the text in the badge. */
+#get-indie-apps{gap:6px}
+#get-indie-apps strong{font-size:17px;letter-spacing:-.03em}
+/* The same place on the Japanese page. The name is Japanese. */
 #suzaku{gap:6px}
 #suzaku strong{
   font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em

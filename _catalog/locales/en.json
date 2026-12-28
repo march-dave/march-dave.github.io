@@ -91,7 +91,13 @@
   "apps": {
     "ble-finder": {
       "summary": "Find nearby Bluetooth devices by following their signal strength.",
-      "how": "Pick your own device from the scan results. Walk a few steps, pause, and compare the live gauge with the recent signal history."
+      "how": "Pick your own device from the scan results. Walk a few steps, pause, and compare the live gauge with the recent signal history.",
+      "textLink": {
+        "id": "get-indie-apps",
+        "label": "Listed on",
+        "name": "Get Indie Apps",
+        "url": "https://getindieapps.com/app/ble-finder-bluetooth-scanner"
+      }
     },
     "ar-measure-toolbox": {
       "summary": "Estimate distances and trace paths with your camera.",

@@ -81,6 +81,7 @@ for slug,app in apps.items():
 text_link_urls={(code,slug):app['textLink']['url'] for code,loc in translations.items()
                 for slug,app in loc['apps'].items() if 'textLink' in app}
 assert text_link_urls=={
+    ('en','ble-finder'):'https://getindieapps.com/app/ble-finder-bluetooth-scanner',
     ('en','skreela'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
     ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
@@ -398,7 +399,7 @@ for f,p in pages.items():
     text_link=translations[code]['apps'].get(slug,{}).get('textLink') if not topic else None
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     assert len(text_links)==int(bool(text_link)),f
-    assert p.links.count('/apps/assets/badges/text-link.css?v=2')==len(text_links),f
+    assert p.links.count('/apps/assets/badges/text-link.css?v=3')==len(text_links),f
     if text_link:
         link=text_links[0]
         assert link['href']==text_link['url'] and link['id']==text_link['id'],f
