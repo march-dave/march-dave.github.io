@@ -41,14 +41,6 @@ def app_navi_badge(code):
 <img src="https://appnavi.dev/badge/{lang}-light.svg" alt="{labels[lang]}: Skreela: Floating Screenshot" width="{width}" height="44" referrerpolicy="no-referrer"></a>"""
 
 
-def tamago_link(code):
-    # Tamago lists the app in Japanese only and has no badge, so this is a text link.
-    if code != 'ja':
-        return ''
-    return """<a id="tamago" data-locale-only href="https://tamago.atombase.app/product/skreela--my2faml1" target="_blank" rel="noopener noreferrer">
-<span>掲載中</span> <strong>Tamago</strong></a>"""
-
-
 def render(code, topic, home, images, badge, button, languages, listings, zoom, icon, tr):
     data = read(code)
 

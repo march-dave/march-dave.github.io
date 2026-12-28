@@ -1,0 +1,32 @@
+/* Text links to sites without a badge. They sit on a dark intro and look like the press
+   links on other pages. */
+.text-link{
+  display:flex;flex-direction:column;justify-content:center;gap:4px;
+  width:fit-content;min-height:44px;border-radius:10px;
+  color:#fff;line-height:1;white-space:nowrap
+}
+.text-link span{
+  display:flex;align-items:center;gap:6px;
+  color:#d3deff;font-size:12px;font-weight:700;letter-spacing:.08em
+}
+.text-link span::before{
+  content:"";width:14px;height:2px;background:linear-gradient(90deg,#00a9dc,#a5dc3a)
+}
+.text-link strong{font:bold 26px/1 Georgia,serif;letter-spacing:-.045em}
+.text-link:hover :is(span,strong){color:var(--mint)}
+
+/* BLE Finder: below the app languages, with a Japanese name. */
+#suzaku{margin-top:16px;gap:6px}
+#suzaku strong{
+  font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em
+}
+
+/* Skreela: beside the badges, or below them when the row is narrow. The link does not
+   shrink with the badges. */
+.sk-cover .listing-badges:has(>.text-link){flex-wrap:wrap}
+.sk-cover .listing-badges:has(>.text-link)>a{--badges:404px;--gaps:132px}
+.sk-cover .listing-badges>.text-link{width:auto;zoom:1}
+@container (max-width:430px){
+  .sk-cover .listing-badges:has(>.text-link)>a{--gaps:24px}
+  .sk-cover .text-link strong{font-size:23px}
+}

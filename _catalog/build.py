@@ -183,6 +183,11 @@ def write(lang, app=None, topic=None):
         listings += f"""<a id="producthunt" lang="en" dir="ltr" href="https://www.producthunt.com/posts/{slug}" target="_blank" rel="noopener noreferrer">
 <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#da552f"/><path fill="white" fill-rule="evenodd" d="M10 8h8a6 6 0 0 1 0 12h-4v5h-4zm4 4v4h4a2 2 0 0 0 0-4z"/></svg>
 <span>Launched on<strong>Product Hunt</strong></span></a>"""
+    # Sites that cover an app in one language and offer no badge get a text link.
+    text_link = locale['apps'][slug].get('textLink') if app and not topic else None
+    if text_link:
+        listings += f"""<a class="text-link" id="{e(text_link['id'])}" data-locale-only href="{e(text_link['url'])}" target="_blank" rel="noopener noreferrer">
+<span>{e(text_link['label'])}</span> <strong>{e(text_link['name'])}</strong></a>"""
     mango = locale['apps'][slug].get('mangomarket') if app and not topic else None
     if mango:
         label = locale['mangomarket']['label'].format(app=app['name'])
@@ -191,7 +196,7 @@ def write(lang, app=None, topic=None):
 <img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>
 <small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>{listings}</div>"""
     elif hunt and slug == 'skreela':
-        listings = f'<div class="listing-badges">{listings}{skreela.tamago_link(code)}</div>'
+        listings = f'<div class="listing-badges">{listings}</div>'
     ble_locale = code if code in BLE['languages'] else 'en'
     def hero(main):
         small = appicon(BLE)+'BLE Finder'
@@ -396,6 +401,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if mango or hunt or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
+    if text_link:
+        head += f'<link rel="stylesheet" href="{asset}badges/text-link.css">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'

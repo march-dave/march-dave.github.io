@@ -78,6 +78,12 @@ for slug,app in apps.items():
                         for key,code in languages.items() if code in app['privacyLanguages']}
         assert set(policies[slug])==set(app['privacyLanguages'])
         assert policies[slug]['en']==app['privacy']
+text_link_urls={(code,slug):app['textLink']['url'] for code,loc in translations.items()
+                for slug,app in loc['apps'].items() if 'textLink' in app}
+assert text_link_urls=={
+    ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
+    ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
+}
 assert set(policies['tunowave-radio'])=={'en','it','ko'}
 assert set(policies['spectrum-meter'])=={'en','ja','ko'}
 pages={}
@@ -382,15 +388,18 @@ for f,p in pages.items():
         assert {'noopener','noreferrer'}<=set(link['rel'].split()),f
         assert badge['src']=='https://www.ideavalu.com/badge/spectrum-meter.svg' and 'IDEAVALU' in badge['alt'],f
         assert badge['referrerpolicy']=='no-referrer' and badge['width']=='224' and badge['height']=='56',f
-    tamago=[d for k,d in p.tags if k=='a' and 'tamago.atombase.app' in d.get('href','')]
-    assert len(tamago)==int(code=='ja' and slug=='skreela' and not topic),f
-    if tamago:
-        link=tamago[0]
-        assert link['href']=='https://tamago.atombase.app/product/skreela--my2faml1' and link['target']=='_blank',f
-        assert link['id']=='tamago' and 'data-locale-only' in link,f
+    text_link=translations[code]['apps'].get(slug,{}).get('textLink') if not topic else None
+    text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
+    assert len(text_links)==int(bool(text_link)),f
+    assert p.links.count('/apps/assets/badges/text-link.css')==len(text_links),f
+    if text_link:
+        link=text_links[0]
+        assert link['href']==text_link['url'] and link['id']==text_link['id'],f
+        assert link['target']=='_blank' and 'data-locale-only' in link,f
         assert set(link['rel'].split())=={'noopener','noreferrer'},f
-        row=f.read_text().split('<div class="listing-badges">',1)[1].split('</div>',1)[0]
-        assert row.index('id="appnavi"') < row.index('id="producthunt"') < row.index('id="tamago"'),f
+        intro=f.read_text().split('</section>',1)[0]
+        assert intro.index('class="app-languages"') < intro.index('class="text-link"'),f
+        assert f"<span>{escape(text_link['label'])}</span> <strong>{escape(text_link['name'])}</strong></a>" in intro,f
     smart_links=[d for k,d in p.tags if k=='a' and 'smartphonology.it' in d.get('href','')]
     assert len(smart_links)==int(code=='it' and slug=='tunowave-radio'),f
     if smart_links:
