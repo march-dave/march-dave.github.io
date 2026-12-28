@@ -71,6 +71,11 @@ def app_navi_badge(app,code):
     return f"""<a id="appnavi" lang="{lang}" href="https://appnavi.dev/{lang}/apps/{e(app['appNavi'])}/" target="_blank" rel="noopener noreferrer">
 <img src="https://appnavi.dev/badge/{lang}-light.svg" alt="{labels[lang]}: {e(app['title'])}" width="{width}" height="44" referrerpolicy="no-referrer"></a>"""
 
+def get_indie_apps_link(app):
+    # The directory is in English and shows no public badge, so all languages share one text link.
+    return f"""<a class="text-link" id="get-indie-apps" lang="en" dir="ltr" href="https://getindieapps.com/app/{e(app['getIndieApps'])}" target="_blank" rel="noopener noreferrer">
+<span>Listed on</span> <strong>Get Indie Apps</strong></a>"""
+
 BLE = by_slug['ble-finder']
 assert APPS[0]['slug'] == BLE['slug']
 ICONS = {
@@ -203,6 +208,9 @@ def write(lang, app=None, topic=None):
     if text_link:
         listings += f"""<a class="text-link" id="{e(text_link['id'])}" data-locale-only href="{e(text_link['url'])}" target="_blank" rel="noopener noreferrer">
 <span>{e(text_link['label'])}</span> <strong>{e(text_link['name'])}</strong></a>"""
+    get_indie_apps = app and 'getIndieApps' in app and not topic
+    if get_indie_apps:
+        listings += get_indie_apps_link(app)
     mango = locale['apps'][slug].get('mangomarket') if app and not topic else None
     if mango:
         label = locale['mangomarket']['label'].format(app=app['name'])
@@ -416,8 +424,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
-    if text_link:
-        head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v=3">'
+    if text_link or get_indie_apps:
+        head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v=4">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'

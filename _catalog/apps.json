@@ -39,6 +39,7 @@
     "name": "BLE Finder",
     "privacy": "https://sites.google.com/view/diamond-dave/blefinder",
     "appNavi": "ble-finder-bluetooth-scanner",
+    "getIndieApps": "ble-finder-bluetooth-scanner",
     "count": 3,
     "languages": [
       "en",

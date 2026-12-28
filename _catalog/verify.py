@@ -81,10 +81,12 @@ for slug,app in apps.items():
 text_link_urls={(code,slug):app['textLink']['url'] for code,loc in translations.items()
                 for slug,app in loc['apps'].items() if 'textLink' in app}
 assert text_link_urls=={
-    ('en','ble-finder'):'https://getindieapps.com/app/ble-finder-bluetooth-scanner',
     ('en','skreela'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
     ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
+}
+assert {slug:app['getIndieApps'] for slug,app in apps.items() if 'getIndieApps' in app}=={
+    'ble-finder':'ble-finder-bluetooth-scanner',
 }
 app_navi={slug:app['appNavi'] for slug,app in apps.items() if 'appNavi' in app}
 assert app_navi=={
@@ -398,8 +400,15 @@ for f,p in pages.items():
         assert badge['referrerpolicy']=='no-referrer' and badge['width']=='224' and badge['height']=='56',f
     text_link=translations[code]['apps'].get(slug,{}).get('textLink') if not topic else None
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
-    assert len(text_links)==int(bool(text_link)),f
-    assert p.links.count('/apps/assets/badges/text-link.css?v=3')==len(text_links),f
+    get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
+    assert len(text_links)==bool(text_link)+bool(get_indie_apps),f
+    assert p.links.count('/apps/assets/badges/text-link.css?v=4')==int(bool(text_links)),f
+    if get_indie_apps:
+        link=text_links[-1]
+        assert link['id']=='get-indie-apps' and (link['lang'],link['dir'])==('en','ltr'),f
+        assert link['href']=='https://getindieapps.com/app/'+get_indie_apps and link['target']=='_blank',f
+        assert set(link['rel'].split())=={'noopener','noreferrer'} and 'data-locale-only' not in link,f
+        assert '<span>Listed on</span> <strong>Get Indie Apps</strong></a>' in f.read_text().split('</section>',1)[0],f
     if text_link:
         link=text_links[0]
         assert link['href']==text_link['url'] and link['id']==text_link['id'],f
@@ -424,7 +433,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+([text_link['id']] if text_link else [])
+    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+([text_link['id']] if text_link else [])+['get-indie-apps']*bool(get_indie_apps)
     assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(bool(ids) or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f

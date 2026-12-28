@@ -17,11 +17,22 @@
 /* English labels look like those in the badges and press links. */
 .text-link:lang(en) span{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 
-/* BLE Finder: beside the APP NAVI badge, or below it when the row is narrow. The name is
-   about the size of the text in the badge. */
+/* BLE Finder: last in the row, or below the badges when the row is narrow. The name is
+   about the size of the text in the badges. */
 #get-indie-apps{gap:6px}
 #get-indie-apps strong{font-size:17px;letter-spacing:-.03em}
-/* The same place on the Japanese page. The name is Japanese. */
+/* Korean: the two badges keep their shared row. The link goes below them, or beside them
+   where the text column is wide enough. */
+.hero .listing-badges:has(#mangomarket){grid-auto-flow:row}
+.hero .listing-badges:has(#mangomarket)>#get-indie-apps{
+  grid-column:1/-1;width:auto;height:44px;aspect-ratio:auto
+}
+@media(min-width:1240px){
+  .hero .listing-badges:has(#mangomarket){grid-template-columns:202px 190px auto;max-width:none}
+  .hero .listing-badges:has(#mangomarket)>#get-indie-apps{grid-column:auto}
+}
+/* Japanese: the name is Japanese. All three links share a line where they fit. */
+.hero .listing-badges:has(#suzaku){max-width:none}
 #suzaku{gap:6px}
 #suzaku strong{
   font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em
