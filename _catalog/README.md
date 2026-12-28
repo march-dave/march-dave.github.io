@@ -8,7 +8,7 @@ python3 -B _catalog/verify.py
 python3 -m http.server 4180 --bind 127.0.0.1
 ```
 
-Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemaps with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use a lower-case language code after the site or catalog root, for example /zh-hant/ or /apps/ko/. Leave the independent SumFall game, Google verification file, robots.txt and app-ads.txt in place.
+Preview at http://127.0.0.1:4180/ and commit the generated pages and sitemaps with source changes. Pages serves the master branch from the root. English uses the root paths. Other locales use a lower-case language code after the site or catalog root, for example /zh-hant/ or /apps/ko/. Leave the independent SumFall game, Google verification file, IndexNow key file, robots.txt and app-ads.txt in place.
 
 The full `sitemap.xml` includes every generated page and SumFall. For a separate Search Console comparison, `sitemap-apps.xml` lists only the English detail pages of the first 15 apps in `order.json`. These URLs remain in the full sitemap.
 
@@ -30,6 +30,22 @@ The full `sitemap.xml` includes every generated page and SumFall. For a separate
 - Play detail links identify catalog referrals with `utm_source=diamond_dave` and the app slug as campaign. Spectrum Meter has the additional referral handling described below.
 
 Check language switching, search, screenshots and contact form validation without sending test messages. If retiring an app, handle its old URLs separately. The generator does not delete existing files.
+
+## Bing and other IndexNow search engines
+
+`ca288db988bd2e8bf3c201045a972b41.txt` at the root proves ownership to
+[IndexNow](https://www.indexnow.org/documentation), which passes addresses on to
+Bing, Naver, Yandex and others. The key is public and has to stay online. After a
+deploy, send the pages that were added or changed, and only those:
+
+```sh
+curl -sS -w '%{http_code}\n' https://api.indexnow.org/indexnow \
+  -H 'Content-Type: application/json; charset=utf-8' \
+  -d '{"host":"march-dave.github.io","key":"ca288db988bd2e8bf3c201045a972b41","urlList":["https://march-dave.github.io/apps/skreela/"]}'
+```
+
+200 or 202 means the addresses were received. It does not promise indexing. Google
+is not part of IndexNow.
 
 ## AI referrals on the website
 
