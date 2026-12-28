@@ -1,6 +1,9 @@
 {
   "apps": {
     "ble-finder": "tools",
+    "magnetometer": "tools",
+    "skreela": "tools",
+    "solwing-99": "games",
     "ar-measure-toolbox": "tools",
     "flight-beacon": "travel",
     "tunowave-radio": "audio",
@@ -8,7 +11,6 @@
     "opendocs": "daily",
     "chef-scan": "daily",
     "mosquito-detect-compass": "tools",
-    "magnetometer": "tools",
     "magnifier-pro": "tools",
     "toronto-transit-tracker": "travel",
     "echonote": "audio",
@@ -18,7 +20,6 @@
     "atomic-habit-tracker": "daily",
     "timebeacon": "daily",
     "wifipulse-launcher": "tools",
-    "skreela": "tools",
     "sweep-pulse": "tools",
     "prismmonitor": "tools",
     "nimbus-securedns": "tools",
@@ -32,7 +33,6 @@
     "vibe-volt": "style",
     "ray-craft": "style",
     "dinner-spinner": "daily",
-    "solwing-99": "games",
     "partynaut": "games",
     "sumfall-10": "games",
     "memory-card-game": "games",
