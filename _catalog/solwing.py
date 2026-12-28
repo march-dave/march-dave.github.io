@@ -4,7 +4,7 @@ from html import escape as e
 # Full versions on @ysangy, not the promotional Shorts.
 FILMS = {
     'en': ('pIFWv5k-u3Q', 'Your Star Brought Us Home'),
-    'ko': ('ClDIo2TRlmg', '이 별을 보고 돌아오세요'),
+    'ko': ('VtiveCbwF9A', '이 별을 보고 돌아오세요'),
     'ja': ('DPfxKrJ52cc', '帰り道を照らす小さな星'),
     'zh-Hans': ('KKPEOYUGxmE', '是你的星星带我们回家的'),
     'zh-Hant': ('FLDE0AyA18Y', '是妳的星星帶我們回家的'),
@@ -52,7 +52,8 @@ def render(code, asset, icon):
     url = 'https://www.youtube.com/watch?v=' + video
     folder = asset + 'solwing-99/'
     external = 'target="_blank" rel="noopener noreferrer"'
-    duration = '<time datetime="PT4M49S" dir="ltr">4:49</time>'
+    minutes, seconds = (4, 37) if language == 'ko' else (4, 49)
+    duration = f'<time datetime="PT{minutes}M{seconds}S" dir="ltr">{minutes}:{seconds:02d}</time>'
     jump = f'<a class="film-jump" href="#film">{icon("play")}{watch} {duration}</a>'
     fallback = '<bdi lang="en">English</bdi>' if code != language else ''
     # Preserve the previously shared Polish URL. There is no Polish catalog locale.
