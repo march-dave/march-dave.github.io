@@ -13,6 +13,19 @@
 .sk-cover #appnavi img{display:block;max-width:100%;height:auto}
 .sk-cover #appnavi:hover{outline:2px solid var(--mint);outline-offset:3px}
 .sk-cover :focus-visible{outline-color:#b4ffe7}
+/* A text link beside the badges, styled like the press links on other pages. It does
+   not shrink with the badges and moves below them when the row is narrow. */
+.sk-cover #tamago{display:flex;flex-direction:column;justify-content:center;gap:4px;width:auto;zoom:1;white-space:nowrap;line-height:1;color:#fff}
+.sk-cover #tamago span{display:flex;align-items:center;gap:6px;color:#d3deff;font-size:12px;font-weight:700;letter-spacing:.08em}
+.sk-cover #tamago span:before{content:"";width:14px;height:2px;background:linear-gradient(90deg,#00a9dc,#a5dc3a)}
+.sk-cover #tamago strong{font:bold 26px/1 Georgia,serif;letter-spacing:-.045em}
+.sk-cover #tamago:hover :is(span,strong){color:var(--mint)}
+.sk-cover .listing-badges:has(>#tamago){flex-wrap:wrap}
+.sk-cover .listing-badges:has(>#tamago)>a{--badges:404px;--gaps:132px}
+@container (max-width:430px){
+  .sk-cover .listing-badges:has(>#tamago)>a{--gaps:24px}
+  .sk-cover #tamago strong{font-size:23px}
+}
 .sk-photos{display:flex;gap:5%;align-items:center;justify-content:center;isolation:isolate;position:relative;min-width:0}
 .sk-cover .sk-photos:before,.sk-guide .sk-photos:before{content:"";position:absolute;width:95%;aspect-ratio:1;z-index:-1;border-radius:50%;border:1px solid #bce6ff52;box-shadow:0 0 0 22px #a3e5ff11,0 0 0 58px #c9bcff12;background:linear-gradient(45deg,#a9fff52a,#c5b6ff30)}
 .sk-photos .zoom{width:46%;border:5px solid #0d1120;border-radius:13%/6%;box-shadow:0 0 0 1px #bccaf0ab,0 16px 35px -12px #040925a8;background:#0d1120}

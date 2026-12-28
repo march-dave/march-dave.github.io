@@ -382,6 +382,15 @@ for f,p in pages.items():
         assert {'noopener','noreferrer'}<=set(link['rel'].split()),f
         assert badge['src']=='https://www.ideavalu.com/badge/spectrum-meter.svg' and 'IDEAVALU' in badge['alt'],f
         assert badge['referrerpolicy']=='no-referrer' and badge['width']=='224' and badge['height']=='56',f
+    tamago=[d for k,d in p.tags if k=='a' and 'tamago.atombase.app' in d.get('href','')]
+    assert len(tamago)==int(code=='ja' and slug=='skreela' and not topic),f
+    if tamago:
+        link=tamago[0]
+        assert link['href']=='https://tamago.atombase.app/product/skreela--my2faml1' and link['target']=='_blank',f
+        assert link['id']=='tamago' and 'data-locale-only' in link,f
+        assert set(link['rel'].split())=={'noopener','noreferrer'},f
+        row=f.read_text().split('<div class="listing-badges">',1)[1].split('</div>',1)[0]
+        assert row.index('id="appnavi"') < row.index('id="producthunt"') < row.index('id="tamago"'),f
     smart_links=[d for k,d in p.tags if k=='a' and 'smartphonology.it' in d.get('href','')]
     assert len(smart_links)==int(code=='it' and slug=='tunowave-radio'),f
     if smart_links:

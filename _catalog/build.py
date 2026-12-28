@@ -191,7 +191,7 @@ def write(lang, app=None, topic=None):
 <img src="{asset}badges/mangomarket.svg" width="202" height="44" alt="{e(label)}"></a>
 <small id="mangomarket-note" data-locale-only>{e(locale['mangomarket']['notice'])}</small>{listings}</div>"""
     elif hunt and slug == 'skreela':
-        listings = f'<div class="listing-badges">{listings}</div>'
+        listings = f'<div class="listing-badges">{listings}{skreela.tamago_link(code)}</div>'
     ble_locale = code if code in BLE['languages'] else 'en'
     def hero(main):
         small = appicon(BLE)+'BLE Finder'
