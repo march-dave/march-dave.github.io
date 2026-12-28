@@ -26,7 +26,7 @@
     "next": "Próxima",
     "zoom": "Ampliar",
     "scan": "Procure por perto",
-    "scanBody": "Ative o Bluetooth, permita a busca e toque em Start Scan. Procure seu dispositivo na lista.",
+    "scanBody": "Ative o Bluetooth, permita a busca e toque em “Buscar”. Procure seu dispositivo na lista.",
     "gauge": "Observe o indicador",
     "gaugeBody": "Selecione seu aparelho, dê alguns passos e pare. Observe a seta de tendência e compare a pontuação atual com a melhor.",
     "save": "Salve um nome",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Qual dispositivo sem nome é o meu?",
         "lead": "Alguns fones e etiquetas emitem sinais sem informar o nome. Observe o ID em cada linha. O sinal mais forte pode vir de outro aparelho.",
-        "tip": "No BLE Finder 1.2.1, toque em “Compare signals” durante a busca. Dê alguns passos, pare e compare as setas ao lado de cada ID. Volte pelo mesmo caminho e confira se o sinal do mesmo ID muda de novo."
+        "tip": "No BLE Finder 1.2.3, toque em “Comparar sinais” durante a busca. Dê alguns passos, pare e compare as setas ao lado de cada ID. Volte pelo mesmo caminho e confira se o sinal do mesmo ID muda de novo."
       },
       "free-scanner": {
         "title": "Buscar dispositivos BLE grátis",

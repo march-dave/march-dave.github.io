@@ -26,7 +26,7 @@
     "next": "Berikutnya",
     "zoom": "Perbesar",
     "scan": "Pindai sekitar",
-    "scanBody": "Aktifkan Bluetooth, izinkan pemindaian, lalu ketuk Start Scan.",
+    "scanBody": "Aktifkan Bluetooth, izinkan pemindaian, lalu ketuk “Mulai pindai”. Cari perangkat Anda di daftar.",
     "gauge": "Pantau indikator",
     "gaugeBody": "Pilih perangkat, melangkah sebentar lalu berhenti. Lihat arah panah dan bandingkan skor saat ini dengan skor terbaik.",
     "save": "Simpan nama",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Mana perangkat saya di antara perangkat tanpa nama?",
         "lead": "Beberapa earbud dan tag memancarkan sinyal tanpa nama. Catat ID di tiap baris. Sinyal terkuat bisa berasal dari perangkat lain.",
-        "tip": "Di BLE Finder 1.2.1, ketuk “Compare signals” saat memindai. Berjalanlah beberapa langkah, berhenti, lalu bandingkan panah di samping tiap ID. Kembali lewat jalur yang sama dan lihat apakah sinyal ID tersebut berubah lagi."
+        "tip": "Di BLE Finder 1.2.3, ketuk “Bandingkan sinyal” saat memindai. Berjalanlah beberapa langkah, berhenti, lalu bandingkan panah di samping tiap ID. Kembali lewat jalur yang sama dan lihat apakah sinyal ID tersebut berubah lagi."
       },
       "free-scanner": {
         "title": "Memindai perangkat BLE gratis",

@@ -41,8 +41,22 @@
     "count": 3,
     "languages": [
       "en",
-      "ko"
-    ]
+      "ko",
+      "ja",
+      "zh-Hans",
+      "zh-Hant",
+      "es",
+      "pt-BR",
+      "fr",
+      "de",
+      "it",
+      "ru",
+      "id",
+      "tr",
+      "vi",
+      "hi"
+    ],
+    "languagesSince": "1.2.3"
   },
   {
     "id": "com.chefscan",

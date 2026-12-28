@@ -162,7 +162,8 @@ def write(lang, app=None, topic=None):
         if not supported:
             return ''
         labels = ' · '.join(f'<bdi data-language="{lc}" lang="{lc}">{APP_LANGUAGE_NAMES[lc]}</bdi>' for lc in supported)
-        return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)})</summary><p>{labels}</p></details>'
+        version = f' · <bdi dir="ltr">v{e(a["languagesSince"])}+</bdi>' if a.get('languagesSince') else ''
+        return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)}){version}</summary><p>{labels}</p></details>'
     def card(a):
         keywords = a['title']+' '+a['summary'][0]+' '+a['how'][lang]
         return f"""<article data-group="{a['cat']}" data-keywords="{e(keywords)}">

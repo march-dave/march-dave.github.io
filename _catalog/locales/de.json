@@ -26,7 +26,7 @@
     "next": "Weiter",
     "zoom": "Vergrößern",
     "scan": "Umgebung scannen",
-    "scanBody": "Aktiviere Bluetooth, erlaube die Suche und tippe auf Start Scan.",
+    "scanBody": "Aktiviere Bluetooth, erlaube die Suche und tippe auf „Scan starten“. Suche dein Gerät in der Liste.",
     "gauge": "Anzeige beobachten",
     "gaugeBody": "Wähle dein Gerät und gehe einige Schritte. Achte auf den Trendpfeil und vergleiche den aktuellen Wert mit dem Bestwert.",
     "save": "Namen speichern",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Welches der namenlosen Geräte gehört mir?",
         "lead": "Manche Ohrhörer und Tags senden keinen Namen. Merke dir die ID in jeder Zeile. Das stärkste Signal kann von einem anderen Gerät stammen.",
-        "tip": "Tippe in BLE Finder 1.2.1 beim Scannen auf „Compare signals“. Gehe ein paar Schritte, halte an und vergleiche die Pfeile neben den IDs. Gehe zurück und prüfe, ob sich das Signal derselben ID wieder ändert."
+        "tip": "Tippe in BLE Finder 1.2.3 beim Scannen auf „Signale vergleichen“. Gehe ein paar Schritte, halte an und vergleiche die Pfeile neben den IDs. Gehe zurück und prüfe, ob sich das Signal derselben ID wieder ändert."
       },
       "free-scanner": {
         "title": "Kostenlos nach BLE-Geräten suchen",

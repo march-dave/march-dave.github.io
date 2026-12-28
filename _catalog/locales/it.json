@@ -26,7 +26,7 @@
     "next": "Successiva",
     "zoom": "Ingrandisci",
     "scan": "Cerca nelle vicinanze",
-    "scanBody": "Attiva il Bluetooth, autorizza la ricerca e tocca Start Scan.",
+    "scanBody": "Attiva il Bluetooth, autorizza la ricerca e tocca «Avvia». Cerca il tuo dispositivo nell’elenco.",
     "gauge": "Osserva il segnale",
     "gaugeBody": "Scegli il dispositivo, fai qualche passo e fermati. Osserva la freccia e confronta il punteggio attuale con il migliore.",
     "save": "Salva un nome",
@@ -364,7 +364,7 @@
       "unnamed-device": {
         "title": "Quale dispositivo senza nome è il mio?",
         "lead": "Alcuni auricolari e tag trasmettono senza indicare un nome. Osserva l’ID di ogni riga. Il segnale più forte potrebbe provenire da un altro dispositivo.",
-        "tip": "In BLE Finder 1.2.1 tocca «Compare signals» durante la scansione. Fai qualche passo, fermati e confronta le frecce accanto agli ID. Torna sui tuoi passi e verifica se il segnale dello stesso ID cambia di nuovo."
+        "tip": "In BLE Finder 1.2.3 tocca «Confronta segnali» durante la scansione. Fai qualche passo, fermati e confronta le frecce accanto agli ID. Torna sui tuoi passi e verifica se il segnale dello stesso ID cambia di nuovo."
       },
       "free-scanner": {
         "title": "Scansione BLE gratuita",

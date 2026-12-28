@@ -26,7 +26,7 @@
     "next": "Sau",
     "zoom": "Phóng to",
     "scan": "Quét xung quanh",
-    "scanBody": "Bật Bluetooth, cho phép quét rồi nhấn Start Scan và tìm thiết bị trong danh sách.",
+    "scanBody": "Bật Bluetooth, cho phép quét rồi nhấn “Bắt đầu quét” và tìm thiết bị của bạn trong danh sách.",
     "gauge": "Quan sát chỉ báo",
     "gaugeBody": "Chọn thiết bị, đi vài bước rồi dừng. Xem mũi tên chỉ xu hướng và so sánh điểm hiện tại với điểm cao nhất.",
     "save": "Lưu tên",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Làm sao nhận ra thiết bị của mình khi không có tên?",
         "lead": "Một số tai nghe và thẻ phát tín hiệu mà không kèm tên. Hãy ghi nhớ ID trên từng dòng. Tín hiệu mạnh nhất có thể đến từ một thiết bị khác.",
-        "tip": "Trong BLE Finder 1.2.1, chạm vào “Compare signals” khi quét. Đi vài bước, dừng lại và so sánh các mũi tên bên cạnh từng ID. Đi ngược lại theo đường cũ để xem tín hiệu của cùng ID có thay đổi lần nữa không."
+        "tip": "Trong BLE Finder 1.2.3, chạm vào “So sánh tín hiệu” khi quét. Đi vài bước, dừng lại và so sánh các mũi tên bên cạnh từng ID. Đi ngược lại theo đường cũ để xem tín hiệu của cùng ID có thay đổi lần nữa không."
       },
       "free-scanner": {
         "title": "Quét thiết bị BLE miễn phí",

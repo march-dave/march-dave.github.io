@@ -26,7 +26,7 @@
     "next": "Sonraki",
     "zoom": "Büyüt",
     "scan": "Yakını tara",
-    "scanBody": "Bluetooth’u aç, taramaya izin ver ve Start Scan düğmesine dokun.",
+    "scanBody": "Bluetooth’u açın, taramaya izin verin ve “Taramayı başlat” düğmesine dokunun. Listede cihazınızı bulun.",
     "gauge": "Göstergeyi izle",
     "gaugeBody": "Cihazınızı seçin. Birkaç adım atıp durun. Değişim okuna bakın ve mevcut puanı en iyi puanla karşılaştırın.",
     "save": "Ad kaydet",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "İsimsiz cihazlardan hangisi benim?",
         "lead": "Bazı kulaklıklar ve etiketler isim göndermeden sinyal yayınlar. Her satırdaki kimliğe bakın. En güçlü sinyal başka bir cihazdan gelebilir.",
-        "tip": "BLE Finder 1.2.1 ile tararken “Compare signals”a dokunun. Birkaç adım atıp durun ve kimliklerin yanındaki okları karşılaştırın. Aynı yoldan geri dönün ve aynı kimliğin sinyalinin tekrar değişip değişmediğine bakın."
+        "tip": "BLE Finder 1.2.3 ile tararken “Sinyalleri karşılaştır” düğmesine dokunun. Birkaç adım atıp durun ve kimliklerin yanındaki okları karşılaştırın. Aynı yoldan geri dönün ve aynı kimliğin sinyalinin tekrar değişip değişmediğine bakın."
       },
       "free-scanner": {
         "title": "Ücretsiz BLE taraması",

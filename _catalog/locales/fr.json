@@ -26,7 +26,7 @@
     "next": "Suivante",
     "zoom": "Agrandir",
     "scan": "Lancer la recherche",
-    "scanBody": "Activez le Bluetooth, autorisez la recherche et touchez Start Scan.",
+    "scanBody": "Activez le Bluetooth, autorisez la recherche et touchez « Rechercher ». Repérez votre appareil dans la liste.",
     "gauge": "Observer la jauge",
     "gaugeBody": "Sélectionnez votre appareil et faites quelques pas. Observez la flèche de tendance et comparez le score actuel au meilleur score.",
     "save": "Nommer l’appareil",
@@ -363,7 +363,7 @@
       "unnamed-device": {
         "title": "Comment reconnaître mon appareil sans nom ?",
         "lead": "Certains écouteurs et balises émettent sans donner de nom. Repérez l’identifiant de chaque ligne. Le signal le plus fort peut provenir d’un autre appareil.",
-        "tip": "Dans BLE Finder 1.2.1, touchez « Compare signals » pendant la détection. Avancez de quelques pas, arrêtez-vous et comparez les flèches près des identifiants. Revenez sur vos pas et observez si le même signal varie à nouveau."
+        "tip": "Dans BLE Finder 1.2.3, touchez « Comparer les signaux » pendant la détection. Avancez de quelques pas, arrêtez-vous et comparez les flèches près des identifiants. Revenez sur vos pas et observez si le même signal varie à nouveau."
       },
       "free-scanner": {
         "title": "Rechercher des appareils BLE gratuitement",
