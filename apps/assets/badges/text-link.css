@@ -14,6 +14,8 @@
 }
 .text-link strong{font:bold 26px/1 Georgia,serif;letter-spacing:-.045em}
 .text-link:hover :is(span,strong){color:var(--mint)}
+/* English labels look like those in the badges and press links. */
+.text-link:lang(en) span{font-size:10px;letter-spacing:.1em;text-transform:uppercase}
 
 /* BLE Finder: beside the APP NAVI badge, or below it on phones. The name is Japanese. */
 #suzaku{gap:6px}
@@ -30,5 +32,11 @@
   .sk-cover .listing-badges:has(>.text-link)>a{--gaps:24px}
   .sk-cover .text-link strong{font-size:23px}
 }
-/* Accessible Android: too long to fit beside full-size badges, so it goes below them. */
-.sk-cover .listing-badges:has(>#accessible-android)>a{--gaps:24px}
+/* Accessible Android: a long name, set smaller so that it fits beside the badges on wider
+   rows. There the text and the badges shrink together. */
+#accessible-android{gap:6px}
+#accessible-android strong{font-size:16px;letter-spacing:-.03em}
+@container (width > 430px){
+  .sk-cover .listing-badges:has(>#accessible-android)>a{--gaps:calc(36px + .3*var(--row))}
+  #accessible-android strong{font-size:clamp(14px,3.1cqw,17px)}
+}

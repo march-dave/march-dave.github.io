@@ -398,7 +398,7 @@ for f,p in pages.items():
     text_link=translations[code]['apps'].get(slug,{}).get('textLink') if not topic else None
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     assert len(text_links)==int(bool(text_link)),f
-    assert p.links.count('/apps/assets/badges/text-link.css')==len(text_links),f
+    assert p.links.count('/apps/assets/badges/text-link.css?v=2')==len(text_links),f
     if text_link:
         link=text_links[0]
         assert link['href']==text_link['url'] and link['id']==text_link['id'],f
