@@ -367,7 +367,7 @@ for f,p in pages.items():
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
-        assert p.links.index('/apps/assets/badges/listings.css?v=5') < p.links.index('/apps/assets/badges/pixelpicked.css?v=7'),f
+        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=7'),f
         group=row.split('</div>',1)[0]
         assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="gamenewsdaily"'),f
         for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):
@@ -398,7 +398,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    assert p.links.count('/apps/assets/badges/listings.css?v=5')==int(mango or hunt or show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(mango or hunt or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
         anchor = 'class="app-languages"' if apps[slug].get("languages") else 'class="btn primary"'

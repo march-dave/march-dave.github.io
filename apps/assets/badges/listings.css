@@ -21,12 +21,14 @@
 #producthunt strong{display:block;font:bold 18px/1.1 Arial,sans-serif;letter-spacing:normal;text-transform:none}
 #producthunt:is(:hover,:focus-visible){outline:2px solid #da552f;outline-offset:3px}
 
-/* Keep each app's launch and review links together below the instructions. */
+/* Keep each app's launch and review links together below the instructions. The padding
+   leaves room for hover and focus outlines inside the scroll area. The negative side
+   margins keep the first link in line with the text above. */
 .product .product-links,.sk-cover .listing-badges{
-  display:flex;align-items:center;flex-wrap:nowrap;gap:12px;overflow-x:auto;padding-block:6px;
-  max-width:100%;container-type:inline-size
+  display:flex;align-items:center;flex-wrap:nowrap;gap:12px;overflow-x:auto;
+  padding:8px;margin:14px -8px -2px;scroll-padding-inline:8px;
+  max-width:none;container-type:inline-size
 }
-.product .product-links{margin-top:16px}
 .product .product-links .review-badge{margin-top:0}
 .product-links #producthunt{width:202px;height:44px;border-radius:10px}
 .product-links .fazier{margin:0;width:120px}
@@ -35,12 +37,16 @@
 .product-links .press-link span{letter-spacing:.1em;gap:5px}
 .product-links .press-link span::before{width:14px}
 
-/* Fit each row to its column. Scroll horizontally before labels get too small. */
+/* Fit each row to its column. Scroll horizontally before labels get too small.
+   Safari 26 and Firefox 140 get tan(atan2()) wrong with container units, so --row turns
+   the width into pixels first. */
+@property --row{syntax:"<length>";inherits:false;initial-value:0px}
 :is(.product-links,.listing-badges)>a{flex-shrink:0}
 :is(.product-links,.listing-badges):has(>a:nth-of-type(2))>a{
+  --row:100cqw;
   --badges:404px;
   --gaps:24px;
-  zoom:clamp(.62,tan(atan2(100cqw - var(--gaps),var(--badges))),1)
+  zoom:clamp(.62,tan(atan2(var(--row) - var(--gaps),var(--badges))),1)
 }
 :is(.product-links,.listing-badges):has(>a:nth-of-type(3))>a{
   --badges:606px;
