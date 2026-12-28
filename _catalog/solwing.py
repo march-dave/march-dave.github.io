@@ -3,21 +3,21 @@ from html import escape as e
 
 # Full versions on @ysangy, not the promotional Shorts.
 FILMS = {
-    'en': ('pIFWv5k-u3Q', 'Your Star Brought Us Home'),
+    'en': ('ARWC_6e5WeM', 'Your Star Brought Us Home'),
     'ko': ('VtiveCbwF9A', '이 별을 보고 돌아오세요'),
-    'ja': ('DPfxKrJ52cc', '帰り道を照らす小さな星'),
-    'zh-Hans': ('KKPEOYUGxmE', '是你的星星带我们回家的'),
-    'zh-Hant': ('FLDE0AyA18Y', '是妳的星星帶我們回家的'),
-    'es': ('LheCTwyjMGA', 'Tu estrella nos trajo a casa'),
-    'pt-BR': ('Zm4cl9SeMXg', 'Sua estrela nos trouxe de volta'),
-    'fr': ('-RyrT2lJej4', 'Ton étoile nous a ramenés'),
-    'de': ('5yPAm0Co8dg', 'Dein Stern hat uns nach Hause geführt'),
-    'it': ('JVvWP90pitY', 'La tua stella ci ha riportati a casa'),
-    'id': ('K2Sq7sFt_pA', 'Bintangmu Menuntun Kami Pulang'),
-    'tr': ('4kwCVrVvdiU', 'Yıldızın bize evin yolunu gösterdi'),
-    'ru': ('gpFj6WDUbeI', 'Твоя звезда привела нас домой'),
-    'vi': ('0aDV3ROf2h4', 'Ngôi sao nhỏ dẫn lối về nhà'),
-    'pl': ('hxR7YrQgT6A', 'Twoja gwiazdka wskazała nam drogę do domu'),
+    'ja': ('essc2UJRVZA', '帰り道を照らす小さな星'),
+    'zh-Hans': ('wSv-F1JWZ7M', '是你的星星带我们回家的'),
+    'zh-Hant': ('edzOICnE_O0', '是妳的星星帶我們回家的'),
+    'es': ('Muk00lh4RLs', 'Tu estrella nos trajo a casa'),
+    'pt-BR': ('MOQYO9PEq5U', 'Sua estrela nos trouxe de volta'),
+    'fr': ('w-eyeFWXoVY', 'Ton étoile nous a ramenés'),
+    'de': ('vNMv9RGrWSQ', 'Dein Stern hat uns nach Hause geführt'),
+    'it': ('Y9sg1vfhBJI', 'La tua stella ci ha riportati a casa'),
+    'id': ('EEIzb_ck4f8', 'Bintangmu Menuntun Kami Pulang'),
+    'tr': ('qZJa1ApyMMI', 'Yıldızın bize evin yolunu gösterdi'),
+    'ru': ('srGQxo5iuvs', 'Твоя звезда привела нас домой'),
+    'vi': ('YLkwoULe8aU', 'Ngôi sao nhỏ dẫn lối về nhà'),
+    'pl': ('eL50c0qf0mc', 'Twoja gwiazdka wskazała nam drogę do domu'),
 }
 
 # Film shortcut and direct YouTube link in the page language.
@@ -52,8 +52,7 @@ def render(code, asset, icon):
     url = 'https://www.youtube.com/watch?v=' + video
     folder = asset + 'solwing-99/'
     external = 'target="_blank" rel="noopener noreferrer"'
-    minutes, seconds = (4, 37) if language == 'ko' else (4, 49)
-    duration = f'<time datetime="PT{minutes}M{seconds}S" dir="ltr">{minutes}:{seconds:02d}</time>'
+    duration = '<time datetime="PT4M37S" dir="ltr">4:37</time>'
     jump = f'<a class="film-jump" href="#film">{icon("play")}{watch} {duration}</a>'
     fallback = '<bdi lang="en">English</bdi>' if code != language else ''
     # Preserve the previously shared Polish URL. There is no Polish catalog locale.
