@@ -1,0 +1,21 @@
+/* Steps, features and common questions below the intro of an app page. */
+.app-use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:24px;padding:4.4%;background:white;border:1px solid var(--line);border-radius:26px}
+.app-use h2{font-size:clamp(23px,2.2vw,30px)}
+.app-use :is(ol,ul){margin:18px 0 0;padding-inline-start:21px}
+.app-use li{padding-inline-start:5px;line-height:1.6;font-size:17px}
+.app-use li+li{margin-top:12px}
+.app-use li::marker{color:var(--blue);font-weight:700}
+.app-questions{margin-top:46px}
+.app-questions>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4%;margin-top:16px}
+.app-questions h3{font-size:18px;padding-block:18px 8px}
+.app-questions p{max-width:62ch;line-height:1.7}
+.app-questions .watch{margin-block:8px 10px;font-size:15px}
+.app-use,.app-questions{overflow-wrap:anywhere;hyphens:auto}
+/* English words fit on narrow screens without automatic hyphens. */
+:lang(en) :is(.product-text,.app-use,.app-questions,.app-use h2,.app-questions :is(h2,h3)){hyphens:manual}
+@media(max-width:720px){
+  .app-use,.app-questions>div{grid-template-columns:minmax(0,1fr)}
+  .app-use{row-gap:32px;padding:24px 19px}
+  .app-use li{font-size:16px}
+  .app-questions{margin-top:32px}
+}

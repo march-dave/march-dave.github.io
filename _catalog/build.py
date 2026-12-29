@@ -162,11 +162,11 @@ def write(lang, app=None, topic=None):
     home=link()
     guide=link('ble-finder')
     guide_title, guide_anchor, help_anchor = tr('guide'), 'guide', 'faq'
-    if slug in ('magnetometer','skreela'):
+    # Pages with their own questions link to these from the menu.
+    own_faq = 'overview' in (locale[slug] if slug == 'magnetometer' else locale['apps'].get(slug, {}))
+    if slug in ('magnetometer','skreela') or own_faq:
         guide = link(slug)
-        guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'topics'
-        if slug == 'magnetometer' and 'overview' in locale[slug]:
-            help_anchor = 'faq'
+        guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'faq' if own_faq else 'topics'
     def app_title(a, short=False):
         return locale['apps'][a['slug']].get('title', a['name'] if short else a['title'])
     def appicon(a):
@@ -272,8 +272,22 @@ def write(lang, app=None, topic=None):
 <input dir="ltr" type="range" id="rssiInput" min="-100" max="-40" value="-58" step="1">
 <div class="ends" dir="ltr"><span>−100 dBm</span><span>−40 dBm</span></div></div>
 <div dir="ltr" class="meter" aria-hidden="true"><div><b>70</b><span> / 100</span></div></div></section>"""
+    def overview(copy):
+        # Steps, features and common questions for the languages that have these texts.
+        def rows(key):
+            return ''.join(f'<li>{e(row)}</li>' for row in copy[key])
+        def outside(link):
+            return f'<a class="watch" href="{e(link["url"])}">{e(link["label"])} {icon("out")}</a>' if link else ''
+        questions = ''.join(f'<div><h3>{e(q["question"])}</h3><p>{e(q["answer"])}</p>{outside(q.get("link"))}</div>'
+                            for q in copy['questions'])
+        return f"""
+<section class="app-use">
+<div><h2>{e(copy['use'])}</h2><ol>{rows('steps')}</ol></div>
+<div><h2>{e(copy['shows'])}</h2><ul>{rows('points')}</ul></div>
+</section>
+<section class="app-questions" id="faq"><h2>{tr('questions')}</h2><div>{questions}</div></section>"""
     ld=[]
-    free_use = None
+    free_use = more = None
     if not app:
         title=tr("catalog")
         description=tr("catalogDesc")
@@ -331,6 +345,11 @@ def write(lang, app=None, topic=None):
             details = locale['apps'][slug]
             title = details.get('pageTitle') or f"{display_name} · {details.get('tagline') or description.rstrip('.。।')}"
             intro = details.get('intro', description)
+            start = f'<h2>{tr("start")}</h2><p>{e(app["how"][lang])}</p>'
+            more = details.get('overview')
+            if more:
+                # The numbered steps replace the short instructions.
+                description, start = intro, ''
             free_use = details.get('freeUse')
             offer = ''
             if free_use:
@@ -372,8 +391,8 @@ def write(lang, app=None, topic=None):
             body=f"""<section class="product"><div class="product-text">{appicon(app)}
 <p class="eyebrow">{CATEGORIES[app['cat']][lang]} &nbsp; / &nbsp; Android</p><h1>{name}</h1>
 <p class="intro">{e(intro)}</p>{offer}{store(app)}{film_jump}{app_languages(app)}
-<h2>{tr("start")}</h2><p>{e(app['how'][lang])}</p>{product_links}</div>{wide_links}
-<div class="screens">{gallery}</div></section>{film_panel}"""
+{start}{product_links}</div>{wide_links}
+<div class="screens">{gallery}</div></section>{film_panel}{overview(more) if more else ''}"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
         # The leading app of the category, then the apps after this one, starting again at the top,
@@ -431,6 +450,8 @@ def write(lang, app=None, topic=None):
             ld[1]['author'] = ld[0]['author']
     if free_use:
         head += f'<link rel="stylesheet" href="{asset}free-use.css">'
+    if more:
+        head += f'<link rel="stylesheet" href="{asset}overview.css?v=1">'
     if app and 'press' in app:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if listings or is_solwing:

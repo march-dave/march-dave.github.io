@@ -78,13 +78,17 @@ def check_faq(doc,code):
 def check_questions(questions,topics,text,render,f):
     assert questions and len({q['question'] for q in questions})==len(questions),f
     for q in questions:
-        assert set(q)-{'topic'}=={'question','answer'} and q['question'].endswith(('?', '？', '؟')),(f,q)
+        assert set(q)-{'topic','link'}=={'question','answer'} and q['question'].endswith(('?', '？', '؟')),(f,q)
         assert q['answer'].strip() and not q['answer'].endswith(('?', '？', '؟')),(f,q)
         assert f"<h3>{render(q['question'])}</h3><p>{render(q['answer'])}</p>" in text,(f,q)
         if 'topic' in q:
             # The list of all guides links there too, so look right after the answer.
             after=text.split(f"<p>{render(q['answer'])}</p>",1)[1]
             assert q['topic'] in topics and re.match(rf'<a class="watch" href="/apps/[^"]*/{q["topic"]}/">',after),(f,q)
+        if 'link' in q:
+            label,address=q['link']['label'],q['link']['url']
+            assert set(q['link'])=={'label','url'} and label.strip() and urlsplit(address).scheme=='https',(f,q)
+            assert f'<p>{render(q["answer"])}</p><a class="watch" href="{escape(address)}">{escape(label)} ' in text,(f,q)
 analytics=(root/'analytics.html').read_text()
 verification=(root/'site-tags.html').read_text()
 policies={}
@@ -490,7 +494,9 @@ for f,p in pages.items():
         assert intro.index(anchor) < intro.index('id="producthunt"'),f
         if slug != 'skreela':
             row=intro.split('<div class="product-links">',1)[1].split('</div>',1)[0]
-            assert intro.index('</h2>') < intro.index('id="producthunt"'),f
+            # Longer pages have no short instructions above this row.
+            if 'overview' not in translations[code]['apps'][slug]:
+                assert intro.index('</h2>') < intro.index('id="producthunt"'),f
             assert 'id="producthunt"' in row and ('class="review-badge"' in row)==bool(review),f
             if review:
                 assert row.index('id="producthunt"') < row.index('class="review-badge"'),f
@@ -507,6 +513,8 @@ for f,p in pages.items():
         # Listing links open one row, directly below the app languages in a dark intro and
         # directly below the instructions elsewhere.
         holder,above=('listing-badges','</details>') if slug in ('ble-finder','skreela') else ('product-links','</p>')
+        if 'overview' in translations[code]['apps'][slug]:
+            above='</details>' if supported else '</a>'
         intro=f.read_text().split('</section>',1)[0]
         assert intro.count(f'<div class="{holder}">')==1,f
         before,row=intro.split(f'<div class="{holder}">')
@@ -559,15 +567,38 @@ for f,p in pages.items():
         if slug not in ('ble-finder','magnetometer','skreela'):
             copy=translations[code]['apps'][slug]
             description=copy['summary']
+            content=f.read_text()
+            # Longer app pages show numbered steps in place of the short instructions
+            # and lead the menu to their own questions.
+            more=copy.get('overview')
+            own=f.relative_to(site).parent.as_posix()
+            assert ('faq' in p.ids)==('class="app-use"' in content)==(f'/{own}/#faq' in p.links)==bool(more),f
+            assert p.links.count('/apps/assets/overview.css?v=1')==int(bool(more)),f
+            start=f"<h2>{translations[code]['ui']['start']}</h2><p>{escape(copy['how'])}</p>"
+            assert copy['how'].strip() and (start in content)==(not more),f
+            if more:
+                description=copy['intro']
+                assert set(more)=={'use','steps','shows','points','questions'},f
+                section=content.split('<section class="app-use">',1)[1].split('</section>',1)[0]
+                for heading,rows,tag in ((more['use'],more['steps'],'ol'),(more['shows'],more['points'],'ul')):
+                    assert heading.strip() and all(row.strip() for row in rows) and len(set(rows))==len(rows)>1,f
+                    items=''.join(f'<li>{escape(row)}</li>' for row in rows)
+                    assert f'<h2>{escape(heading)}</h2><{tag}>{items}</{tag}>' in section,f
+                check_questions(more['questions'],(),content,escape,f)
+                # Nothing else may stay in this part when a question or link is removed.
+                section=content.split('<section class="app-questions" id="faq">',1)[1].split('</section>',1)[0]
+                assert section.startswith(f"<h2>{translations[code]['ui']['questions']}</h2><div>"),f
+                assert re.findall('<h3>(.*?)</h3>',section)==[escape(q['question']) for q in more['questions']],f
+                assert section.count('<a ')==sum('link' in q for q in more['questions']),f
             if 'freeUse' in copy:
                 offer=copy['freeUse']
                 description=f'{copy["intro"]} {offer["heading"]}. {offer["text"]}'
-                content=f.read_text()
                 notice=f'<p class="free-use"><strong>{escape(offer["heading"])}</strong>{escape(offer["text"])}</p>'
                 assert content.index(notice) < content.index('class="btn primary"'),f
                 assert '/apps/assets/free-use.css' in p.links,f
-                assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
-            assert p.ld[0]['description']==description and copy['how'],f
+            assert f"<p class=\"intro\">{escape(copy.get('intro',copy['summary']))}</p>" in content,f
+            assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
+            assert p.ld[0]['description']==description,f
             tagline=copy.get('tagline') or copy['summary'].rstrip('.。।')
             page_title=copy.get('pageTitle') or f"{copy.get('title',a['name'])} · {tagline}"
             assert '<title>'+escape(page_title)+'</title>' in f.read_text(),f

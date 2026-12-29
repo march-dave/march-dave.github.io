@@ -110,8 +110,60 @@
     },
     "clap-finder": {
       "summary": "Clap or whistle to make your misplaced phone respond.",
-      "tagline": "Find your phone by clapping or whistling",
-      "how": "Turn detection on before putting your phone down. Try a clap or whistle from across the room, adjust the microphone sensitivity, and choose a sound, light or vibration alert."
+      "pageTitle": "Clap to find your phone | Clap Finder app for Android",
+      "intro": "Find your phone by clapping or whistling. Turn on listening before you put it down. When it hears you, it rings, flashes and vibrates.",
+      "screenLabels": [
+        "Start screen with the Start Listening button",
+        "Listening is on and stops after 60 minutes",
+        "Flashlight alert with three speeds"
+      ],
+      "how": "Turn detection on before putting your phone down. Try a clap or whistle from across the room, adjust the microphone sensitivity, and choose a sound, light or vibration alert.",
+      "overview": {
+        "use": "How to find your phone by clapping",
+        "steps": [
+          "Choose claps, whistles or both. Only claps are selected at first.",
+          "Run the 10-second test. Allow the microphone and, if asked, notifications. Then clap. “Sound detected” means your phone can hear you.",
+          "Check that listening is on before you put the phone down. Tap “Start Listening” if it is off.",
+          "Can’t find your phone? Clap loudly and follow the sound."
+        ],
+        "shows": "Set it up for your room",
+        "points": [
+          "Five sensitivity levels. Go lower if everyday noise sets it off, higher if it misses your claps.",
+          "13 alert sounds. You choose the volume and whether it rings for 5, 15, 30 or 60 seconds.",
+          "A flashing light and three vibration patterns. You can turn either off.",
+          "A timer that stops listening after 15 or 60 minutes. You can also keep it on until you stop it."
+        ],
+        "questions": [
+          {
+            "question": "Does clapping to find your phone really work?",
+            "answer": "Yes, if listening is still on and the phone is close enough to hear you. Distance, background noise and anything covering the microphone make it harder. Try it from the next room before you rely on it."
+          },
+          {
+            "question": "Does it work in silent mode or with the screen off?",
+            "answer": "Yes. It listens with the screen off, and the alert uses your alarm volume, so a silenced ringtone does not stop it. Keep the alarm volume up. If you use Do Not Disturb, allow alarms."
+          },
+          {
+            "question": "How long does it keep listening?",
+            "answer": "For 60 minutes, unless you change the timer. The app uses the microphone the whole time, so a longer timer uses more battery. After you restart the phone, open the app and turn listening on again."
+          },
+          {
+            "question": "Does Clap Finder record me?",
+            "answer": "No. It listens for claps and whistles, but never records or sends what it hears. On Android 12 and later, a green dot shows while the microphone is in use."
+          },
+          {
+            "question": "What if I forgot to turn on listening?",
+            "answer": "Clap Finder cannot hear you then. Use Google’s Find Hub from another phone or a computer. It can ring your phone even on silent, as long as the phone is on, online and signed in to your Google Account.",
+            "link": {
+              "label": "Open Find Hub",
+              "url": "https://www.google.com/android/find"
+            }
+          },
+          {
+            "question": "Is it free, and does it work on iPhone?",
+            "answer": "It is free to install and shows ads. It needs Android 7.0 or later. There is no iPhone version."
+          }
+        ]
+      }
     },
     "opendocs": {
       "summary": "Read PDFs, spreadsheets and Office documents on Android.",
