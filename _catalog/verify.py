@@ -98,12 +98,13 @@ for slug,app in apps.items():
                         for key,code in languages.items() if code in app['privacyLanguages']}
         assert set(policies[slug])==set(app['privacyLanguages'])
         assert policies[slug]['en']==app['privacy']
-text_link_urls={(code,slug):app['textLink']['url'] for code,loc in translations.items()
-                for slug,app in loc['apps'].items() if 'textLink' in app}
+text_link_urls={(code,slug,link['id']):link['url'] for code,loc in translations.items()
+                for slug,app in loc['apps'].items() for link in app.get('textLinks', [])}
 assert text_link_urls=={
-    ('en','skreela'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
-    ('ja','ble-finder'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
-    ('ja','skreela'):'https://tamago.atombase.app/product/skreela--my2faml1',
+    ('en','skreela','accessible-android'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
+    ('ja','ble-finder','suzaku'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
+    ('ja','skreela','tamago'):'https://tamago.atombase.app/product/skreela--my2faml1',
+    ('ja','skreela','yurukeizai'):'https://yurukeizai.tetodo.jp/articles/pr-a2j4z4m334x5b1f/',
 }
 assert {slug:app['getIndieApps'] for slug,app in apps.items() if 'getIndieApps' in app}=={
     'ble-finder':'ble-finder-bluetooth-scanner',
@@ -450,10 +451,10 @@ for f,p in pages.items():
         assert {'noopener','noreferrer'}<=set(link['rel'].split()),f
         assert badge['src']=='https://www.ideavalu.com/badge/spectrum-meter.svg' and 'IDEAVALU' in badge['alt'],f
         assert badge['referrerpolicy']=='no-referrer' and badge['width']=='224' and badge['height']=='56',f
-    text_link=translations[code]['apps'].get(slug,{}).get('textLink') if not topic else None
+    configured_text_links=translations[code]['apps'].get(slug,{}).get('textLinks', []) if not topic else []
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
-    assert len(text_links)==bool(text_link)+bool(get_indie_apps),f
+    assert len(text_links)==len(configured_text_links)+bool(get_indie_apps),f
     assert p.links.count('/apps/assets/badges/text-link.css?v=4')==int(bool(text_links)),f
     if get_indie_apps:
         link=text_links[-1]
@@ -461,8 +462,7 @@ for f,p in pages.items():
         assert link['href']=='https://getindieapps.com/app/'+get_indie_apps and link['target']=='_blank',f
         assert set(link['rel'].split())=={'noopener','noreferrer'} and 'data-locale-only' not in link,f
         assert '<span>Listed on</span> <strong>Get Indie Apps</strong></a>' in f.read_text().split('</section>',1)[0],f
-    if text_link:
-        link=text_links[0]
+    for link,text_link in zip(text_links,configured_text_links):
         assert link['href']==text_link['url'] and link['id']==text_link['id'],f
         assert link['target']=='_blank' and 'data-locale-only' in link,f
         assert set(link['rel'].split())=={'noopener','noreferrer'},f
@@ -485,7 +485,7 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+([text_link['id']] if text_link else [])+['get-indie-apps']*bool(get_indie_apps)
+    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+[link['id'] for link in configured_text_links]+['get-indie-apps']*bool(get_indie_apps)
     assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(bool(ids) or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f

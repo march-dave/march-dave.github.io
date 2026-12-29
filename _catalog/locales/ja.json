@@ -92,12 +92,14 @@
     "ble-finder": {
       "summary": "電波の強さを頼りに近くのBluetooth機器を探せます。",
       "how": "一覧から自分の機器を選び、数歩進んで止まります。ゲージと直近の履歴を比べてみましょう。",
-      "textLink": {
-        "id": "suzaku",
-        "label": "紹介記事",
-        "name": "京都朱雀スタジオ",
-        "url": "https://suzaku.or.jp/suzaku-studio/archives/79280"
-      }
+      "textLinks": [
+        {
+          "id": "suzaku",
+          "label": "紹介記事",
+          "name": "京都朱雀スタジオ",
+          "url": "https://suzaku.or.jp/suzaku-studio/archives/79280"
+        }
+      ]
     },
     "ar-measure-toolbox": {
       "summary": "カメラで距離や経路の長さを概算します。",
@@ -186,12 +188,20 @@
     "skreela": {
       "summary": "スクリーンショットの撮影・編集や画面録画ができます。",
       "how": "フローティングボタンを移動し、撮影か録画を選びます。Androidの確認画面で許可してください。",
-      "textLink": {
-        "id": "tamago",
-        "label": "掲載中",
-        "name": "Tamago",
-        "url": "https://tamago.atombase.app/product/skreela--my2faml1"
-      }
+      "textLinks": [
+        {
+          "id": "tamago",
+          "label": "掲載中",
+          "name": "Tamago",
+          "url": "https://tamago.atombase.app/product/skreela--my2faml1"
+        },
+        {
+          "id": "yurukeizai",
+          "label": "紹介記事",
+          "name": "素人のゆる経済部",
+          "url": "https://yurukeizai.tetodo.jp/articles/pr-a2j4z4m334x5b1f/"
+        }
+      ]
     },
     "sweep-pulse": {
       "summary": "選んだフォルダのファイルや電池の状態を確認します。",

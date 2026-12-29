@@ -209,8 +209,8 @@ def write(lang, app=None, topic=None):
 <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#da552f"/><path fill="white" fill-rule="evenodd" d="M10 8h8a6 6 0 0 1 0 12h-4v5h-4zm4 4v4h4a2 2 0 0 0 0-4z"/></svg>
 <span>Launched on<strong>Product Hunt</strong></span></a>"""
     # Sites that cover an app in one language and offer no badge get a text link.
-    text_link = locale['apps'][slug].get('textLink') if app and not topic else None
-    if text_link:
+    text_links = locale['apps'][slug].get('textLinks', []) if app and not topic else []
+    for text_link in text_links:
         listings += f"""<a class="text-link" id="{e(text_link['id'])}" data-locale-only href="{e(text_link['url'])}" target="_blank" rel="noopener noreferrer">
 <span>{e(text_link['label'])}</span> <strong>{e(text_link['name'])}</strong></a>"""
     get_indie_apps = app and 'getIndieApps' in app and not topic
@@ -456,7 +456,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
-    if text_link or get_indie_apps:
+    if text_links or get_indie_apps:
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v=4">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
