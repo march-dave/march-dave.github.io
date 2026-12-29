@@ -173,16 +173,15 @@ for f,p in pages.items():
         scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
         assert scripts[0]==tracker['src'],f
     coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link']
-    press=apps.get(slug,{}).get('press',[]) if not topic else []
+    press=[item for item in apps.get(slug,{}).get('press',[]) if item.get('locale',code)==code] if not topic else []
     assert len(coverage)==len(press),f
     assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
     if slug=='solwing-99' and not topic:
         assert press==[
             {'id':'gamenewsdaily','publisher':'GameNewsDaily','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'},
             {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
-            {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'},
-            {'id':'madonomori','publisher':'窓の杜','lang':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'}
-        ],f
+            {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'}
+        ]+[{'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'}]*(code=='ja'),f
     if slug=='spectrum-meter' and not topic:
         assert press==[{'id':'hortidaily','publisher':'HortiDaily','url':'https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/'}],f
     if press:
@@ -190,7 +189,8 @@ for f,p in pages.items():
         row=content.split('<div class="product-links">',1)[1].split('</div>',1)[0]
         for link,item in zip(coverage,press,strict=True):
             assert link['href']==item['url'] and p.links.count(item['url'])==1,f
-            assert link['id']==item['id'] and link['lang']==item.get('lang','en') and link['dir']=='ltr',f
+            assert link['id']==item['id'] and link['lang']==item.get('locale','en') and link['dir']=='ltr',f
+            assert ('data-locale-only' in link)==('locale' in item),f
             assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
             prefix='' if slug=='solwing-99' else '<span>Featured in</span> '
             assert f"{prefix}<strong>{item['publisher']}</strong></a>" in row,f
@@ -408,7 +408,8 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=9')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=8')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/press-ja.css?v=1')==int(show_pixelpicked and code=='ja'),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
     assert len(projpilot)==2*int(show_pixelpicked),f
     if projpilot:
@@ -438,7 +439,7 @@ for f,p in pages.items():
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
-        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=9'),f
+        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=8'),f
         group=row.split('</div>',1)[0]
         assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="gamenewsdaily"'),f
         for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):

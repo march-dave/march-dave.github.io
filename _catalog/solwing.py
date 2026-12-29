@@ -109,9 +109,10 @@ def render_links(code, press):
 <a id="frontrow" lang="en" dir="ltr" href="https://frontrow.games/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
 <img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>"""
     articles = '\n'.join(
-        f'<a class="press-link" id="{e(item["id"])}" lang="{e(item.get("lang", "en"))}" dir="ltr" href="{e(item["url"])}" '
+        f'<a class="press-link" id="{e(item["id"])}" lang="{item.get("locale", "en")}" dir="ltr" '
+        f'{"data-locale-only " if "locale" in item else ""}href="{e(item["url"])}" '
         f'target="_blank" rel="noopener noreferrer"><strong>{e(item["publisher"])}</strong></a>'
-        for item in press
+        for item in press if item.get('locale', code) == code
     )
     return f"""<div class="product-links">
 <span class="directory-links" role="group" aria-labelledby="directory-title">

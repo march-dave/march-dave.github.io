@@ -33,15 +33,14 @@
 .directory-links img{display:block;width:100%;height:auto;border-radius:0}
 .press-links{
   flex:1 1 0;max-width:540px;
-  grid-template-columns:repeat(4,auto)
+  grid-template-columns:minmax(0,45fr) minmax(0,23fr) minmax(0,32fr)
 }
 .product-links .press-link{
   display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
   min-height:clamp(44px,13cqw,52px);color:var(--wordmark);border-radius:5px;
   line-height:1;text-decoration:none;white-space:nowrap;scroll-margin-block-start:88px
 }
-.product-links .press-link strong{font:700 min(26px,3.7cqw)/1.15 Georgia,serif;letter-spacing:-.04em}
-.product-links .press-link:lang(ja) strong{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;letter-spacing:0}
+.product-links .press-link strong{font:700 min(26px,4.6cqw)/1.15 Georgia,serif;letter-spacing:-.04em}
 .product-links .press-link::after{
   content:"";width:min(12px,3.2cqw);aspect-ratio:1;
   background:var(--accent);
@@ -54,14 +53,15 @@
 .product-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .directory-links a:hover{box-shadow:0 0 0 2px var(--accent)}
 .product-links .press-link:hover{color:var(--accent)}
-@container (max-width:979px){
+@container (max-width:843px){
   .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
   .directory-links{column-gap:10px}
 }
 @container product-links (max-width:415px){
-  .press-links{grid-template-columns:repeat(2,auto);max-width:376px;row-gap:6px}
-  .press-links #onedigital::before{display:none}
-  .product-links .press-link strong{font-size:min(24px,6.8cqw)}
+  .press-links{grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:376px;row-gap:6px}
+  .press-links #gamenewsdaily{grid-column:1/-1}
+  .press-links #astig::before{display:none}
+  .product-links .press-link strong{font-size:min(24px,7.1cqw)}
   .directory-links{
     grid-template-columns:minmax(0,185fr) minmax(0,179fr);max-width:376px;row-gap:6px
   }
