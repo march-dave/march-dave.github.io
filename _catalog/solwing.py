@@ -70,7 +70,7 @@ def render(code, asset, icon):
 <div class="film-screen">
 <a class="film-poster" href="{url}" {external} aria-labelledby="film-play film-title">
 <span id="film-play" hidden>{watch}</span>
-<img src="{folder}pilot.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async">
+<img src="{folder}pilot.jpg" alt="{watch} · SOLWING 99" width="1280" height="720" loading="lazy" decoding="async">
 <span class="film-play">{icon("play")}</span></a>
 </div></section>"""
     return jump, panel

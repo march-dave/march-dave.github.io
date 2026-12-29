@@ -27,12 +27,14 @@ if (search) {
 const dialog=document.querySelector('dialog');
 if (dialog) {
   const images = [...document.querySelectorAll('.zoom')];
+  const preview = new Image();
   let current=0;
   function render(i) {
     current=(i+images.length)%images.length;
     const thumb=images[current].querySelector('img');
-    dialog.querySelector('img').src=thumb.src;
-    dialog.querySelector('img').alt=thumb.alt;
+    preview.alt=thumb.alt;
+    preview.src=thumb.src;
+    if (!preview.isConnected) dialog.querySelector('.close').after(preview);
     dialog.querySelector('output').textContent=(current+1)+' / '+images.length;
   }
   images.forEach((a,i)=>a.addEventListener('click',e=>{

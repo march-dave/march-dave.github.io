@@ -142,7 +142,7 @@ def write_privacy(lang, app):
 <main class="policy">
 <div class="toolbar"><a class="back" href="/apps/{PREFIX[lang]}{slug}/">{icon('back')} {name}</a>
 <nav>{options}</nav></div>
-<div class="app-label"><img class="appicon" src="/apps/assets/icons/{slug}.webp" width="42" height="42" alt="">{name}</div>
+<div class="app-label"><img class="appicon" src="/apps/assets/icons/{slug}.webp" width="42" height="42" alt="{name}" aria-hidden="true">{name}</div>
 <h1>{heading}</h1>
 <p class="publisher">diamond-dave · <bdi>{e(app['id'])}</bdi></p>
 {policy}</main></body></html>
@@ -167,7 +167,9 @@ def write(lang, app=None, topic=None):
     def app_title(a, short=False):
         return locale['apps'][a['slug']].get('title', a['name'] if short else a['title'])
     def appicon(a):
-        return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="">'
+        # Cards and headings already announce the app name. Image-only links use their own alt below.
+        label = e(app_title(a, short=True))
+        return f'<img class="appicon" src="{asset}icons/{a["slug"]}.webp" width="80" height="80" alt="{label}" aria-hidden="true">'
     def store(a,secondary=False):
         return f'<a class="btn {"sub" if secondary else "primary"}" href="{e(play(a,lang,topic))}">{tr("get")} {icon("out")}</a>'
     def review_badge(a):
@@ -245,7 +247,7 @@ def write(lang, app=None, topic=None):
             html+=f'<details id="{key}"><summary>{e(q)}</summary><p>{e(a)}</p></details>'
         return f'<section class="faq" id="faq"><h2>{tr("questions")}</h2>{html}</section>'
     dialog=f"""<dialog aria-label="{tr("shots")}"><div><button class="close" aria-label="{tr("close")}">{icon('close')}</button>
-<img alt=""><div><button class="prev" aria-label="{tr("prev")}">{icon('back')}</button><output aria-live="polite"></output><button class="next" aria-label="{tr("next")}">{icon('right')}</button></div></div></dialog>"""
+<div><button class="prev" aria-label="{tr("prev")}">{icon('back')}</button><output aria-live="polite"></output><button class="next" aria-label="{tr("next")}">{icon('right')}</button></div></div></dialog>"""
     def zoom(src,alt):
         return f'<a class="zoom" href="{src}" aria-label="{tr("zoom")} · {e(alt)}"><img src="{src}" loading="lazy" alt="{e(alt)}"><span>{icon("zoom")}</span></a>'
     def tutorial():
@@ -431,6 +433,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'
+    # Preserve the temporary ownership marker from the Japanese Skreela overview on rebuild.
+    verification = '<small>yk-bb1e433d</small>' if code == 'ja' and route == 'skreela' else ''
     # Developer verification on the canonical English game page only.
     footer_extra = '<a href="https://imho.run/" rel="nofollow noreferrer">imho.run</a>' if is_solwing and code == 'en' else ''
     if is_solwing and code == 'en':
@@ -442,14 +446,14 @@ def write(lang, app=None, topic=None):
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug in ("magnetometer", "skreela") else "website"}">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=22" defer></script>{''.join(map(js,ld))}
+<link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=23" defer></script>{''.join(map(js,ld))}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
-<header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="">diamond-dave</a>
+<header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="diamond-dave" aria-hidden="true">diamond-dave</a>
 <nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#{guide_anchor}">{guide_title}</a><a href="{guide}#{help_anchor}">{tr("faq")}</a></nav>
 <div class="links">{switch(lang,lambda n: link(route,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
-<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong><a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a>{footer_extra}</div></footer></body></html>""",encoding='utf8')
+<main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong>{verification}<a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a>{footer_extra}</div></footer></body></html>""",encoding='utf8')
 
 def landing(lang, card):
     def tr(key): return locales[lang]['ui'][key]
@@ -464,7 +468,7 @@ def landing(lang, card):
     fields = ''.join(f'<label for="{k}">{tr(k)}{" *" if k!="company" else ""}<input id="{k}" name="{k}" type="{kind}" autocomplete="{auto}" {"required" if k!="company" else ""}></label>'
                      for k,kind,auto in [('firstName','text','given-name'),('lastName','text','family-name'),('email','email','email'),('company','text','organization')])
     featured = ''.join(card(a) for a in APPS[:4])
-    art = ''.join(f'<a href="{catalog}{slug}/" aria-label="{e(by_slug[slug]["name"])}"><img src="/apps/assets/icons/{slug}.webp" width="110" height="110" alt=""></a>'
+    art = ''.join(f'<a href="{catalog}{slug}/"><img src="/apps/assets/icons/{slug}.webp" width="110" height="110" alt="{e(by_slug[slug]["name"])}"></a>'
                   for slug in ('chef-scan','flight-beacon','course-compass','tunowave-radio','ble-finder','ar-measure-toolbox','sumfall-10','echonote','vibe-edgeaura'))
     schema = {'@context':'https://schema.org','@type':'Organization','name':'TechConsult Pro','url':DOMAIN+'/'}
     output = SITE / prefix / 'index.html'
@@ -477,11 +481,11 @@ def landing(lang, card):
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/apps/assets/style.css?v=22"><link rel="stylesheet" href="/css/home.css?v=22">
-{referral_script("home")}<script src="/apps/assets/site.js?v=22" defer></script>{js(schema)}
+{referral_script("home")}<script src="/apps/assets/site.js?v=23" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
-<header><div class="wrap"><a class="brand" href="/{prefix}"><img src="/apps/assets/mark.svg" width="32" height="32" alt="">TechConsult Pro</a>
+<header><div class="wrap"><a class="brand" href="/{prefix}"><img src="/apps/assets/mark.svg" width="32" height="32" alt="TechConsult Pro" aria-hidden="true">TechConsult Pro</a>
 <nav><a href="{catalog}#apps">{tr("apps")}</a><a href="/sumfall/">SumFall 10</a><a href="#services">{tr("services")}</a><a href="#about">{tr("about")}</a><a href="#contact">{tr("contact")}</a></nav>
 {switch(lang,lambda n: '/'+PREFIX[n])}</div></header>
 <main id="main" class="wrap">

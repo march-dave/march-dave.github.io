@@ -38,7 +38,9 @@ class Audit(HTMLParser):
             self.ids.add(d['id'])
         for field in ('src','href'):
             if field in d:self.links.append(d[field])
-        if name=='img':assert 'alt' in d
+        if name=='img':
+            assert (d.get('src') or '').strip(),('Image without a source',d)
+            assert (d.get('alt') or '').strip(),('Missing or empty image alt',d['src'])
         self.schema=d.get('type')=='application/ld+json'
     def handle_data(self,d):
         if self.schema:self.ld.append(json.loads(d))
@@ -481,6 +483,12 @@ for f,p in pages.items():
         assert alts[language]==domain+path and path in p.links,(f,path)
     if not catalog:
         assert tags.count('form')==1 and tags.count('article')==4
+        # The nine icon-only homepage links get their accessible names from the image.
+        icons=[d for k,d in p.tags if k=='img' and d['src'].startswith('/apps/assets/icons/') and d.get('class')!='appicon']
+        assert len(icons)==9,f
+        for image in icons:
+            app_name=apps[Path(image['src']).stem]['name']
+            assert image['alt']==app_name and 'aria-hidden' not in image,(f,image)
         assert any(d.get('action')=='https://formspree.io/f/mjkrrewo' for k,d in p.tags)
         continue
     assert len(play)==1
@@ -513,6 +521,14 @@ for f,p in pages.items():
                 assert '<title>'+escape(copy['pageTitle'])+'</title>' in f.read_text(),f
                 assert [d['content'] for k,d in p.tags if d.get('property')=='og:title']==[copy['pageTitle']],f
             assert len(p.ld[0]['screenshot'])==a['count']
+            if code=='en' and slug in ('chef-scan','sumfall-10'):
+                assert 'screenLabels' in copy,f
+            if 'screenLabels' in copy:
+                labels=copy['screenLabels']
+                assert len(set(labels))==a['count'] and all(s.strip() for s in labels),f
+                name=copy.get('title',a['name'])
+                assert [d['alt'] for k,d in p.tags if k=='img' and d['src'].startswith('/apps/assets/shots/')]==[
+                    f'{name} · {label}' for label in labels],f
             if 'title' in copy:
                 assert p.ld[0]['name']==copy['title'] and '<h1>'+escape(copy['title'])+'</h1>' in f.read_text(),f
             if slug in ('chef-scan','solwing-99'):

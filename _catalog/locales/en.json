@@ -115,6 +115,11 @@
     },
     "chef-scan": {
       "summary": "Turn a food photo into an editable recipe.",
+      "screenLabels": [
+        "A food photo turned into a grilled beef salad recipe for two",
+        "Saved recipe with options to correct the dish or choose another photo",
+        "Checklist of ten ingredients and step-by-step salad instructions"
+      ],
       "how": "Take a picture or pick one from your gallery. Review the suggested ingredients and quantities before saving. A photo alone cannot reveal every ingredient in a dish."
     },
     "mosquito-detect-compass": {
@@ -234,6 +239,11 @@
     },
     "sumfall-10": {
       "summary": "Clear number blocks by making a total of ten.",
+      "screenLabels": [
+        "Start menu with Endless and Daily modes and best scores",
+        "A falling 3 and its landing spot with two blocks left to play",
+        "A highlighted 5 + 5 combination on the bottom row"
+      ],
       "how": "Look for a pair such as 6 and 4. Before you clear it, check whether you will need either number to make a different combination on the board."
     },
     "memory-card-game": {
