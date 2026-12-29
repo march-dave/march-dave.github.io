@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Perkirakan jarak dengan kamera.",
+      "tagline": "Ukur jarak dengan kamera ponsel",
       "how": "Tandai titik dengan ARCore. Dalam mode Lite, kalibrasikan pada bidang yang sama. Periksa ukuran penting dengan penggaris."
     },
     "flight-beacon": {
       "summary": "Lihat pesawat di atas Anda.",
+      "tagline": "Lacak pesawat di peta secara real-time",
       "how": "Ketuk pesawat di peta untuk melihat data yang tersedia."
     },
     "tunowave-radio": {
       "summary": "Dengarkan radio langsung dari seluruh dunia.",
+      "tagline": "Dengarkan radio online dari seluruh dunia",
       "how": "Cari menurut negara atau genre dan atur pewaktu tidur. Perlu internet."
     },
     "clap-finder": {
       "summary": "Cari ponsel dengan tepuk tangan atau siulan.",
+      "tagline": "Cari ponsel dengan tepuk tangan atau siulan",
       "how": "Aktifkan deteksi terlebih dahulu dan atur sensitivitas mikrofon."
     },
     "opendocs": {
       "summary": "Baca PDF, lembar kerja, dan dokumen Office.",
+      "tagline": "Pembaca PDF, Word, dan Excel untuk Android",
       "how": "Buka berkas lalu temukan lagi di riwayat."
     },
     "chef-scan": {
       "summary": "Ubah foto makanan menjadi resep.",
+      "tagline": "Ubah foto makanan menjadi resep dengan AI",
       "how": "Periksa takaran dan bahan yang tidak terlihat sebelum menyimpan."
     },
     "mosquito-detect-compass": {
       "summary": "Amati suara frekuensi tinggi pada kompas.",
+      "tagline": "Hiburan visual frekuensi suara",
       "how": "Putar ponsel dan bandingkan puncak. Hiburan ini tidak memastikan keberadaan nyamuk."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Perbesar tulisan kecil.",
+      "tagline": "Kaca pembesar untuk membaca tulisan kecil",
       "how": "Atur perbesaran dan bekukan gambar."
     },
     "toronto-transit-tracker": {
       "summary": "Rencanakan perjalanan TTC di Toronto.",
+      "tagline": "Perencana perjalanan dan info TTC",
       "how": "Pilih halte dan periksa pengumuman. Aplikasi independen dari TTC dan pemerintah kota."
     },
     "echonote": {
       "summary": "Rekam dan rangkum catatan suara.",
+      "tagline": "Ubah catatan suara menjadi teks dan ringkasan",
       "how": "Transkripsikan lalu pilih bahasa. Periksa nama dan angka."
     },
     "spectrum-meter": {
       "summary": "Bandingkan suhu warna cahaya.",
+      "tagline": "Pengukur cahaya untuk lux dan suhu warna",
       "how": "Bidik permukaan netral yang sama. Perkiraan bergantung pada kamera."
     },
     "course-compass": {
       "summary": "Periksa arah dengan kompas atau GPS.",
+      "tagline": "Kompas digital penunjuk arah dengan GPS",
       "how": "Tanpa sensor kompas, bergeraklah di luar ruangan untuk memperkirakan arah."
     },
     "lunacycle": {
       "summary": "Catat siklus haid di ponsel.",
+      "tagline": "Kalender haid dan catatan siklus menstruasi",
       "how": "Masukkan tanggal dan gejala. Prediksi berupa perkiraan dan catatan tetap di perangkat."
     },
     "atomic-habit-tracker": {
       "summary": "Pantau kebiasaan harian.",
+      "tagline": "Pantau kebiasaan harian lewat kalender",
       "how": "Tandai kegiatan selesai dan lihat rentetan hari di kalender."
     },
     "timebeacon": {
       "summary": "Hitung mundur menuju acara.",
+      "tagline": "Aplikasi hitung mundur ulang tahun dan acara",
       "how": "Pilih tanggal, warna, dan pengingat."
     },
     "wifipulse-launcher": {
       "summary": "Cek sinyal, kecepatan, dan latensi Wi-Fi.",
+      "tagline": "Tes kecepatan internet dan sinyal Wi-Fi",
       "how": "Bandingkan dua ruangan. Kecepatan Wi-Fi dan internet bisa berbeda."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Periksa berkas dan baterai.",
+      "tagline": "Hapus file sementara dan cek baterai",
       "how": "Pindai folder dan pilih hanya berkas yang ingin dihapus."
     },
     "prismmonitor": {
       "summary": "Pantau baterai, CPU, dan memori.",
+      "tagline": "Grafik real-time baterai dan memori ponsel",
       "how": "Bandingkan grafik sebelum dan sesudah membuka aplikasi."
     },
     "nimbus-securedns": {
       "summary": "Pilih penyedia DNS melalui HTTPS.",
+      "tagline": "Ganti DNS dan enkripsi kueri lewat HTTPS",
       "how": "Aktifkan enkripsi kueri DNS. IP publik tetap sama."
     },
     "currency-converter": {
       "summary": "Konversi jumlah uang antara 17 mata uang utama.",
+      "tagline": "Konversi 17 mata uang utama",
       "how": "Masukkan jumlah. Kurs transaksi bisa berbeda."
     },
     "auralynx": {
       "summary": "Bandingkan suara dan gerakan.",
+      "tagline": "Bandingkan nada suara dan gerak tangan",
       "how": "Baca kalimat dan bandingkan nada serta gerak tangan. Hasil tidak menentukan emosi atau kejujuran."
     },
     "sonic-mask-voice": {
       "summary": "Tambahkan efek suara pada rekaman atau teks.",
+      "tagline": "Pengubah suara dengan efek robot dan gema",
       "how": "Coba gema atau suara robot lalu simpan."
     },
     "vibe-deckfuse": {
       "summary": "Campur dua lagu dengan efek.",
+      "tagline": "Aplikasi mixer DJ untuk mencampur dua lagu",
       "how": "Muat satu lagu di tiap dek lalu geser crossfader."
     },
     "quickdock-home": {
       "summary": "Buat layar utama dengan ikon besar.",
+      "tagline": "Launcher layar utama dengan ikon besar",
       "how": "Pilih aplikasi dan atur ukuran teks."
     },
     "vibe-edgeaura": {
       "summary": "Terangi tepi wallpaper.",
+      "tagline": "Wallpaper hidup dengan cahaya di tepi layar",
       "how": "Pilih gambar dan sesuaikan cahaya."
     },
     "vibe-screen": {
       "summary": "Pratinjau wallpaper.",
+      "tagline": "Wallpaper untuk layar utama dan layar kunci",
       "how": "Periksa tampilan layar utama atau layar kunci."
     },
     "vibe-volt": {
       "summary": "Sesuaikan layar pengisian daya.",
+      "tagline": "Tema layar pengisian daya dan riwayat pengisian",
       "how": "Pilih tema dan bandingkan sesi terakhir."
     },
     "ray-craft": {
       "summary": "Gunakan senter atau tampilkan warna dan teks.",
+      "tagline": "Senter, lampu layar, dan teks besar",
       "how": "Masukkan pesan singkat atau pilih satu warna."
     },
     "dinner-spinner": {
       "summary": "Putar roda untuk memilih makan malam.",
+      "tagline": "Roda putar penentu menu makan malam",
       "how": "Mulai dengan menu yang sudah ada di roda, atau tambahkan menu Anda sendiri dan hapus yang tidak diinginkan. Lalu putar roda dan bagikan hasilnya."
     },
     "solwing-99": {
       "title": "Solwing 99: Penjaga Surya",
       "summary": "Lindungi Bulan dan hadapi 10 bos dalam game tembak-menembak luar angkasa tanpa internet.",
+      "tagline": "Game tembak luar angkasa offline",
       "how": "Tekan dan tahan layar untuk menembakkan laser. Geser jari untuk menghindari tembakan. Dalam mode Arkade, jatuhkan 99 pesawat di setiap misi agar kapal komando musuh muncul."
     },
     "partynaut": {
       "summary": "Bermain bersama di satu ponsel.",
+      "tagline": "Game pesta bersama teman di satu ponsel",
       "how": "Tambahkan pemain dan bergantian menyelesaikan tantangan."
     },
     "sumfall-10": {
       "summary": "Hapus blok yang berjumlah sepuluh.",
+      "tagline": "Game puzzle blok angka berjumlah sepuluh",
       "how": "Cari pasangan seperti 6 dan 4."
     },
     "memory-card-game": {
       "summary": "Temukan pasangan kartu.",
+      "tagline": "Cocokkan pasangan kartu tanpa batas waktu",
       "how": "Balik dua kartu dan ingat posisinya."
     },
     "coin-flip": {
       "summary": "Tentukan pilihan dengan koin.",
+      "tagline": "Lempar koin untuk menentukan pilihan",
       "how": "Tetapkan pilihan tiap sisi lalu ketuk koin."
     },
     "fart-app": {
       "summary": "Putar suara lucu.",
+      "tagline": "Suara kentut lucu dengan sekali ketuk",
       "how": "Atur volume media lalu ketuk tombol."
     }
   },

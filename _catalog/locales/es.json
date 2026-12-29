@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Estima distancias y mide recorridos con la cámara.",
+      "tagline": "Mide distancias con la cámara del móvil",
       "how": "Con ARCore, enfoca una superficie y marca puntos. En modo Lite, calibra con una longitud conocida en el mismo plano. Verifica las medidas importantes con una regla."
     },
     "flight-beacon": {
       "summary": "Mira qué aviones sobrevuelan tu zona en un mapa en vivo.",
+      "tagline": "Mapa en vivo de aviones sobre tu zona",
       "how": "Selecciona un avión para ver los datos del vuelo. La cobertura depende de los datos disponibles."
     },
     "tunowave-radio": {
       "summary": "Escucha emisoras de todo el mundo en directo.",
+      "tagline": "Radios de todo el mundo en directo",
       "how": "Busca por nombre, país o género. Guarda una favorita y usa el temporizador al dormir. Necesitas internet."
     },
     "clap-finder": {
       "summary": "Localiza tu móvil con una palmada o un silbido.",
+      "tagline": "Encuentra tu móvil con palmadas o silbidos",
       "how": "Activa la detección de antemano. Ajusta la sensibilidad del micrófono y elige sonido, luz o vibración."
     },
     "opendocs": {
       "summary": "Lee archivos PDF, hojas de cálculo y documentos de Office.",
+      "tagline": "Lector de PDF, Word y Excel para Android",
       "how": "Abre un archivo o elige una carpeta. Vuelve a tus documentos recientes sin iniciar sesión."
     },
     "chef-scan": {
       "summary": "Convierte una foto de comida en una receta editable.",
+      "tagline": "Recetas con IA a partir de una foto",
       "how": "Haz una foto o elige una de la galería. Revisa cantidades e ingredientes antes de guardar, ya que algunos no se ven."
     },
     "mosquito-detect-compass": {
       "summary": "Explora sonidos de alta frecuencia en una brújula.",
+      "tagline": "Brújula lúdica de sonidos agudos",
       "how": "Gira el móvil y compara los picos. La respuesta del micrófono varía. Es un entretenimiento y no confirma la presencia de mosquitos."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Amplía la letra pequeña y congela la imagen.",
+      "tagline": "Lupa para leer la letra pequeña",
       "how": "Apunta a una etiqueta, ajusta el zoom y congela la imagen para leerla en una posición cómoda."
     },
     "toronto-transit-tracker": {
       "summary": "Planifica viajes y consulta el servicio de la TTC en Toronto.",
+      "tagline": "Rutas y avisos de la TTC",
       "how": "Busca una parada en el mapa y revisa los avisos antes de salir. Es una app independiente de la TTC y del Ayuntamiento de Toronto."
     },
     "echonote": {
       "summary": "Graba notas de voz y conviértelas en resúmenes.",
+      "tagline": "Notas de voz con transcripción y resumen",
       "how": "Transcribe el audio y elige el idioma del resumen. Comprueba los nombres y las cifras antes de compartirlo."
     },
     "spectrum-meter": {
       "summary": "Compara la temperatura de color de varias luces.",
+      "tagline": "Luxómetro y medidor de temperatura de color",
       "how": "Apunta a la misma superficie neutra bajo dos luces y compara las estimaciones y las coordenadas CIE. El resultado depende de la cámara."
     },
     "course-compass": {
       "summary": "Consulta tu orientación o sigue tu rumbo por GPS.",
+      "tagline": "Brújula con rumbo por GPS",
       "how": "Con brújula puedes orientarte en reposo. Si no tienes sensor, muévete al aire libre para estimar el rumbo por GPS."
     },
     "lunacycle": {
       "summary": "Lleva un calendario menstrual en tu móvil.",
+      "tagline": "Calendario menstrual y registro del ciclo",
       "how": "Registra fechas y síntomas. Las predicciones son estimaciones basadas en tus datos. El registro se guarda en el dispositivo."
     },
     "atomic-habit-tracker": {
       "summary": "Registra un hábito diario y sigue tu racha.",
+      "tagline": "Registro de hábitos diarios y rachas",
       "how": "Marca un hábito como completado y compara tu racha actual con la mejor en el calendario mensual."
     },
     "timebeacon": {
       "summary": "Cuenta los días para viajes y cumpleaños.",
+      "tagline": "Cuenta atrás para viajes y cumpleaños",
       "how": "Elige la fecha, la hora y un color o emoji. Programa un aviso si quieres recibir un recordatorio."
     },
     "wifipulse-launcher": {
       "summary": "Comprueba señal, velocidad y latencia de la red wifi.",
+      "tagline": "Señal wifi y test de velocidad",
       "how": "Compara los dBm y la velocidad en dos habitaciones. La velocidad del enlace puede diferir de la de descarga."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Revisa una carpeta y consulta el estado de la batería.",
+      "tagline": "Busca archivos temporales y revisa la batería",
       "how": "Analiza una carpeta y revisa archivos temporales, registros e instaladores. Selecciona solo lo que quieras borrar."
     },
     "prismmonitor": {
       "summary": "Observa gráficos de batería, CPU y memoria en vivo.",
+      "tagline": "Gráficos en vivo de batería y memoria",
       "how": "Compara la CPU, la temperatura de la batería y la memoria antes y después de abrir una app exigente."
     },
     "nimbus-securedns": {
       "summary": "Elige un proveedor y usa DNS sobre HTTPS.",
+      "tagline": "Consultas DNS cifradas con HTTPS",
       "how": "Activa el servicio para cifrar las consultas entre el móvil y el servidor DNS. Tu IP pública se mantiene."
     },
     "currency-converter": {
       "summary": "Convierte importes entre 17 divisas principales.",
+      "tagline": "Conversor de 17 divisas",
       "how": "Elige dos divisas e introduce una cantidad. El tipo orientativo puede diferir del aplicado al pagar, incluidas las comisiones."
     },
     "auralynx": {
       "summary": "Compara el tono de voz y el movimiento en sesiones breves.",
+      "tagline": "Compara tono de voz y movimiento de la mano",
       "how": "Lee una frase, responde y compara tu voz y los movimientos de la mano. La app no determina emociones ni veracidad."
     },
     "sonic-mask-voice": {
       "summary": "Aplica efectos de voz a una grabación o un texto.",
+      "tagline": "Cambiador de voz con robot y eco",
       "how": "Graba o escribe una frase, prueba la voz robótica o el eco y guarda tu versión favorita."
     },
     "vibe-deckfuse": {
       "summary": "Mezcla dos pistas con crossfader, ecualizador y efectos.",
+      "tagline": "Mesa de mezclas para DJ con dos platos",
       "how": "Carga una pista en cada plato, practica la transición y añade un bucle o eco."
     },
     "quickdock-home": {
       "summary": "Organiza tu inicio con iconos grandes y legibles.",
+      "tagline": "Launcher con iconos grandes y legibles",
       "how": "Elige apps y ajusta el texto y los iconos. Puedes indicar una ciudad para el tiempo sin activar la ubicación."
     },
     "vibe-edgeaura": {
       "summary": "Ilumina los bordes del fondo de pantalla.",
+      "tagline": "Fondo animado con luces en los bordes",
       "how": "Elige un fondo y ajusta el brillo de los bordes. Prueba Holiday Lights en Magical Scenes."
     },
     "vibe-screen": {
       "summary": "Prueba fondos para las pantallas de inicio y bloqueo.",
+      "tagline": "Fondos para pantalla de inicio y de bloqueo",
       "how": "Revisa la vista previa a pantalla completa y aplica la imagen a una pantalla o a ambas."
     },
     "vibe-volt": {
       "summary": "Personaliza la pantalla de carga y consulta el historial.",
+      "tagline": "Pantalla de carga de batería, temas e historial",
       "how": "Elige un tema, conecta el cargador y compara el porcentaje de batería y las sesiones recientes."
     },
     "ray-craft": {
       "summary": "Usa la linterna o muestra colores, formas y texto.",
+      "tagline": "Linterna, luz de pantalla y letrero",
       "how": "Escribe un mensaje breve en modo texto o elige un color uniforme para iluminar con la pantalla."
     },
     "dinner-spinner": {
       "summary": "Gira la ruleta para decidir qué cenar.",
+      "tagline": "Ruleta para decidir qué cenar",
       "how": "Empieza con los platos que ya están en la ruleta, o añade los tuyos y elimina los que no quieras. Después, gírala y comparte el resultado."
     },
     "solwing-99": {
       "title": "Solwing 99: Guardianes Solares",
       "summary": "Defiende la Luna y enfréntate a 10 jefes en este juego de disparos espacial sin conexión.",
+      "tagline": "Juego de naves sin conexión",
       "how": "Mantén el dedo en la pantalla para disparar el láser y deslízalo para esquivar los disparos. En el modo Arcade, derriba 99 naves en cada misión para que aparezca la nave insignia."
     },
     "partynaut": {
       "summary": "Comparte un móvil para jugar en grupo.",
+      "tagline": "Juegos para fiestas con un solo móvil",
       "how": "Añade jugadores, elige un reto como dibujar un círculo y pasa el móvil para comparar resultados."
     },
     "sumfall-10": {
       "summary": "Elimina bloques de números que sumen diez.",
+      "tagline": "Puzle de números que suman diez",
       "how": "Busca una pareja como 6 y 4. Antes de quitarla, comprueba si hay otra combinación útil."
     },
     "memory-card-game": {
       "summary": "Encuentra cartas iguales a tu ritmo.",
+      "tagline": "Juego de memoria sin límite de tiempo",
       "how": "Gira dos cartas y recuerda sus posiciones si son distintas. Tómate tu tiempo para formar parejas."
     },
     "coin-flip": {
       "summary": "Decide entre dos opciones lanzando una moneda.",
+      "tagline": "Cara o cruz para decidir",
       "how": "Asigna una opción a cada cara y toca la moneda para decidir quién empieza o qué película ver."
     },
     "fart-app": {
       "summary": "Reproduce un sonido divertido con un toque.",
+      "tagline": "Sonido de pedo con un solo toque",
       "how": "Ajusta el volumen multimedia y pulsa el botón. Vuelve a tocarlo para repetir."
     }
   },

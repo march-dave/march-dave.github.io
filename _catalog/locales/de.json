@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Strecken mit der Kamera schätzen.",
+      "tagline": "Entfernung mit der Handykamera messen",
       "how": "Markiere Punkte mit ARCore. Im Lite-Modus auf derselben Ebene kalibrieren. Wichtige Maße mit einem Lineal prüfen."
     },
     "flight-beacon": {
       "summary": "Flugzeuge über dir erkennen.",
+      "tagline": "Live-Karte der Flugzeuge über dir",
       "how": "Tippe für verfügbare Flugdaten auf ein Flugzeug."
     },
     "tunowave-radio": {
       "summary": "Weltweit Live-Radio hören.",
+      "tagline": "Internetradio weltweit mit Sleep-Timer",
       "how": "Suche nach Land oder Genre und stelle den Einschlaftimer. Internet erforderlich."
     },
     "clap-finder": {
       "summary": "Handy durch Klatschen oder Pfeifen finden.",
+      "tagline": "Handy durch Klatschen oder Pfeifen finden",
       "how": "Aktiviere vorher die Erkennung und passe die Mikrofonempfindlichkeit an."
     },
     "opendocs": {
       "summary": "PDFs, Tabellen und Office-Dateien lesen.",
+      "tagline": "PDF, Word und Excel auf dem Handy lesen",
       "how": "Öffne eine Datei und finde sie später im Verlauf."
     },
     "chef-scan": {
       "summary": "Aus einem Foto ein Rezept erstellen.",
+      "tagline": "KI-Rezepte aus Essensfotos",
       "how": "Prüfe Mengen und nicht sichtbare Zutaten vor dem Speichern."
     },
     "mosquito-detect-compass": {
       "summary": "Hohe Töne auf einem Kompass erkunden.",
+      "tagline": "Spaß-Kompass für hohe Töne",
       "how": "Drehe das Handy und vergleiche Spitzen. Das Spiel kann keine Mücken nachweisen."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Kleingedrucktes vergrößern.",
+      "tagline": "Handy-Lupe für Kleingedrucktes",
       "how": "Stelle den Zoom ein und friere das Bild ein."
     },
     "toronto-transit-tracker": {
       "summary": "TTC-Fahrten in Toronto planen.",
+      "tagline": "TTC-Routenplaner mit Störungsinfos",
       "how": "Wähle eine Haltestelle und prüfe Meldungen. Unabhängig von TTC und Stadtverwaltung."
     },
     "echonote": {
       "summary": "Sprachnotizen aufnehmen und zusammenfassen.",
+      "tagline": "Sprachnotizen als Text mit Zusammenfassung",
       "how": "Wähle die Sprache nach der Transkription. Prüfe Namen und Zahlen."
     },
     "spectrum-meter": {
       "summary": "Farbtemperaturen vergleichen.",
+      "tagline": "Luxmeter für Helligkeit und Farbtemperatur",
       "how": "Richte die Kamera auf dieselbe neutrale Fläche. Werte sind Schätzungen."
     },
     "course-compass": {
       "summary": "Richtung per Kompass oder GPS prüfen.",
+      "tagline": "Kompass-App mit GPS-Richtung",
       "how": "Ohne Kompasssensor bewege dich draußen für die GPS-Schätzung."
     },
     "lunacycle": {
       "summary": "Zyklus auf dem Handy verfolgen.",
+      "tagline": "Periodenkalender und Zyklustracker",
       "how": "Trage Daten und Symptome ein. Prognosen sind Schätzungen, das Protokoll bleibt lokal."
     },
     "atomic-habit-tracker": {
       "summary": "Tägliche Gewohnheiten verfolgen.",
+      "tagline": "Gewohnheiten täglich abhaken",
       "how": "Hake Aufgaben ab und vergleiche Serien im Kalender."
     },
     "timebeacon": {
       "summary": "Tage bis zum Ereignis zählen.",
+      "tagline": "Countdown für Urlaub und Geburtstage",
       "how": "Lege Datum, Farbe und Erinnerung fest."
     },
     "wifipulse-launcher": {
       "summary": "WLAN-Signal, Tempo und Latenz prüfen.",
+      "tagline": "WLAN-Signalstärke und Speedtest",
       "how": "Vergleiche zwei Räume. WLAN- und Internetgeschwindigkeit können abweichen."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Dateien und Akkustand prüfen.",
+      "tagline": "Temporäre Dateien finden und Akku prüfen",
       "how": "Durchsuche einen Ordner und markiere nur gewünschte Dateien zum Löschen."
     },
     "prismmonitor": {
       "summary": "Akku, CPU und Speicher beobachten.",
+      "tagline": "Akku und Arbeitsspeicher als Live-Diagramm",
       "how": "Vergleiche die Diagramme vor und nach einem App-Start."
     },
     "nimbus-securedns": {
       "summary": "DNS über HTTPS nutzen.",
+      "tagline": "DNS-Anfragen per HTTPS verschlüsseln",
       "how": "Wähle einen Anbieter und verschlüssele DNS-Anfragen. Die öffentliche IP bleibt gleich."
     },
     "currency-converter": {
       "summary": "Beträge zwischen 17 wichtigen Währungen umrechnen.",
+      "tagline": "17 Währungen umrechnen",
       "how": "Gib einen Betrag ein. Der tatsächliche Kurs kann abweichen."
     },
     "auralynx": {
       "summary": "Stimme und Bewegungen vergleichen.",
+      "tagline": "Stimmhöhe und Handbewegung vergleichen",
       "how": "Lies einen Satz und vergleiche Tonhöhe und Gesten. Keine Erkennung von Gefühlen oder Lügen."
     },
     "sonic-mask-voice": {
       "summary": "Sprachaufnahmen und Text verfremden.",
+      "tagline": "Stimmverzerrer mit Roboter und Echo",
       "how": "Teste Echo oder Roboterstimme und speichere das Ergebnis."
     },
     "vibe-deckfuse": {
       "summary": "Zwei Titel mit Effekten mischen.",
+      "tagline": "DJ-Mixer mit zwei Decks",
       "how": "Lade je einen Titel und bewege den Crossfader."
     },
     "quickdock-home": {
       "summary": "Startbildschirm mit großen Kacheln gestalten.",
+      "tagline": "Launcher mit großen, gut lesbaren Kacheln",
       "how": "Wähle Apps und passe die Schriftgröße an."
     },
     "vibe-edgeaura": {
       "summary": "Leuchtränder für dein Hintergrundbild.",
+      "tagline": "Live-Hintergrund mit leuchtendem Rand",
       "how": "Wähle ein Bild und passe den Schein an."
     },
     "vibe-screen": {
       "summary": "Hintergrundbilder ausprobieren.",
+      "tagline": "Handy-Hintergrundbilder mit Vorschau",
       "how": "Prüfe die Vorschau für Start- und Sperrbildschirm."
     },
     "vibe-volt": {
       "summary": "Ladeanzeige anpassen.",
+      "tagline": "Ladebildschirm gestalten, Ladeverlauf ansehen",
       "how": "Wähle ein Design und vergleiche Ladevorgänge."
     },
     "ray-craft": {
       "summary": "Taschenlampe, Farben und Texte anzeigen.",
+      "tagline": "Taschenlampe, Bildschirmlicht und Text",
       "how": "Gib eine kurze Nachricht ein oder wähle eine Farbe."
     },
     "dinner-spinner": {
       "summary": "Am Rad drehen und Abendessen wählen.",
+      "tagline": "Glücksrad fürs Abendessen",
       "how": "Starte mit den Gerichten auf dem Rad oder füge eigene hinzu und lösche, was du nicht möchtest. Drehe dann das Rad und teile das Ergebnis."
     },
     "solwing-99": {
       "title": "Solwing 99: Sonnenwächter",
       "summary": "Verteidige den Mond und stelle dich offline zehn Bossen im Weltall.",
+      "tagline": "Weltraum-Shooter ohne Internet",
       "how": "Halte den Finger auf dem Bildschirm, um mit dem Laser zu feuern. Bewege ihn, um Schüssen auszuweichen. Im Arcade-Modus erscheint das Flaggschiff, sobald du in einer Mission 99 Gegner abgeschossen hast."
     },
     "partynaut": {
       "summary": "Gruppenspiele auf einem Handy.",
+      "tagline": "Partyspiele mit nur einem Handy",
       "how": "Füge Spieler hinzu und gib das Handy nach jeder Aufgabe weiter."
     },
     "sumfall-10": {
       "summary": "Zahlenblöcke mit Summe zehn entfernen.",
+      "tagline": "Zahlenpuzzle mit der Summe zehn",
       "how": "Suche ein Paar wie 6 und 4."
     },
     "memory-card-game": {
       "summary": "Passende Karten finden.",
+      "tagline": "Kartenpaare finden ohne Zeitdruck",
       "how": "Decke zwei Karten auf und merke dir ihre Position."
     },
     "coin-flip": {
       "summary": "Per Münzwurf entscheiden.",
+      "tagline": "Kopf oder Zahl per Münzwurf",
       "how": "Ordne jeder Seite eine Option zu und tippe auf die Münze."
     },
     "fart-app": {
       "summary": "Lustige Geräusche abspielen.",
+      "tagline": "Furzgeräusche auf Knopfdruck",
       "how": "Stelle die Lautstärke ein und tippe auf die Taste."
     }
   },

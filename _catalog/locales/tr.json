@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Kamerayla mesafe tahmin et.",
+      "tagline": "Telefon kamerasıyla mesafe ölçme",
       "how": "ARCore ile noktaları işaretle. Lite modunda aynı düzlemde kalibre et. Önemli ölçüleri cetvelle doğrula."
     },
     "flight-beacon": {
       "summary": "Üzerinden geçen uçakları gör.",
+      "tagline": "Üzerinden geçen uçakların canlı haritası",
       "how": "Mevcut uçuş bilgileri için haritada bir uçağa dokun."
     },
     "tunowave-radio": {
       "summary": "Dünyadan canlı radyolar dinle.",
+      "tagline": "Uyku zamanlayıcılı dünya radyoları",
       "how": "Ülke veya türe göre ara ve uyku zamanlayıcısını ayarla. İnternet gerekir."
     },
     "clap-finder": {
       "summary": "Alkış veya ıslıkla telefonu bul.",
+      "tagline": "Alkış veya ıslıkla telefon bulma",
       "how": "Algılamayı önceden aç ve mikrofon hassasiyetini ayarla."
     },
     "opendocs": {
       "summary": "PDF, tablo ve Office belgelerini oku.",
+      "tagline": "Android için PDF, Word ve Excel okuyucu",
       "how": "Dosya aç ve son kullanılanlardan tekrar eriş."
     },
     "chef-scan": {
       "summary": "Yemek fotoğrafını tarife dönüştür.",
+      "tagline": "Yapay zekâyla yemek fotoğrafından tarif",
       "how": "Kaydetmeden önce miktarları ve görünmeyen malzemeleri kontrol et."
     },
     "mosquito-detect-compass": {
       "summary": "Tiz sesleri pusulada incele.",
+      "tagline": "Eğlence amaçlı tiz ses pusulası",
       "how": "Telefonu çevir ve zirveleri karşılaştır. Eğlence amaçlıdır, sivrisinek varlığını doğrulamaz."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Küçük yazıları büyüt.",
+      "tagline": "Küçük yazılar için büyüteç",
       "how": "Yakınlaştır ve görüntüyü dondur."
     },
     "toronto-transit-tracker": {
       "summary": "Toronto’da TTC yolculuğu planla.",
+      "tagline": "TTC rota planı ve sefer bilgisi",
       "how": "Durak seç ve duyurulara bak. Uygulama TTC ve belediyeden bağımsızdır."
     },
     "echonote": {
       "summary": "Sesli notları kaydet ve özetle.",
+      "tagline": "Sesli notları yazıya dök ve özetle",
       "how": "Metne dönüştür ve dil seç. İsimleri ve sayıları kontrol et."
     },
     "spectrum-meter": {
       "summary": "Işıkların renk sıcaklığını karşılaştır.",
+      "tagline": "Lüksmetre ve renk sıcaklığı ölçer",
       "how": "Aynı nötr yüzeye odaklan. Tahmin kameraya bağlıdır."
     },
     "course-compass": {
       "summary": "Pusula veya GPS ile yönünü bul.",
+      "tagline": "GPS yön bilgisi veren pusula",
       "how": "Pusula yoksa yön tahmini için açık havada hareket et."
     },
     "lunacycle": {
       "summary": "Adet döngünü telefonda takip et.",
+      "tagline": "Adet takvimi ve döngü takibi",
       "how": "Tarih ve belirtileri kaydet. Öngörüler tahminidir, kayıtlar telefonda kalır."
     },
     "atomic-habit-tracker": {
       "summary": "Günlük alışkanlıklarını izle.",
+      "tagline": "Günlük alışkanlık ve seri takibi",
       "how": "Tamamlananları işaretle ve takvimde serileri karşılaştır."
     },
     "timebeacon": {
       "summary": "Etkinliğe kalan günleri say.",
+      "tagline": "Tatil ve doğum günü için geri sayım",
       "how": "Tarih, renk ve hatırlatıcı seç."
     },
     "wifipulse-launcher": {
       "summary": "Wi-Fi sinyali, hız ve gecikmeyi ölç.",
+      "tagline": "Wi-Fi sinyal gücü ve hız testi",
       "how": "İki odayı karşılaştır. İnternet ve Wi-Fi hızları farklı olabilir."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Dosyaları ve pili incele.",
+      "tagline": "Geçici dosyaları bul, pil durumuna bak",
       "how": "Klasörü tara ve yalnızca silmek istediğin dosyaları seç."
     },
     "prismmonitor": {
       "summary": "Pil, işlemci ve belleği izle.",
+      "tagline": "Canlı pil ve bellek grafikleri",
       "how": "Uygulama açmadan önce ve sonra grafikleri karşılaştır."
     },
     "nimbus-securedns": {
       "summary": "HTTPS üzerinden DNS kullan.",
+      "tagline": "DNS sorgularını HTTPS ile şifrele",
       "how": "DNS sorgularını şifrele. Genel IP adresin değişmez."
     },
     "currency-converter": {
       "summary": "Tutarları 17 önemli para birimi arasında dönüştür.",
+      "tagline": "17 para birimli kur çevirici",
       "how": "Tutarı gir. Gerçek kur farklı olabilir."
     },
     "auralynx": {
       "summary": "Sesi ve hareketi karşılaştır.",
+      "tagline": "Ses perdesi ve el hareketini karşılaştır",
       "how": "Bir cümle oku ve ses perdesiyle el hareketini incele. Duygu veya doğruluk tespiti yapmaz."
     },
     "sonic-mask-voice": {
       "summary": "Ses kaydına veya metne efekt ekle.",
+      "tagline": "Robot ve yankı efektli ses değiştirici",
       "how": "Yankı veya robot sesini dene ve sonucu kaydet."
     },
     "vibe-deckfuse": {
       "summary": "İki parçayı efektlerle karıştır.",
+      "tagline": "İki kanallı DJ mikseri",
       "how": "Her kanala bir parça yükle ve geçiş sürgüsünü kaydır."
     },
     "quickdock-home": {
       "summary": "Büyük simgelerle ana ekran oluştur.",
+      "tagline": "Büyük simgeli ana ekran başlatıcısı",
       "how": "Uygulama seç ve yazı boyutunu ayarla."
     },
     "vibe-edgeaura": {
       "summary": "Duvar kâğıdının kenarlarını aydınlat.",
+      "tagline": "Kenarları ışıklı canlı duvar kâğıdı",
       "how": "Resim seç ve parıltıyı ayarla."
     },
     "vibe-screen": {
       "summary": "Duvar kâğıtlarını önizle.",
+      "tagline": "Ana ekran ve kilit ekranı duvar kâğıtları",
       "how": "Ana ekran veya kilit ekranına uygulamadan önce kontrol et."
     },
     "vibe-volt": {
       "summary": "Şarj ekranını kişiselleştir.",
+      "tagline": "Şarj ekranı temaları ve şarj geçmişi",
       "how": "Tema seç ve şarj oturumlarını karşılaştır."
     },
     "ray-craft": {
       "summary": "Feneri kullan veya renk ve metin göster.",
+      "tagline": "El feneri, ekran ışığı ve yazı",
       "how": "Kısa mesaj yaz ya da tek renk seç."
     },
     "dinner-spinner": {
       "summary": "Akşam yemeği için çarkı çevir.",
+      "tagline": "Akşam yemeğini seçmek için çark",
       "how": "Çarktaki yemeklerle başla ya da kendi yemeklerini ekleyip istemediklerini sil. Ardından çarkı çevir ve sonucu paylaş."
     },
     "solwing-99": {
       "title": "Solwing 99: Güneş Muhafızları",
       "summary": "Bu çevrimdışı uzay oyununda Ay’ı savun ve 10 farklı amiral gemisiyle savaş.",
+      "tagline": "İnternetsiz uzay savaş oyunu",
       "how": "Lazerle ateş etmek için ekrana basılı tut. Gelen atışlardan kaçmak için parmağını kaydır. Arcade modunda her görevde 99 düşman gemisini düşürdüğünde amiral gemisi ortaya çıkar."
     },
     "partynaut": {
       "summary": "Tek telefonda grup oyunları oyna.",
+      "tagline": "Tek telefonla oynanan parti oyunları",
       "how": "Oyuncuları ekle ve her turda telefonu devret."
     },
     "sumfall-10": {
       "summary": "Toplamı on eden blokları kaldır.",
+      "tagline": "Toplamı on yaptığın sayı bulmacası",
       "how": "6 ve 4 gibi çiftler ara."
     },
     "memory-card-game": {
       "summary": "Eşleşen kartları bul.",
+      "tagline": "Süre sınırı olmayan kart eşleştirme oyunu",
       "how": "İki kart aç ve yerlerini hatırla."
     },
     "coin-flip": {
       "summary": "Yazı tura ile karar ver.",
+      "tagline": "Yazı tura atarak karar ver",
       "how": "İki yüz için seçenek belirle ve paraya dokun."
     },
     "fart-app": {
       "summary": "Komik bir ses çal.",
+      "tagline": "Tek dokunuşla osuruk sesi",
       "how": "Medya sesini ayarla ve düğmeye dokun."
     }
   },

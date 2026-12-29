@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Távolságbecslés kamerával.",
+      "tagline": "Távolságmérés telefonkamerával",
       "how": "Jelölj pontokat az ARCore segítségével. Lite módban azonos síkon kalibrálj. A fontos méreteket ellenőrizd vonalzóval."
     },
     "flight-beacon": {
       "summary": "Nézd meg, milyen gépek repülnek feletted.",
+      "tagline": "Repülőgép-követő élő térképpel",
       "how": "Koppints a gépre az elérhető adatokért."
     },
     "tunowave-radio": {
       "summary": "Élő rádió a világ minden tájáról.",
+      "tagline": "Élő rádióadók a világ minden tájáról",
       "how": "Keress ország vagy műfaj szerint, állíts be időzítőt. Internet szükséges."
     },
     "clap-finder": {
       "summary": "Telefonkeresés tapssal vagy füttyszóval.",
+      "tagline": "Telefonkeresés tapssal vagy füttyel",
       "how": "Előre kapcsold be az érzékelést és állítsd be a mikrofont."
     },
     "opendocs": {
       "summary": "PDF-ek, táblázatok és Office-fájlok olvasása.",
+      "tagline": "PDF-, Word- és Excel-olvasó Androidra",
       "how": "Nyiss meg egy fájlt, majd keresd az előzményekben."
     },
     "chef-scan": {
       "summary": "Ételképből szerkeszthető recept.",
+      "tagline": "Recept készítése ételfotóból",
       "how": "Mentés előtt ellenőrizd a mennyiségeket és a nem látható összetevőket."
     },
     "mosquito-detect-compass": {
       "summary": "Magas hangok vizsgálata iránytűn.",
+      "tagline": "Játékos iránytű magas hangokhoz",
       "how": "Forgasd a telefont és figyeld a csúcsokat. A játék nem igazolja szúnyog jelenlétét."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Apró betűk nagyítása.",
+      "tagline": "Nagyító apró betűk olvasásához",
       "how": "Nagyíts és rögzítsd a képet."
     },
     "toronto-transit-tracker": {
       "summary": "Útvonaltervezés a torontói TTC hálózatán.",
+      "tagline": "TTC-útvonaltervező járatinfókkal",
       "how": "Ellenőrizd a megállót és a híreket. A TTC-től és a várostól független app."
     },
     "echonote": {
       "summary": "Hangjegyzetek rögzítése és összefoglalása.",
+      "tagline": "Hangjegyzetek átírása és összefoglalása",
       "how": "Átírás után válassz nyelvet. Ellenőrizd a neveket és számokat."
     },
     "spectrum-meter": {
       "summary": "Színhőmérsékletek összevetése.",
+      "tagline": "Luxmérő és színhőmérséklet-mérő",
       "how": "Ugyanazt a semleges felületet célozd meg. A becslés kamerafüggő."
     },
     "course-compass": {
       "summary": "Irány meghatározása iránytűvel vagy GPS-szel.",
+      "tagline": "Iránytű és haladási irány GPS-szel",
       "how": "Iránytű nélkül mozogj a szabadban a becsléshez."
     },
     "lunacycle": {
       "summary": "Ciklusnaptár a telefonon.",
+      "tagline": "Menstruációs naptár és cikluskövető",
       "how": "Jegyezd fel a dátumokat és tüneteket. Az előrejelzés becslés, a napló helyben marad."
     },
     "atomic-habit-tracker": {
       "summary": "Napi szokások követése.",
+      "tagline": "Szokáskövető napi sorozatokkal",
       "how": "Jelöld a teljesítést és nézd meg a sorozatokat a naptárban."
     },
     "timebeacon": {
       "summary": "Visszaszámlálás eseményekig.",
+      "tagline": "Visszaszámláló utazáshoz és születésnaphoz",
       "how": "Adj meg dátumot, színt és emlékeztetőt."
     },
     "wifipulse-launcher": {
       "summary": "Wi-Fi-jel, sebesség és késleltetés mérése.",
+      "tagline": "Wi-Fi-jelerősség és sebességteszt",
       "how": "Hasonlíts össze két szobát. Az internet és a Wi-Fi sebessége eltérhet."
     },
     "skreela": {
@@ -167,78 +183,97 @@
     },
     "sweep-pulse": {
       "summary": "Fájlok és akkumulátor ellenőrzése.",
+      "tagline": "Ideiglenes fájlok keresése, akkuállapot",
       "how": "Vizsgálj át egy mappát és csak a törlendő fájlokat jelöld ki."
     },
     "prismmonitor": {
       "summary": "Akkumulátor, processzor és memória figyelése.",
+      "tagline": "Élő grafikon az akkuról és a memóriáról",
       "how": "Hasonlítsd össze a grafikonokat egy app indítása előtt és után."
     },
     "nimbus-securedns": {
       "summary": "DNS használata HTTPS-en át.",
+      "tagline": "Titkosított DNS HTTPS-en keresztül",
       "how": "Titkosítsd a DNS-kéréseket. A nyilvános IP-címed nem változik."
     },
     "currency-converter": {
       "summary": "Összegek átváltása 17 főbb pénznem között.",
+      "tagline": "Valutaátváltó 17 pénznemhez",
       "how": "Írd be az összeget. A tényleges árfolyam eltérhet."
     },
     "auralynx": {
       "summary": "Hang és mozgás összevetése.",
+      "tagline": "Hangmagasság és kézmozgás összevetése",
       "how": "Olvass fel egy mondatot és figyeld a hangmagasságot és a mozdulatokat. Nem állapít meg érzelmeket vagy őszinteséget."
     },
     "sonic-mask-voice": {
       "summary": "Hangeffektek felvételhez vagy szöveghez.",
+      "tagline": "Hangtorzító robothanggal és visszhanggal",
       "how": "Próbáld ki a visszhangot vagy a robothangot és mentsd el."
     },
     "vibe-deckfuse": {
       "summary": "Két szám keverése effektekkel.",
+      "tagline": "DJ-keverő két szám mixeléséhez",
       "how": "Tölts be két számot és mozgasd az átúsztató csúszkát."
     },
     "quickdock-home": {
       "summary": "Nagy csempés kezdőképernyő.",
+      "tagline": "Launcher nagy, jól olvasható csempékkel",
       "how": "Válassz appokat és betűméretet."
     },
     "vibe-edgeaura": {
       "summary": "Világító háttérképszélek.",
+      "tagline": "Élő háttérkép világító képernyőszéllel",
       "how": "Válassz képet és állítsd be a fényt."
     },
     "vibe-screen": {
       "summary": "Háttérképek kipróbálása.",
+      "tagline": "Háttérképek kezdő- és zárolási képernyőre",
       "how": "Nézd meg az előnézetet a kezdőképernyőn vagy a zárolási képernyőn."
     },
     "vibe-volt": {
       "summary": "Töltési képernyő testreszabása.",
+      "tagline": "Töltőképernyő-témák és töltési előzmények",
       "how": "Válassz témát és hasonlítsd össze a töltéseket."
     },
     "ray-craft": {
       "summary": "Zseblámpa, színek és szöveg.",
+      "tagline": "Zseblámpa, képernyőfény és felirat",
       "how": "Írj rövid üzenetet vagy válassz színt."
     },
     "dinner-spinner": {
       "summary": "Vacsoraötlet a szerencsekerékről.",
+      "tagline": "Vacsoraválasztó szerencsekerék",
       "how": "Kezdd a keréken már szereplő ételekkel, vagy adj hozzá sajátokat, és töröld, amit nem szeretnél. Ezután pörgesd meg a kereket, és oszd meg az eredményt."
     },
     "solwing-99": {
       "summary": "Védd meg a Holdat, és győzz le 10 főellenséget ebben az offline űrlövöldében.",
+      "tagline": "Offline űrlövölde 10 főellenséggel",
       "how": "Tartsd az ujjad a képernyőn a lézeres tüzeléshez, és húzd el a lövedékek kikerüléséhez. Árkád módban minden küldetésben 99 ellenséges hajót kell kilőnöd, hogy megjelenjen a zászlóshajó."
     },
     "partynaut": {
       "summary": "Társasjátékok egy telefonon.",
+      "tagline": "Partijátékok egyetlen telefonon",
       "how": "Adj hozzá játékosokat és add tovább a telefont."
     },
     "sumfall-10": {
       "summary": "Tízet kiadó blokkok eltüntetése.",
+      "tagline": "Számfejtörő, ahol tíz az összeg",
       "how": "Keress párokat, például 6 és 4."
     },
     "memory-card-game": {
       "summary": "Keresd a párokat.",
+      "tagline": "Párkereső memóriajáték időkorlát nélkül",
       "how": "Fordíts fel két kártyát és jegyezd meg a helyüket."
     },
     "coin-flip": {
       "summary": "Dönts pénzfeldobással.",
+      "tagline": "Fej vagy írás pénzfeldobással",
       "how": "Rendelj egy választást mindkét oldalhoz és koppints az érmére."
     },
     "fart-app": {
       "summary": "Vicces hang lejátszása.",
+      "tagline": "Fingóhang egy gombnyomásra",
       "how": "Állítsd be a hangerőt és nyomd meg a gombot."
     }
   },

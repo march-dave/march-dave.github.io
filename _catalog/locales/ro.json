@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Estimează distanțe cu camera.",
+      "tagline": "Măsoară distanțe cu camera telefonului",
       "how": "Marchează puncte în ARCore. În modul Lite calibrează în același plan. Verifică dimensiunile importante cu rigla."
     },
     "flight-beacon": {
       "summary": "Urmărește avioanele de deasupra ta.",
+      "tagline": "Hartă live cu avioanele de deasupra ta",
       "how": "Atinge un avion pe hartă pentru datele disponibile."
     },
     "tunowave-radio": {
       "summary": "Ascultă radio în direct din toată lumea.",
+      "tagline": "Posturi de radio din toată lumea",
       "how": "Caută după țară sau gen și setează temporizatorul. Necesită internet."
     },
     "clap-finder": {
       "summary": "Găsește telefonul fluierând sau bătând din palme.",
+      "tagline": "Găsește telefonul bătând din palme",
       "how": "Activează întâi detectarea și reglează microfonul."
     },
     "opendocs": {
       "summary": "Citește PDF-uri, foi de calcul și documente Office.",
+      "tagline": "Cititor PDF, Word și Excel pentru Android",
       "how": "Deschide fișierul și regăsește-l în istoric."
     },
     "chef-scan": {
       "summary": "Transformă fotografia unui preparat în rețetă.",
+      "tagline": "Rețete cu AI dintr-o fotografie cu mâncare",
       "how": "Verifică măsurile și ingredientele ascunse înainte de salvare."
     },
     "mosquito-detect-compass": {
       "summary": "Explorează sunetele înalte pe o busolă.",
+      "tagline": "Busolă amuzantă de sunete înalte",
       "how": "Rotește telefonul și compară vârfurile. Jocul nu confirmă prezența țânțarilor."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Mărește scrisul mic.",
+      "tagline": "Lupă pe telefon pentru scris mărunt",
       "how": "Reglează mărirea și îngheață imaginea."
     },
     "toronto-transit-tracker": {
       "summary": "Planifică trasee TTC în Toronto.",
+      "tagline": "Trasee TTC și informații la zi",
       "how": "Alege stația și verifică anunțurile. Aplicație independentă de TTC și primărie."
     },
     "echonote": {
       "summary": "Înregistrează și rezumă note vocale.",
+      "tagline": "Note vocale transcrise și rezumate",
       "how": "Transcrie și alege limba. Verifică numele și cifrele."
     },
     "spectrum-meter": {
       "summary": "Compară temperatura de culoare.",
+      "tagline": "Luxmetru și temperatură de culoare",
       "how": "Îndreaptă camera spre aceeași suprafață neutră. Estimarea depinde de cameră."
     },
     "course-compass": {
       "summary": "Verifică direcția cu busola sau GPS.",
+      "tagline": "Busolă cu direcție GPS",
       "how": "Fără senzor de busolă, deplasează-te afară pentru estimarea direcției."
     },
     "lunacycle": {
       "summary": "Ține calendarul menstrual pe telefon.",
+      "tagline": "Calendar menstrual și urmărirea ciclului",
       "how": "Notează datele și simptomele. Predicțiile sunt estimări, iar datele rămân pe telefon."
     },
     "atomic-habit-tracker": {
       "summary": "Urmărește obiceiurile zilnice.",
+      "tagline": "Urmărirea obiceiurilor zilnice",
       "how": "Bifează sarcinile și compară seriile în calendar."
     },
     "timebeacon": {
       "summary": "Numără zilele până la un eveniment.",
+      "tagline": "Numărătoare inversă până la evenimente",
       "how": "Alege data, culoarea și un memento."
     },
     "wifipulse-launcher": {
       "summary": "Verifică semnalul Wi-Fi, viteza și latența.",
+      "tagline": "Semnal Wi-Fi și test de viteză",
       "how": "Compară două camere. Viteza Wi-Fi poate diferi de viteza internetului."
     },
     "skreela": {
@@ -167,78 +183,97 @@
     },
     "sweep-pulse": {
       "summary": "Verifică fișierele și bateria.",
+      "tagline": "Găsește fișiere temporare, verifică bateria",
       "how": "Scanează un dosar și selectează doar fișierele de șters."
     },
     "prismmonitor": {
       "summary": "Monitorizează bateria, procesorul și memoria.",
+      "tagline": "Grafice live pentru baterie și memorie",
       "how": "Compară graficele înainte și după lansarea unei aplicații."
     },
     "nimbus-securedns": {
       "summary": "Alege un serviciu DNS prin HTTPS.",
+      "tagline": "Criptează cererile DNS prin HTTPS",
       "how": "Criptează cererile DNS. IP-ul public rămâne același."
     },
     "currency-converter": {
       "summary": "Convertește sume între 17 monede principale.",
+      "tagline": "Convertor valutar, 17 monede",
       "how": "Introdu suma. Cursul real poate diferi."
     },
     "auralynx": {
       "summary": "Compară vocea și mișcările.",
+      "tagline": "Compară tonul vocii și mișcarea mâinii",
       "how": "Citește o frază și compară tonul și gesturile. Nu determină emoții sau sinceritate."
     },
     "sonic-mask-voice": {
       "summary": "Adaugă efecte la înregistrări sau text.",
+      "tagline": "Schimbă vocea cu efecte de robot și ecou",
       "how": "Încearcă ecoul sau vocea robotică și salvează rezultatul."
     },
     "vibe-deckfuse": {
       "summary": "Mixează două melodii cu efecte.",
+      "tagline": "Mixer DJ cu două deck-uri",
       "how": "Încarcă două piese și glisează pentru tranziție."
     },
     "quickdock-home": {
       "summary": "Configurează ecranul de pornire cu pictograme mari.",
+      "tagline": "Launcher cu pictograme mari și lizibile",
       "how": "Alege aplicațiile și dimensiunea textului."
     },
     "vibe-edgeaura": {
       "summary": "Luminează marginile fundalului.",
+      "tagline": "Fundal animat cu margini luminoase",
       "how": "Alege imaginea și reglează strălucirea."
     },
     "vibe-screen": {
       "summary": "Testează imagini de fundal.",
+      "tagline": "Imagini de fundal pentru telefon",
       "how": "Verifică previzualizarea pe ecranul de pornire sau blocare."
     },
     "vibe-volt": {
       "summary": "Personalizează ecranul de încărcare.",
+      "tagline": "Ecran de încărcare cu teme și istoric",
       "how": "Alege tema și compară sesiunile."
     },
     "ray-craft": {
       "summary": "Folosește lanterna sau afișează culori și text.",
+      "tagline": "Lanternă, ecran colorat și text mare",
       "how": "Scrie un mesaj scurt sau alege o culoare."
     },
     "dinner-spinner": {
       "summary": "Învârte roata pentru o idee de cină.",
+      "tagline": "Roata care îți alege cina",
       "how": "Începe cu felurile de mâncare aflate deja pe roată sau adaugă altele și șterge-le pe cele pe care nu le vrei. Apoi învârte roata și distribuie rezultatul."
     },
     "solwing-99": {
       "summary": "Apără Luna și înfruntă 10 șefi în acest joc de lupte spațiale offline.",
+      "tagline": "Shooter spațial offline cu 10 șefi",
       "how": "Ține degetul pe ecran ca să tragi cu laserul și glisează pentru a evita proiectilele. În modul Arcade, doboară 99 de nave în fiecare misiune ca să apară nava amiral."
     },
     "partynaut": {
       "summary": "Joacă în grup pe un telefon.",
+      "tagline": "Jocuri de petrecere pe un singur telefon",
       "how": "Adaugă jucători și dă telefonul mai departe după fiecare probă."
     },
     "sumfall-10": {
       "summary": "Elimină blocurile cu suma zece.",
+      "tagline": "Puzzle cu numere în care faci suma zece",
       "how": "Caută perechi precum 6 și 4."
     },
     "memory-card-game": {
       "summary": "Găsește perechile de cărți.",
+      "tagline": "Joc de memorie fără limită de timp",
       "how": "Întoarce două cărți și memorează pozițiile."
     },
     "coin-flip": {
       "summary": "Decide aruncând o monedă.",
+      "tagline": "Cap sau pajură pentru decizii",
       "how": "Atribuie opțiuni și atinge moneda."
     },
     "fart-app": {
       "summary": "Redă un sunet amuzant.",
+      "tagline": "Sunet de pârț la o singură apăsare",
       "how": "Reglează volumul și atinge butonul."
     }
   },

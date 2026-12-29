@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Estimez des distances avec la caméra.",
+      "tagline": "Mesurez des distances avec la caméra",
       "how": "Marquez des points avec ARCore. En mode Lite, utilisez une référence sur le même plan. Vérifiez les mesures importantes à la règle."
     },
     "flight-beacon": {
       "summary": "Repérez les avions qui vous survolent.",
+      "tagline": "Carte en direct des avions au-dessus de vous",
       "how": "Touchez un avion sur la carte pour voir les données disponibles."
     },
     "tunowave-radio": {
       "summary": "Écoutez les radios du monde en direct.",
+      "tagline": "Radios du monde entier en direct",
       "how": "Cherchez par pays ou genre, ajoutez des favoris et réglez la minuterie. Internet requis."
     },
     "clap-finder": {
       "summary": "Retrouvez le téléphone en sifflant ou en applaudissant.",
+      "tagline": "Siffler ou applaudir pour trouver le téléphone",
       "how": "Activez la détection à l’avance et réglez la sensibilité du micro."
     },
     "opendocs": {
       "summary": "Lisez des PDF, des feuilles de calcul et des documents Office.",
+      "tagline": "Lecteur de PDF, Word et Excel pour Android",
       "how": "Choisissez un fichier et retrouvez-le dans les documents récents."
     },
     "chef-scan": {
       "summary": "Transformez une photo de plat en recette modifiable.",
+      "tagline": "Recette par IA à partir d’une photo de plat",
       "how": "Vérifiez les quantités et les ingrédients invisibles avant d’enregistrer."
     },
     "mosquito-detect-compass": {
       "summary": "Explorez les sons aigus sur une boussole.",
+      "tagline": "Boussole ludique des sons aigus",
       "how": "Tournez le téléphone et comparez les pics. Ce jeu ne confirme pas la présence de moustiques."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Agrandissez les petits caractères.",
+      "tagline": "Loupe pour lire les petits caractères",
       "how": "Réglez le zoom et figez l’image pour lire une étiquette."
     },
     "toronto-transit-tracker": {
       "summary": "Planifiez un trajet sur le réseau TTC de Toronto.",
+      "tagline": "Itinéraires et infos trafic TTC",
       "how": "Sélectionnez un arrêt et consultez les alertes. Application indépendante de la TTC et de la Ville."
     },
     "echonote": {
       "summary": "Enregistrez et résumez des notes vocales.",
+      "tagline": "Notes vocales transcrites et résumées",
       "how": "Transcrivez puis choisissez la langue. Vérifiez les noms et les chiffres."
     },
     "spectrum-meter": {
       "summary": "Comparez la température de couleur des éclairages.",
+      "tagline": "Luxmètre et température de couleur",
       "how": "Visez la même surface neutre. Les estimations dépendent de la caméra."
     },
     "course-compass": {
       "summary": "Vérifiez votre cap à la boussole ou au GPS.",
+      "tagline": "Boussole avec direction GPS",
       "how": "Sans capteur de boussole, déplacez-vous à l’extérieur pour estimer le cap."
     },
     "lunacycle": {
       "summary": "Suivez votre cycle sur le téléphone.",
+      "tagline": "Calendrier des règles et suivi du cycle",
       "how": "Notez les dates et les symptômes. Les prévisions sont indicatives, le journal reste sur l’appareil."
     },
     "atomic-habit-tracker": {
       "summary": "Suivez vos habitudes au quotidien.",
+      "tagline": "Suivi d’habitudes quotidiennes",
       "how": "Cochez une tâche et comparez vos séries dans le calendrier."
     },
     "timebeacon": {
       "summary": "Comptez les jours avant un événement.",
+      "tagline": "Compte à rebours pour voyages et anniversaires",
       "how": "Choisissez une date, une couleur et un rappel."
     },
     "wifipulse-launcher": {
       "summary": "Mesurez le signal Wi-Fi, le débit et la latence.",
+      "tagline": "Signal Wi-Fi et test de débit",
       "how": "Comparez deux pièces. Le débit du réseau local peut différer du débit Internet."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Examinez vos fichiers et l’état de la batterie.",
+      "tagline": "Fichiers temporaires et état de la batterie",
       "how": "Analysez un dossier et sélectionnez uniquement les fichiers à supprimer."
     },
     "prismmonitor": {
       "summary": "Surveillez la batterie, le processeur et la mémoire.",
+      "tagline": "Batterie et mémoire en temps réel",
       "how": "Comparez les graphiques avant et après le lancement d’une application."
     },
     "nimbus-securedns": {
       "summary": "Choisissez un fournisseur DNS sur HTTPS.",
+      "tagline": "Chiffrez les requêtes DNS via HTTPS",
       "how": "Activez le chiffrement des requêtes DNS. Votre adresse IP publique reste la même."
     },
     "currency-converter": {
       "summary": "Convertissez des montants entre 17 grandes devises.",
+      "tagline": "Convertisseur de 17 devises",
       "how": "Saisissez un montant. Les taux indicatifs peuvent différer du prix final."
     },
     "auralynx": {
       "summary": "Comparez voix et mouvements.",
+      "tagline": "Comparez la hauteur de la voix et les gestes",
       "how": "Lisez une phrase et comparez le ton et les gestes. L’outil ne détermine ni les émotions ni la sincérité."
     },
     "sonic-mask-voice": {
       "summary": "Ajoutez des effets à une voix ou à un texte.",
+      "tagline": "Modificateur de voix, robot et écho",
       "how": "Essayez l’écho ou une voix robotique et enregistrez le résultat."
     },
     "vibe-deckfuse": {
       "summary": "Mixez deux morceaux avec effets et égaliseur.",
+      "tagline": "Table de mixage DJ à deux platines",
       "how": "Chargez une piste par platine et déplacez le curseur de fondu."
     },
     "quickdock-home": {
       "summary": "Créez un accueil avec de grandes tuiles.",
+      "tagline": "Lanceur d’applications à grandes tuiles",
       "how": "Choisissez les applis et ajustez la taille du texte."
     },
     "vibe-edgeaura": {
       "summary": "Illuminez les bords du fond d’écran.",
+      "tagline": "Fond d’écran animé aux bords lumineux",
       "how": "Choisissez une image et réglez la lueur."
     },
     "vibe-screen": {
       "summary": "Essayez des fonds d’écran.",
+      "tagline": "Fonds d’écran d’accueil et de verrouillage",
       "how": "Prévisualisez l’image avant de l’appliquer à l’accueil ou à l’écran verrouillé."
     },
     "vibe-volt": {
       "summary": "Personnalisez l’écran de charge.",
+      "tagline": "Écran de charge personnalisé et historique",
       "how": "Choisissez un thème et comparez les charges récentes."
     },
     "ray-craft": {
       "summary": "Utilisez la lampe ou affichez des couleurs et du texte.",
+      "tagline": "Lampe torche, écran lumineux et texte",
       "how": "Saisissez un message court ou choisissez une couleur unie."
     },
     "dinner-spinner": {
       "summary": "Trouvez une idée de dîner avec la roue.",
+      "tagline": "Roue pour choisir quoi manger ce soir",
       "how": "Commencez avec les plats déjà présents sur la roue, ou ajoutez les vôtres et supprimez ceux que vous ne voulez pas. Lancez la roue, puis partagez le résultat."
     },
     "solwing-99": {
       "title": "Solwing 99: Gardiens solaires",
       "summary": "Défendez la Lune et affrontez 10 boss dans ce jeu de tir spatial hors ligne.",
+      "tagline": "Shooter spatial hors ligne",
       "how": "Maintenez le doigt sur l’écran pour tirer au laser et faites-le glisser pour esquiver les tirs. En mode Arcade, abattez 99 vaisseaux par mission pour faire apparaître le vaisseau amiral."
     },
     "partynaut": {
       "summary": "Jouez en groupe sur un téléphone.",
+      "tagline": "Jeux de soirée sur un seul téléphone",
       "how": "Ajoutez les joueurs et passez le téléphone après chaque défi."
     },
     "sumfall-10": {
       "summary": "Éliminez les blocs dont la somme vaut dix.",
+      "tagline": "Jeu de chiffres où il faut faire dix",
       "how": "Repérez une combinaison comme 6 et 4 avant de la retirer."
     },
     "memory-card-game": {
       "summary": "Retrouvez les paires de cartes.",
+      "tagline": "Jeu de mémoire sans limite de temps",
       "how": "Retournez deux cartes et mémorisez leur emplacement."
     },
     "coin-flip": {
       "summary": "Décidez à pile ou face.",
+      "tagline": "Pile ou face pour décider",
       "how": "Attribuez un choix à chaque face puis touchez la pièce."
     },
     "fart-app": {
       "summary": "Jouez un bruit amusant.",
+      "tagline": "Bruit de pet en un seul appui",
       "how": "Réglez le volume multimédia puis touchez le bouton."
     }
   },

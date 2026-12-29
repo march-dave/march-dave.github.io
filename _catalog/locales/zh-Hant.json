@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "用相機估算距離與路徑長度。",
+      "tagline": "用手機相機測量距離和長度",
       "how": "用 ARCore 標記各點。精簡模式下用同一平面的已知長度校准。重要尺寸請用尺子復核。"
     },
     "flight-beacon": {
       "summary": "查看上空飛過的飛機。",
+      "tagline": "查看頭頂飛機的即時航班地圖",
       "how": "點選地圖上的飛機，查看可用的航班資訊。"
     },
     "tunowave-radio": {
       "summary": "收聽世界各地的網路電台。",
+      "tagline": "附睡眠定時器的全球電台收音機",
       "how": "按國家或類型搜尋，收藏電台並設定睡眠定時器。需要聯網。"
     },
     "clap-finder": {
       "summary": "拍手或吹口哨找手機。",
+      "tagline": "拍手或吹口哨找手機",
       "how": "提前打開檢測功能並調整麥克風靈敏度。"
     },
     "opendocs": {
       "summary": "閱讀 PDF、電子錶格和 Office 文檔。",
+      "tagline": "PDF、Word、Excel 閱讀器",
       "how": "選擇檔案，之後可從最近記錄中重新打開。"
     },
     "chef-scan": {
       "summary": "把餐點照片變成可編輯的食譜。",
+      "tagline": "把餐點照片變成食譜的 AI 工具",
       "how": "儲存前請檢查用量和照片中看不見的食材。"
     },
     "mosquito-detect-compass": {
       "summary": "用指南針界面觀察高頻聲音。",
+      "tagline": "觀察高頻聲音的趣味指南針",
       "how": "轉動手機比較峰值。僅供娛樂，無法確認是否有蚊子。"
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "放大細小文字。",
+      "tagline": "看清小字的手機放大鏡",
       "how": "調整縮放並定格畫面，方便閱讀標籤。"
     },
     "toronto-transit-tracker": {
       "summary": "規劃多倫多 TTC 大眾運輸路線。",
+      "tagline": "多倫多 TTC 大眾運輸路線規劃",
       "how": "選擇車站並查看服務通知。本應用程式獨立於 TTC 和多倫多市政府。"
     },
     "echonote": {
       "summary": "錄制語音筆記並生成摘要。",
+      "tagline": "錄音轉文字並生成摘要的語音筆記",
       "how": "先轉錄，再選擇摘要語言。分享前請核對人名和數字。"
     },
     "spectrum-meter": {
       "summary": "比較光源色溫。",
+      "tagline": "查看照度與色溫的手機照度計",
       "how": "在不同光線下拍攝同一中性表面。估算結果受相機影響。"
     },
     "course-compass": {
       "summary": "用指南針或 GPS 查看方向。",
+      "tagline": "顯示 GPS 前進方向的手機指南針",
       "how": "沒有指南針感測器時，請在戶外移動以估算前進方向。"
     },
     "lunacycle": {
       "summary": "在手機上記錄月經週期。",
+      "tagline": "記錄月經週期和症狀的生理期日曆",
       "how": "記錄日期與症狀。預測僅供參考，記錄保留在手機上。"
     },
     "atomic-habit-tracker": {
       "summary": "記錄每日習慣。",
+      "tagline": "每日習慣追蹤與連續天數記錄",
       "how": "完成後打卡，在日曆中比較連續天數。"
     },
     "timebeacon": {
       "summary": "重要日子倒計時。",
+      "tagline": "旅行、生日等重要日子倒數計時",
       "how": "選擇日期、顏色並設定提醒。"
     },
     "wifipulse-launcher": {
       "summary": "檢查無線網路訊號、速度和延遲。",
+      "tagline": "Wi-Fi 訊號強度和網速測試",
       "how": "比較兩個房間的讀數。無線連接速度可能不同於下載速度。"
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "查看檔案和電池狀態。",
+      "tagline": "清理暫存檔並查看電池狀態",
       "how": "掃描檔案夾，僅選取要刪除的檔案。"
     },
     "prismmonitor": {
       "summary": "查看電池、處理器與記憶體圖表。",
+      "tagline": "手機電池與記憶體即時監控圖表",
       "how": "比較打開大型應用程式前後的變化。"
     },
     "nimbus-securedns": {
       "summary": "選擇加密 DNS 服務。",
+      "tagline": "支援 DoH 的加密 DNS 工具",
       "how": "啓用 HTTPS 加密查詢，公網 IP 地址保持不變。"
     },
     "currency-converter": {
       "summary": "在 17 種主要貨幣之間換算金額。",
+      "tagline": "17 種主要貨幣匯率換算器",
       "how": "輸入金額，實際結算匯率和費用可能有差異。"
     },
     "auralynx": {
       "summary": "比較聲音和動作。",
+      "tagline": "比較說話音調和手部動作",
       "how": "朗讀句子後比較音調和手部動作，不能判斷情緒或真假。"
     },
     "sonic-mask-voice": {
       "summary": "為錄音或文字添加語音效果。",
+      "tagline": "可加機器人與回聲效果的變聲器",
       "how": "嘗試回聲或機器人聲音，儲存滿意的版本。"
     },
     "vibe-deckfuse": {
       "summary": "混合兩首音樂。",
+      "tagline": "混合兩首音樂的 DJ 混音器",
       "how": "分別載入曲目，移動交叉推子練習過渡。"
     },
     "quickdock-home": {
       "summary": "用大圖示自定義主螢幕。",
+      "tagline": "大圖示大字體的手機桌面啟動器",
       "how": "選擇應用程式並調整文字大小。"
     },
     "vibe-edgeaura": {
       "summary": "讓桌布邊緣發光。",
+      "tagline": "螢幕邊緣發光的動態桌布",
       "how": "選擇圖片並調整光暈。"
     },
     "vibe-screen": {
       "summary": "預覽桌布。",
+      "tagline": "手機主螢幕和鎖定畫面桌布預覽",
       "how": "在全屏預覽後套用至主螢幕或鎖屏。"
     },
     "vibe-volt": {
       "summary": "自定義充電畫面。",
+      "tagline": "自訂充電畫面並查看充電記錄",
       "how": "選擇主題並對比最近的充電記錄。"
     },
     "ray-craft": {
       "summary": "用閃光燈照明或顯示顏色和文字。",
+      "tagline": "手電筒、螢幕照明和大字顯示",
       "how": "輸入簡短資訊或選擇純色。"
     },
     "dinner-spinner": {
       "summary": "轉動轉盤決定晚餐。",
+      "tagline": "用轉盤決定晚餐吃什麼",
       "how": "可以直接用轉盤上已有的菜色，也可以加入自己想吃的，並刪除不要的。轉動轉盤後即可分享結果。"
     },
     "solwing-99": {
       "title": "Solwing 99: 太陽系守護者",
       "summary": "在這款離線太空射擊遊戲中守護月球，挑戰 10 位頭目。",
+      "tagline": "挑戰 10 位頭目的離線太空射擊遊戲",
       "how": "按住螢幕發射雷射，滑動手指閃避敵方砲火。在街機模式下，每關擊落 99 架敵機後，敵方旗艦就會出現。"
     },
     "partynaut": {
       "summary": "多人共用一部手機玩聚會遊戲。",
+      "tagline": "一支手機就能玩的多人聚會遊戲",
       "how": "添加玩家，輪流完成挑戰。"
     },
     "sumfall-10": {
       "summary": "消除總和為十的數字方塊。",
+      "tagline": "湊十就能消除的數字益智遊戲",
       "how": "嘗試找出 6 和 4 這樣的組合。"
     },
     "memory-card-game": {
       "summary": "尋找相同的卡片。",
+      "tagline": "不限時的翻牌配對記憶遊戲",
       "how": "翻開兩張牌，記住它們的位置。"
     },
     "coin-flip": {
       "summary": "拋硬幣做決定。",
+      "tagline": "拋硬幣看正反面來做決定",
       "how": "為正反面各指定一個選項，然後點選硬幣。"
     },
     "fart-app": {
       "summary": "輕點播放搞笑音效。",
+      "tagline": "輕點就響的放屁音效按鈕",
       "how": "調節媒體音量後點選按鈕。"
     }
   },

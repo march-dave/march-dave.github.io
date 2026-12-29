@@ -95,30 +95,37 @@
     },
     "ar-measure-toolbox": {
       "summary": "Ước tính khoảng cách bằng camera.",
+      "tagline": "Đo khoảng cách bằng camera điện thoại",
       "how": "Đánh dấu điểm với ARCore. Ở chế độ Lite, hiệu chỉnh trên cùng mặt phẳng. Kiểm tra số đo quan trọng bằng thước."
     },
     "flight-beacon": {
       "summary": "Xem máy bay phía trên bạn.",
+      "tagline": "Theo dõi máy bay trực tiếp trên bản đồ",
       "how": "Chạm vào máy bay trên bản đồ để xem dữ liệu hiện có."
     },
     "tunowave-radio": {
       "summary": "Nghe radio trực tiếp khắp thế giới.",
+      "tagline": "Nghe radio khắp thế giới, có hẹn giờ ngủ",
       "how": "Tìm theo quốc gia hoặc thể loại và hẹn giờ ngủ. Cần internet."
     },
     "clap-finder": {
       "summary": "Tìm điện thoại bằng tiếng vỗ tay hoặc huýt sáo.",
+      "tagline": "Vỗ tay hoặc huýt sáo để tìm điện thoại",
       "how": "Bật nhận diện trước và chỉnh độ nhạy micrô."
     },
     "opendocs": {
       "summary": "Đọc PDF, bảng tính và tài liệu Office.",
+      "tagline": "Đọc file PDF, Word và Excel trên điện thoại",
       "how": "Mở tệp rồi tìm lại trong lịch sử."
     },
     "chef-scan": {
       "summary": "Tạo công thức từ ảnh món ăn.",
+      "tagline": "Tạo công thức nấu ăn từ ảnh món ăn bằng AI",
       "how": "Kiểm tra lượng và nguyên liệu không thấy trong ảnh trước khi lưu."
     },
     "mosquito-detect-compass": {
       "summary": "Quan sát âm tần cao trên la bàn.",
+      "tagline": "La bàn âm thanh tần số cao cho vui",
       "how": "Xoay điện thoại và so sánh đỉnh. Trò giải trí này không xác nhận có muỗi."
     },
     "magnetometer": {
@@ -127,38 +134,47 @@
     },
     "magnifier-pro": {
       "summary": "Phóng to chữ nhỏ.",
+      "tagline": "Kính lúp điện thoại phóng to chữ nhỏ",
       "how": "Chỉnh độ phóng đại và giữ hình để đọc."
     },
     "toronto-transit-tracker": {
       "summary": "Lên lộ trình TTC tại Toronto.",
+      "tagline": "Lộ trình giao thông công cộng TTC",
       "how": "Chọn trạm và xem thông báo. Ứng dụng độc lập với TTC và chính quyền thành phố."
     },
     "echonote": {
       "summary": "Ghi âm và tóm tắt ghi chú.",
+      "tagline": "Chuyển ghi âm thành văn bản và tóm tắt",
       "how": "Chuyển thành văn bản rồi chọn ngôn ngữ. Kiểm tra tên và số."
     },
     "spectrum-meter": {
       "summary": "So sánh nhiệt độ màu ánh sáng.",
+      "tagline": "Đo cường độ ánh sáng và nhiệt độ màu",
       "how": "Hướng camera vào cùng bề mặt trung tính. Ước tính tùy thuộc camera."
     },
     "course-compass": {
       "summary": "Xem hướng bằng la bàn hoặc GPS.",
+      "tagline": "La bàn điện thoại có hướng đi theo GPS",
       "how": "Nếu không có la bàn, di chuyển ngoài trời để ước tính hướng."
     },
     "lunacycle": {
       "summary": "Ghi chu kỳ kinh nguyệt trên điện thoại.",
+      "tagline": "Lịch theo dõi chu kỳ kinh nguyệt",
       "how": "Nhập ngày và triệu chứng. Dự đoán chỉ là ước tính, dữ liệu lưu trên máy."
     },
     "atomic-habit-tracker": {
       "summary": "Theo dõi thói quen hằng ngày.",
+      "tagline": "Theo dõi thói quen hằng ngày trên lịch",
       "how": "Đánh dấu hoàn thành và xem chuỗi ngày trên lịch."
     },
     "timebeacon": {
       "summary": "Đếm ngược đến sự kiện.",
+      "tagline": "Đếm ngược ngày đến chuyến đi và sinh nhật",
       "how": "Chọn ngày, màu và lời nhắc."
     },
     "wifipulse-launcher": {
       "summary": "Kiểm tra tín hiệu, tốc độ và độ trễ Wi-Fi.",
+      "tagline": "Đo tốc độ mạng và tín hiệu Wi-Fi",
       "how": "So sánh hai phòng. Tốc độ Wi-Fi có thể khác tốc độ internet."
     },
     "skreela": {
@@ -167,79 +183,98 @@
     },
     "sweep-pulse": {
       "summary": "Kiểm tra tệp và pin.",
+      "tagline": "Tìm và xóa tệp tạm, kiểm tra pin",
       "how": "Quét thư mục và chỉ chọn tệp muốn xóa."
     },
     "prismmonitor": {
       "summary": "Theo dõi pin, CPU và bộ nhớ.",
+      "tagline": "Theo dõi pin và bộ nhớ theo thời gian thực",
       "how": "So sánh biểu đồ trước và sau khi mở ứng dụng."
     },
     "nimbus-securedns": {
       "summary": "Chọn DNS qua HTTPS.",
+      "tagline": "Mã hóa truy vấn DNS bằng DNS over HTTPS",
       "how": "Bật mã hóa truy vấn DNS. IP công khai không đổi."
     },
     "currency-converter": {
       "summary": "Quy đổi số tiền giữa 17 loại tiền tệ chính.",
+      "tagline": "Quy đổi 17 loại tiền tệ",
       "how": "Nhập số tiền. Tỷ giá thực tế có thể khác."
     },
     "auralynx": {
       "summary": "So sánh giọng nói và chuyển động.",
+      "tagline": "So sánh cao độ giọng nói và cử động tay",
       "how": "Đọc một câu và so sánh cao độ cùng cử động tay. Không xác định cảm xúc hay sự trung thực."
     },
     "sonic-mask-voice": {
       "summary": "Thêm hiệu ứng cho bản ghi hoặc văn bản.",
+      "tagline": "Đổi giọng với hiệu ứng robot, tiếng vang",
       "how": "Thử tiếng vang hoặc giọng rô-bốt rồi lưu."
     },
     "vibe-deckfuse": {
       "summary": "Trộn hai bản nhạc với hiệu ứng.",
+      "tagline": "Ứng dụng DJ để trộn hai bản nhạc",
       "how": "Tải hai bài và di chuyển thanh chuyển âm."
     },
     "quickdock-home": {
       "summary": "Tạo màn hình chính với biểu tượng lớn.",
+      "tagline": "Launcher màn hình chính với biểu tượng lớn",
       "how": "Chọn ứng dụng và chỉnh cỡ chữ."
     },
     "vibe-edgeaura": {
       "summary": "Làm sáng viền hình nền.",
+      "tagline": "Hình nền động có viền màn hình phát sáng",
       "how": "Chọn ảnh và điều chỉnh ánh sáng."
     },
     "vibe-screen": {
       "summary": "Xem trước hình nền.",
+      "tagline": "Hình nền cho màn hình chính và màn hình khóa",
       "how": "Kiểm tra màn hình chính hoặc màn hình khóa trước khi áp dụng."
     },
     "vibe-volt": {
       "summary": "Tùy chỉnh màn hình sạc.",
+      "tagline": "Tùy chỉnh màn hình sạc và xem lịch sử sạc",
       "how": "Chọn chủ đề và so sánh các lần sạc."
     },
     "ray-craft": {
       "summary": "Dùng đèn pin hoặc hiện màu và chữ.",
+      "tagline": "Đèn pin, đèn màn hình và hiện chữ lớn",
       "how": "Nhập tin ngắn hoặc chọn một màu."
     },
     "dinner-spinner": {
       "summary": "Quay vòng để chọn bữa tối.",
+      "tagline": "Vòng quay giúp chọn tối nay ăn gì",
       "how": "Bắt đầu với các món có sẵn trên vòng quay, hoặc thêm món bạn thích và xóa những món bạn không muốn. Sau đó quay và chia sẻ kết quả."
     },
     "solwing-99": {
       "title": "Solwing 99: Vệ Binh Mặt Trời",
       "summary": "Bảo vệ Mặt Trăng và đối đầu với 10 trùm trong game bắn tàu vũ trụ ngoại tuyến.",
+      "tagline": "Game bắn tàu vũ trụ offline",
       "how": "Nhấn giữ màn hình để bắn laser và kéo ngón tay để né đạn. Trong chế độ Arcade, hãy bắn hạ 99 tàu địch ở mỗi nhiệm vụ để tàu chỉ huy xuất hiện."
     },
     "partynaut": {
       "summary": "Chơi theo nhóm trên một điện thoại.",
+      "tagline": "Game chơi nhóm trên một điện thoại",
       "how": "Thêm người chơi và chuyền máy sau mỗi thử thách."
     },
     "sumfall-10": {
       "summary": "Xóa các khối có tổng bằng mười.",
+      "tagline": "Game giải đố ghép số có tổng bằng 10",
       "how": "Tìm cặp như 6 và 4."
     },
     "memory-card-game": {
       "summary": "Tìm cặp thẻ giống nhau.",
+      "tagline": "Lật thẻ tìm cặp không giới hạn thời gian",
       "how": "Lật hai thẻ và nhớ vị trí."
     },
     "coin-flip": {
       "summary": "Tung đồng xu để quyết định.",
+      "tagline": "Tung đồng xu sấp ngửa để quyết định",
       "how": "Gán lựa chọn cho hai mặt rồi chạm đồng xu."
     },
     "fart-app": {
       "summary": "Phát âm thanh vui nhộn.",
+      "tagline": "Nút bấm phát tiếng xì hơi vui nhộn",
       "how": "Chỉnh âm lượng rồi nhấn nút."
     }
   },
