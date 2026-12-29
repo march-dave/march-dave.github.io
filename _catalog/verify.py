@@ -55,6 +55,13 @@ languages={('' if k=='en' else k.lower()):k for k in names}
 translations={code:json.loads((root/'locales'/f'{code}.json').read_text()) for code in names}
 order=json.loads((root/'order.json').read_text())
 anchors=order['faq']
+search=json.loads((root/'search.json').read_text())
+assert set(search)==set(translations)
+for code,words in search.items():
+    assert set(words)=={'all',*order['apps']},code
+    for key,entries in words.items():
+        assert len(entries)>(4 if key!='all' else 1) and len({entry.lower() for entry in entries})==len(entries),(code,key)
+        assert all(entry and entry==entry.strip() and ',' not in entry for entry in entries),(code,key)
 for code,copy in translations.items():
     taglines=[a['tagline'] for a in copy['apps'].values() if 'tagline' in a]
     assert len(set(taglines))==len(taglines),code
@@ -549,9 +556,16 @@ for f,p in pages.items():
             assert image['alt']==app_name and 'aria-hidden' not in image,(f,image)
         assert any(d.get('action')=='https://formspree.io/f/mjkrrewo' for k,d in p.tags)
         continue
+    # The menu offers questions only on the pages of an app that has some, and then its own.
+    base='/apps/'+('' if code=='en' else code.lower()+'/')
+    menu=re.findall('href="([^"]*)"',f.read_text().split('<nav>',1)[1].split('</nav>',1)[0])
+    questions=[]
+    if slug in ('ble-finder','magnetometer','skreela') or 'overview' in translations[code]['apps'].get(slug,{}):
+        overview=pages[site/base.strip('/')/slug/'index.html']
+        questions=[f'{base}{slug}/#'+('faq' if 'faq' in overview.ids else 'topics')]
+    assert len(menu)==2+len(questions) and menu[2:]==questions,(f,menu)
     if slug:
         # Four different other apps, linked in the language of the page.
-        base='/apps/'+('' if code=='en' else code.lower()+'/')
         cards=[d['href'] for k,d in p.tags if k=='a' and d.get('class')=='card']
         assert len(set(cards))==len(cards)==4 and set(cards)<={f'{base}{key}/' for key in apps if key!=slug},(f,cards)
     assert len(play)==1
@@ -559,8 +573,8 @@ for f,p in pages.items():
     params=dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']])
     if slug in ('magnetometer','skreela'):
         params['utm_content']=['web-'+(topic or 'overview')]
-        ref=play[0].pop('referrer')
-        assert len(ref)==1 and parse_qs(ref[0])=={k:v for k,v in params.items() if k.startswith('utm_')},f
+    ref=play[0].pop('referrer')
+    assert len(ref)==1 and parse_qs(ref[0])=={k:v for k,v in params.items() if k.startswith('utm_')},f
     assert play[0]==params,f
     if slug:
         privacy=policies.get(slug,{}).get(code,a['privacy'])
@@ -630,6 +644,11 @@ for f,p in pages.items():
             assert (site/urlsplit(shot).path.lstrip('/')).is_file(),shot
     else:
         assert tags.count('article')==len(apps)
+        cards=[d for k,d in p.tags if k=='article']
+        for key,card in zip(order['apps'],cards):
+            words={apps[key]['title'],translations['en']['apps'][key]['summary'],
+                   *(word for language in {code,'en'} for part in ('all',key) for word in search[language][part])}
+            assert all(word in card['data-keywords'] for word in words),(f,key)
         items=p.ld[1]['itemListElement']
         assert [item['name'] for item in items]==[
             translations[code]['apps'][key].get('title',apps[key]['title']) for key in order['apps']

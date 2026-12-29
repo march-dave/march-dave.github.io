@@ -4,17 +4,68 @@ if (search) {
   const tabs = [...document.querySelectorAll('button[data-category]')];
   const result = document.getElementById('results');
   const empty = document.getElementById('empty');
-  const normalize = s => s.toLowerCase().normalize('NFKC').replace(/[\s-]+/g,'');
+  // Case, spaces, hiragana or katakana and similar letters make no difference. Korean syllables
+  // are compared letter by letter, so that the first keys already lead to the app.
+  const similar = {đ:'d', ı:'i', ß:'ss', ى:'ي', ی:'ي', ک:'ك', ة:'ه', '\u0901':'\u0902'};
+  const vowels = 'ㅏ ㅐ ㅑ ㅒ ㅓ ㅔ ㅕ ㅖ ㅗ ㅗㅏ ㅗㅐ ㅗㅣ ㅛ ㅜ ㅜㅓ ㅜㅔ ㅜㅣ ㅠ ㅡ ㅡㅣ ㅣ'.split(' ');
+  const finals = 'ㄱ ㄲ ㄱㅅ ㄴ ㄴㅈ ㄴㅎ ㄷ ㄹ ㄹㄱ ㄹㅁ ㄹㅂ ㄹㅅ ㄹㅌ ㄹㅍ ㄹㅎ ㅁ ㅂ ㅂㅅ ㅅ ㅆ ㅇ ㅈ ㅊ ㅋ ㅌ ㅍ ㅎ'.split(' ');
+  const letters = s => s.toLowerCase().normalize('NFKD')
+    .replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96))
+    .replace(/[\u1161-\u1175]/g,c=>vowels[c.charCodeAt(0)-0x1161])
+    .replace(/[\u11a8-\u11c2]/g,c=>finals[c.charCodeAt(0)-0x11a8])
+    .normalize('NFKD').replace(/[^\p{L}\p{M}\p{N}]+/gu,' ');
+  const join = s => letters(s).replace(/ /g,'');
+  const plain = s => s.replace(/[\u0300-\u036f\u064b-\u065f\u093c]/g,'')
+    .replace(/[đıßىیکة\u0901]/g,c=>similar[c]);
+  // Each text with and without spaces ("wi-fi" is also "wifi"), then the same without accents.
+  const texts = cards.map(card=>{
+    const text = card.dataset.keywords+'\n'+card.textContent;
+    const all = letters(' '+text+' ')+text.split(/[,\n]/).map(join).join(' ')+' ';
+    return all+plain(all);
+  });
+  // Short words count at the start of a word only, so "ram" does not find "tram".
+  const short = /^(([\p{Script=Latin}\p{Script=Cyrillic}\d]\p{M}*){1,3}|\p{Script=Arabic}{1,2})$/u;
+  function find(word,atStart=short.test(word)) {
+    return texts.map(text=>text.includes(atStart ? ' '+word : word));
+  }
+  const splitter = Intl.Segmenter && new Intl.Segmenter(document.documentElement.lang,{granularity:'word'});
+  // Which apps have a word? Look for it with its accents, without them, without the last letter
+  // ("euros"), and Korean or kana words down to half ("라디오앱", "ラジオアプリ"). Then split it:
+  // Chinese, Japanese and Thai have no spaces between words.
+  function look(typed) {
+    const word = plain(join(typed));
+    let hits = find(join(typed));
+    if (!hits.includes(true)) hits = find(word);
+    const least = Math.max(4,/[\u1100-\u1175ァ-ヶ]/.test(word) ? word.length/2 : word.length-1);
+    for (let end=word.length-1; end>=least && !hits.includes(true); end--) hits = find(word.slice(0,end),true);
+    if (hits.includes(true) || !splitter) return [hits];
+    return Array.from(splitter.segment(typed),part=>plain(join(part.segment)))
+      .filter(Boolean).map(part=>find(part));
+  }
+  // The apps that have every word, or else those with the rarest words:
+  // a word such as "for" or "app" fits many apps and says little.
+  function matches() {
+    const words = search.value.split(/[\s'’]+/).filter(join).flatMap(look);
+    const every = cards.map((_,i)=>words.every(hits=>hits[i]));
+    if (every.includes(true)) return every;
+    const scores = cards.map(()=>0);
+    for (const hits of words) {
+      const count = hits.filter(Boolean).length;
+      if (count<=cards.length/5) hits.forEach((hit,i)=>{if (hit) scores[i]+=1/count;});
+    }
+    const best = Math.max(...scores);
+    return scores.map(score=>score>0 && score>=best/2);
+  }
   function update(category) {
     if (category) for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.category===category));
     const active = tabs.find(t => t.getAttribute('aria-pressed')==='true').dataset.category;
+    const fits = matches();
     let found = 0;
-    for (const card of cards) {
-      const match = (active==='all'||card.dataset.group===active) &&
-        normalize(card.dataset.keywords+' '+card.textContent).includes(normalize(search.value));
+    cards.forEach((card,i)=>{
+      const match = (active==='all'||card.dataset.group===active) && fits[i];
       card.hidden = !match;
       if (match) found++;
-    }
+    });
     empty.hidden = !!found;
     result.textContent=String(found);
   }

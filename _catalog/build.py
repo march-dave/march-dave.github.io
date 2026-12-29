@@ -28,8 +28,10 @@ DEVELOPER = PLAY + 'developer?id=diamond-dave'
 order = read_json('order')
 locales = [read_json('locales/'+code) for code in CODES]
 data = read_json('apps')
+search_words = read_json('search')
 by_slug = {app['slug']: app for app in data}
 assert set(by_slug)==set(order['apps']) and len(data)==len(by_slug)
+assert set(search_words)==set(CODES) and all(set(words)=={'all',*by_slug} for words in search_words.values())
 for code,locale in zip(CODES,locales):
     for section in ('ui','apps','faq','categories','ble','magnetometer'):
         # Only the longer Magnetometer overview is optional.
@@ -102,7 +104,8 @@ def play(app, lang, topic=None):
     tags = dict(utm_source='diamond_dave',utm_medium='referral',utm_campaign=app['slug'])
     if app['slug'] in ('magnetometer','skreela'):
         tags['utm_content'] = 'web-'+(topic or 'overview')
-        tags['referrer'] = urlencode(tags)
+    # Play Console reads the tags above, the app itself only the referrer.
+    tags['referrer'] = urlencode(tags)
     return PLAY+'details?'+urlencode(dict(id=app['id'],hl=play_language(CODES[lang]),**tags))
 def referral_script(page, app=None):
     target = f' data-app="{e(app["slug"])}" data-package-id="{e(app["id"])}"' if app else ''
@@ -161,12 +164,15 @@ def write(lang, app=None, topic=None):
         return '/apps/'+path(language,target).removesuffix('index.html')
     home=link()
     guide=link('ble-finder')
-    guide_title, guide_anchor, help_anchor = tr('guide'), 'guide', 'faq'
+    guide_title, guide_anchor = tr('guide'), 'guide'
+    help_anchor = 'faq' if slug == 'ble-finder' else None
     # Pages with their own questions link to these from the menu.
     own_faq = 'overview' in (locale[slug] if slug == 'magnetometer' else locale['apps'].get(slug, {}))
     if slug in ('magnetometer','skreela') or own_faq:
         guide = link(slug)
         guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'faq' if own_faq else 'topics'
+    # The other pages have no questions, and those about BLE Finder would not help there.
+    help_link = f'<a href="{guide}#{help_anchor}">{tr("faq")}</a>' if help_anchor else ''
     def app_title(a, short=False):
         return locale['apps'][a['slug']].get('title', a['name'] if short else a['title'])
     def appicon(a):
@@ -194,11 +200,17 @@ def write(lang, app=None, topic=None):
         labels = ' · '.join(label(lc) for lc in supported)
         version = f' · <bdi dir="ltr">v{e(a["languagesSince"])}+</bdi>' if a.get('languagesSince') else ''
         return f'<details class="app-languages"><summary>{tr("appLanguages")} ({len(supported)}){version}</summary><p>{labels}</p></details>'
-    def card(a):
-        keywords = a['title']+' '+a['summary'][0]+' '+a['how'][lang]
-        return f"""<article data-group="{a['cat']}" data-keywords="{e(keywords)}">
+    def card(a, searchable=False):
+        keywords = ''
+        if searchable:
+            words = [a['title'], a['summary'][0]]
+            for index, source in ((lang, search_words[code]), (0, search_words['en'])):
+                words += [CATEGORIES[a['cat']][index], *source['all'], *source[a['slug']]]
+            keywords = f' data-keywords="{e(", ".join(dict.fromkeys(words)))}"'
+        return f"""<article data-group="{a['cat']}"{keywords}>
 <a class="card" href="{link(a['slug'])}">{appicon(a)} {icon('right')}
-<h3>{e(app_title(a, short=True))}</h3><p>{e(a['summary'][lang])}</p></a></article>"""
+<h3>{e(app_title(a, short=True))}</h3>
+<p>{e(a['summary'][lang])}</p></a></article>"""
     if not app:
         landing(lang,card)
     listings = app_navi_badge(app,code) if app and 'appNavi' in app and not topic else ''
@@ -292,11 +304,11 @@ def write(lang, app=None, topic=None):
         title=tr("catalog")
         description=tr("catalogDesc")
         categories=''.join(f'<button type="button" data-category="{k}" aria-pressed="{str(k=="all").lower()}">{name[lang]}</button>' for k,name in CATEGORIES.items())
-        cards=''.join(map(card,APPS))
+        cards=''.join(card(a,searchable=True) for a in APPS)
         label=tr("search")
         body=hero(True)+f"""<section class="catalog" id="apps">
 <h2>{tr("browse")} <span id="results" aria-live="polite">{len(APPS)}</span></h2>
-<div class="controls" hidden><label>{icon('search')}<input type="search" id="search" placeholder="{label}" aria-label="{label}"></label>
+<div class="controls" hidden><label>{icon('search')}<input type="search" id="search" maxlength="100" placeholder="{label}" aria-label="{label}"></label>
 <div class="filters" role="group" aria-label="{tr("categories")}">{categories}</div></div>
 <div class="cards" id="catalog">{cards}</div>
 <div hidden id="empty">{tr("empty")} <button>{tr("clear")}</button></div></section>"""
@@ -478,11 +490,11 @@ def write(lang, app=None, topic=None):
 <title>{e(title)}</title><meta name="description" content="{e(description)}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(description)}"><meta property="og:type" content="{"article" if topic and slug in ("magnetometer", "skreela") else "website"}">
 {head}<link rel="icon" href="{asset}mark.svg"><link rel="preload" href="{asset}dm.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=23" defer></script>{''.join(map(js,ld))}
+<link rel="stylesheet" href="{asset}style.css?v=22"><script src="{asset}site.js?v=24" defer></script>{''.join(map(js,ld))}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
 <header><div class="wrap"><a class="brand" href="{home}"><img src="{asset}mark.svg" width="32" height="32" alt="diamond-dave" aria-hidden="true">diamond-dave</a>
-<nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#{guide_anchor}">{guide_title}</a><a href="{guide}#{help_anchor}">{tr("faq")}</a></nav>
+<nav><a href="{home}#apps">{tr("apps")}</a><a href="{guide}#{guide_anchor}">{guide_title}</a>{help_link}</nav>
 <div class="links">{switch(lang,lambda n: link(route,n))}
 <a class="play" href="/{PREFIX[lang]}">TechConsult Pro {icon('out')}</a></div></div></header>
 <main id="main" class="wrap">{body}</main><footer><div class="wrap"><strong>© diamond-dave</strong>{verification}<a href="/{PREFIX[lang]}">TechConsult Pro</a><a href="/sumfall/">SumFall 10</a><a href="{home}#apps">{tr("all")}</a><a href="{DEVELOPER}&amp;hl={play_language(code)}">Google Play {icon('out')}</a>{footer_extra}</div></footer></body></html>""",encoding='utf8')
@@ -513,7 +525,7 @@ def landing(lang, card):
 <meta property="og:type" content="website"><meta property="og:url" content="{canonical}">
 <link rel="icon" href="/apps/assets/mark.svg"><link rel="preload" href="/apps/assets/dm.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="/apps/assets/style.css?v=22"><link rel="stylesheet" href="/css/home.css?v=22">
-{referral_script("home")}<script src="/apps/assets/site.js?v=23" defer></script>{js(schema)}
+{referral_script("home")}<script src="/apps/assets/site.js?v=24" defer></script>{js(schema)}
 {(BASE/'site-tags.html').read_text()}
 {ANALYTICS}</head>
 <body><a class="skip" href="#main">{tr("skip")}</a>
