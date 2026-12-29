@@ -178,7 +178,7 @@
       "how": "Bật mã hóa truy vấn DNS. IP công khai không đổi."
     },
     "currency-converter": {
-      "summary": "Quy đổi hơn 160 loại tiền.",
+      "summary": "Quy đổi số tiền giữa 17 loại tiền tệ chính.",
       "how": "Nhập số tiền. Tỷ giá thực tế có thể khác."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Quay vòng để chọn bữa tối.",
-      "how": "Đặt sở thích và xem nguyên liệu."
+      "how": "Bắt đầu với các món có sẵn trên vòng quay, hoặc thêm món của bạn và xóa những món không muốn. Sau đó quay và chia sẻ kết quả."
     },
     "solwing-99": {
       "title": "Solwing 99: Vệ Binh Mặt Trời",

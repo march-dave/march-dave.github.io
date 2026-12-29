@@ -178,7 +178,7 @@
       "how": "Activez le chiffrement des requêtes DNS. Votre adresse IP publique reste la même."
     },
     "currency-converter": {
-      "summary": "Comparez plus de 160 devises.",
+      "summary": "Convertissez des montants entre 17 grandes devises.",
       "how": "Saisissez un montant. Les taux indicatifs peuvent différer du prix final."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Trouvez une idée de dîner avec la roue.",
-      "how": "Indiquez vos goûts puis consultez les ingrédients de la recette."
+      "how": "Commencez avec les plats déjà présents sur la roue, ou ajoutez les vôtres et supprimez ceux que vous ne voulez pas. Lancez la roue, puis partagez le résultat."
     },
     "solwing-99": {
       "title": "Solwing 99: Gardiens solaires",

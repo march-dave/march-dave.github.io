@@ -178,7 +178,7 @@
       "how": "Wähle einen Anbieter und verschlüssele DNS-Anfragen. Die öffentliche IP bleibt gleich."
     },
     "currency-converter": {
-      "summary": "Über 160 Währungen vergleichen.",
+      "summary": "Beträge zwischen 17 wichtigen Währungen umrechnen.",
       "how": "Gib einen Betrag ein. Der tatsächliche Kurs kann abweichen."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Am Rad drehen und Abendessen wählen.",
-      "how": "Lege Vorlieben fest und prüfe die Zutaten."
+      "how": "Starte mit den Gerichten auf dem Rad oder füge eigene hinzu und lösche, was du nicht möchtest. Dreh dann das Rad und teile das Ergebnis."
     },
     "solwing-99": {
       "title": "Solwing 99: Sonnenwächter",

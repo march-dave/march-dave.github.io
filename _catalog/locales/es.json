@@ -178,7 +178,7 @@
       "how": "Activa el servicio para cifrar las consultas entre el móvil y el servidor DNS. Tu IP pública se mantiene."
     },
     "currency-converter": {
-      "summary": "Compara importes en más de 160 divisas.",
+      "summary": "Convierte importes entre 17 divisas principales.",
       "how": "Elige dos divisas e introduce una cantidad. El tipo orientativo puede diferir del aplicado al pagar, incluidas las comisiones."
     },
     "auralynx": {
@@ -214,8 +214,8 @@
       "how": "Escribe un mensaje breve en modo texto o elige un color uniforme para iluminar con la pantalla."
     },
     "dinner-spinner": {
-      "summary": "Gira la ruleta para elegir una cena a tu gusto.",
-      "how": "Indica tus preferencias y gira la ruleta. Abre una receta y revisa qué ingredientes necesitas."
+      "summary": "Gira la ruleta para decidir qué cenar.",
+      "how": "Empieza con los platos que ya están en la ruleta, o añade los tuyos y elimina los que no quieras. Después, gírala y comparte el resultado."
     },
     "solwing-99": {
       "title": "Solwing 99: Guardianes Solares",

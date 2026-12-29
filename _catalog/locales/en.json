@@ -189,7 +189,7 @@
       "how": "Choose a resolver and enable the connection. DNS over HTTPS encrypts lookups between the phone and the resolver. It does not change your public IP address."
     },
     "currency-converter": {
-      "summary": "Compare amounts across more than 160 currencies.",
+      "summary": "Convert amounts between 17 major currencies.",
       "how": "Select the source and destination currencies, then enter an amount. The displayed rate is a reference and may differ from the rate and fees at checkout."
     },
     "auralynx": {
@@ -225,8 +225,8 @@
       "how": "For a sign someone can read across the room, choose text mode and enter a short message. Switch to a solid color for a simple screen light."
     },
     "dinner-spinner": {
-      "summary": "Spin a wheel for a dinner idea that fits your preferences.",
-      "how": "Set your food preferences before spinning. When a meal catches your eye, open the recipe and review the ingredients for your shopping list."
+      "summary": "Spin a wheel to decide what's for dinner.",
+      "how": "Start with the dishes already on the wheel, or add your own and delete any you don't want. Then spin and share the result."
     },
     "solwing-99": {
       "title": "Solwing 99: Space Shooter",

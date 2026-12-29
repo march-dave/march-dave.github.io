@@ -178,7 +178,7 @@
       "how": "Aktifkan enkripsi kueri DNS. IP publik tetap sama."
     },
     "currency-converter": {
-      "summary": "Konversi lebih dari 160 mata uang.",
+      "summary": "Konversi jumlah uang antara 17 mata uang utama.",
       "how": "Masukkan jumlah. Kurs transaksi bisa berbeda."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Putar roda untuk memilih makan malam.",
-      "how": "Atur selera dan periksa bahan resep."
+      "how": "Mulai dengan menu yang sudah ada di roda, atau tambahkan menu Anda sendiri dan hapus yang tidak diinginkan. Lalu putar roda dan bagikan hasilnya."
     },
     "solwing-99": {
       "title": "Solwing 99: Penjaga Surya",

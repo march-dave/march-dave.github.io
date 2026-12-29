@@ -179,7 +179,7 @@
       "how": "Attiva la cifratura delle richieste DNS. L’IP pubblico resta invariato."
     },
     "currency-converter": {
-      "summary": "Converti più di 160 valute.",
+      "summary": "Converti importi tra 17 valute principali.",
       "how": "Inserisci un importo. Il tasso effettivo può variare."
     },
     "auralynx": {
@@ -216,7 +216,7 @@
     },
     "dinner-spinner": {
       "summary": "Gira la ruota per scegliere la cena.",
-      "how": "Indica i tuoi gusti e controlla gli ingredienti."
+      "how": "Inizia con i piatti già presenti sulla ruota oppure aggiungi i tuoi ed elimina quelli che non vuoi. Poi gira la ruota e condividi il risultato."
     },
     "solwing-99": {
       "title": "Solwing 99: Guardiani solari",

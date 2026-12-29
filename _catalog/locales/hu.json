@@ -178,7 +178,7 @@
       "how": "Titkosítsd a DNS-kéréseket. A nyilvános IP-címed nem változik."
     },
     "currency-converter": {
-      "summary": "Több mint 160 pénznem átváltása.",
+      "summary": "Összegek átváltása 17 fontos pénznem között.",
       "how": "Írd be az összeget. A tényleges árfolyam eltérhet."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Vacsoraötlet a szerencsekerékről.",
-      "how": "Add meg az ízlésedet és nézd át a hozzávalókat."
+      "how": "Kezdd a keréken már szereplő ételekkel, vagy adj hozzá sajátokat, és töröld, amit nem szeretnél. Ezután pörgesd meg a kereket, és oszd meg az eredményt."
     },
     "solwing-99": {
       "summary": "Védd meg a Holdat, és győzz le 10 főellenséget ebben az offline űrlövöldében.",

@@ -178,7 +178,7 @@
       "how": "Criptează cererile DNS. IP-ul public rămâne același."
     },
     "currency-converter": {
-      "summary": "Convertește peste 160 de monede.",
+      "summary": "Convertește sume între 17 monede principale.",
       "how": "Introdu suma. Cursul real poate diferi."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Învârte roata pentru o idee de cină.",
-      "how": "Setează preferințele și verifică ingredientele."
+      "how": "Începe cu felurile de mâncare aflate deja pe roată sau adaugă altele și șterge-le pe cele pe care nu le vrei. Apoi învârte roata și distribuie rezultatul."
     },
     "solwing-99": {
       "summary": "Apără Luna și înfruntă 10 șefi în acest joc de lupte spațiale offline.",

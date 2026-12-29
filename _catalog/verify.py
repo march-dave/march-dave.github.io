@@ -548,6 +548,13 @@ for f,p in pages.items():
             translations[code]['apps'][key].get('title',apps[key]['title']) for key in order['apps']
         ],f
         assert [item['url'] for item in items]==[canonical+key+'/' for key in order['apps']],f
+# Every app needs links from other app pages, not only from the app list.
+for folder in languages:
+    prefix=f'/apps/{folder}/' if folder else '/apps/'
+    for slug in apps:
+        linking=[other for other in apps if other!=slug
+                 and f'{prefix}{slug}/' in pages[site/prefix.strip('/')/other/'index.html'].links]
+        assert len(linking)>=3,(folder,slug,linking)
 game=Audit()
 game.feed((site/'sumfall/index.html').read_text())
 assert analytics not in (site/'sumfall/index.html').read_text()

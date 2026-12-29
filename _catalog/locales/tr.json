@@ -178,7 +178,7 @@
       "how": "DNS sorgularını şifrele. Genel IP adresin değişmez."
     },
     "currency-converter": {
-      "summary": "160’tan fazla para birimini dönüştür.",
+      "summary": "Tutarları 17 önemli para birimi arasında dönüştür.",
       "how": "Tutarı gir. Gerçek kur farklı olabilir."
     },
     "auralynx": {
@@ -215,7 +215,7 @@
     },
     "dinner-spinner": {
       "summary": "Akşam yemeği için çarkı çevir.",
-      "how": "Tercihlerini belirle ve tarifin malzemelerine bak."
+      "how": "Çarktaki hazır yemeklerle başla ya da kendi yemeklerini ekleyip istemediklerini sil. Ardından çarkı çevir ve sonucu paylaş."
     },
     "solwing-99": {
       "title": "Solwing 99: Güneş Muhafızları",
