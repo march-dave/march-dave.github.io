@@ -289,7 +289,6 @@ def write(lang, app=None, topic=None):
         display_name=app_title(app, short=True)
         name=e(display_name)
         images=screenshots(app,code)
-        title=display_name+' · '+CATEGORIES[app['cat']][lang]+' · diamond-dave'
         description=app['summary'][lang]
         if slug=='ble-finder':
             title=tr("bleTitle")
@@ -326,7 +325,7 @@ def write(lang, app=None, topic=None):
                 images = [images[magnetometer.GUIDES[topic][0]]]
         else:
             details = locale['apps'][slug]
-            title = details.get('pageTitle', title)
+            title = details.get('pageTitle') or f"{display_name} · {details.get('tagline') or description.rstrip('.。।')}"
             intro = details.get('intro', description)
             free_use = details.get('freeUse')
             offer = ''

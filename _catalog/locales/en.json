@@ -95,26 +95,32 @@
     },
     "ar-measure-toolbox": {
       "summary": "Estimate distances and trace paths with your camera.",
+      "tagline": "Measure distance with your phone camera",
       "how": "On ARCore phones, scan a surface and tap points along a path. In Lite Mode, calibrate with a known length such as the short side of A4 paper. Keep the reference and target on the same plane. Check critical dimensions with a ruler."
     },
     "flight-beacon": {
       "summary": "See which planes are flying overhead on a live map.",
+      "tagline": "Live map of planes flying overhead",
       "how": "Start with the area around you and select a plane on the map to see its flight details. Which aircraft appear depends on the available flight data."
     },
     "tunowave-radio": {
       "summary": "Listen to live radio stations from around the world.",
+      "tagline": "World radio app with a sleep timer",
       "how": "Search for a station by name, country or genre. Save a favorite for tomorrow and set the sleep timer if you listen at night. Playback needs an internet connection."
     },
     "clap-finder": {
       "summary": "Clap or whistle to make your misplaced phone respond.",
+      "tagline": "Find your phone by clapping or whistling",
       "how": "Turn detection on before putting your phone down. Try a clap or whistle from across the room, adjust the microphone sensitivity, and choose a sound, light or vibration alert."
     },
     "opendocs": {
       "summary": "Read PDFs, spreadsheets and Office documents on Android.",
+      "tagline": "PDF, Word and Excel reader for Android",
       "how": "Choose a PDF, DOCX, spreadsheet or PPTX file, or browse a folder you select. OpenDocs remembers recent files so you can return to a document without signing in."
     },
     "chef-scan": {
       "summary": "Turn a food photo into an editable recipe.",
+      "tagline": "Turn a food photo into a recipe",
       "screenLabels": [
         "A food photo turned into a grilled beef salad recipe for two",
         "Saved recipe with options to correct the dish or choose another photo",
@@ -124,6 +130,7 @@
     },
     "mosquito-detect-compass": {
       "summary": "Explore high-frequency sounds with a compass display.",
+      "tagline": "High-frequency sound compass for fun",
       "how": "Open the sound display and compare peaks as you turn the phone. Microphone response varies by model. This is an entertainment demo and cannot confirm whether a mosquito is nearby."
     },
     "magnetometer": {
@@ -132,38 +139,47 @@
     },
     "magnifier-pro": {
       "summary": "Zoom in on tiny print and freeze the view to read it.",
+      "tagline": "Magnifying glass app for small print",
       "how": "Aim the camera at a label, adjust the zoom, then freeze the frame. You can move the phone back to a comfortable reading position without losing your place."
     },
     "toronto-transit-tracker": {
       "summary": "Plan a TTC trip and check Toronto transit service.",
+      "tagline": "TTC trip planner and service updates",
       "how": "Find a stop on the map and plan a trip from your starting point. Check service updates before leaving. This is an independent app, unaffiliated with the TTC and the City of Toronto."
     },
     "echonote": {
       "summary": "Record voice notes and turn them into readable summaries.",
+      "tagline": "Voice notes with transcripts and summaries",
       "how": "Record a thought, generate a transcript, then choose the language for your summary. Check names and numbers against the recording before sharing notes."
     },
     "spectrum-meter": {
       "summary": "Compare the color temperature of different light sources.",
+      "tagline": "Light meter for lux and color temperature",
       "how": "Point the camera at the same neutral surface under two lights. Compare the estimated color temperature and CIE coordinates. Results depend on the phone camera and lighting."
     },
     "course-compass": {
       "summary": "Check your heading or follow your GPS course.",
+      "tagline": "Compass app with GPS direction",
       "how": "With a compass sensor you can check your heading while standing still. On phones without one, move outdoors so GPS can estimate your direction of travel."
     },
     "lunacycle": {
       "summary": "Keep a personal cycle calendar on your phone.",
+      "tagline": "Period tracker and cycle calendar",
       "how": "Mark the first and last days of a period and add notes on symptoms. Cycle predictions are estimates based on your entries. Your log stays on your phone."
     },
     "atomic-habit-tracker": {
       "summary": "Keep track of a daily habit and see your streak.",
+      "tagline": "Daily habit and streak tracker",
       "how": "Start with one habit you can do today. Mark it complete, then open the monthly calendar to compare your current streak with your best one."
     },
     "timebeacon": {
       "summary": "Count down to trips, birthdays and other milestones.",
+      "tagline": "Countdown app for trips and birthdays",
       "how": "Choose a date and time for each event and assign a color or emoji. Add a reminder for the events you want to hear about in advance."
     },
     "wifipulse-launcher": {
       "summary": "Check Wi-Fi strength, speed and latency in one place.",
+      "tagline": "Wi-Fi signal and speed test app",
       "how": "Check the Wi-Fi reading in dBm in two rooms, then run a speed test in each. The wireless link speed and the actual internet download speed can be different."
     },
     "skreela": {
@@ -178,67 +194,83 @@
     },
     "sweep-pulse": {
       "summary": "Review files in a chosen folder and check battery status.",
+      "tagline": "Find temporary files and check your battery",
       "how": "Choose a folder to scan. Review the temporary files, logs and installers in the results, then select only the files you intend to remove."
     },
     "prismmonitor": {
       "summary": "Track battery, CPU and memory readings in live charts.",
+      "tagline": "Live battery and memory charts",
       "how": "Look at a chart before and after opening a demanding app. Compare CPU activity, battery temperature and memory use to see what changed."
     },
     "nimbus-securedns": {
       "summary": "Choose a DNS provider and use DNS over HTTPS.",
+      "tagline": "DNS over HTTPS app for Android",
       "how": "Choose a resolver and enable the connection. DNS over HTTPS encrypts lookups between the phone and the resolver. It does not change your public IP address."
     },
     "currency-converter": {
       "summary": "Convert amounts between 17 major currencies.",
+      "tagline": "Convert 17 major currencies",
       "how": "Select the source and destination currencies, then enter an amount. The displayed rate is a reference and may differ from the rate and fees at checkout."
     },
     "auralynx": {
       "summary": "Compare pitch and movement in short voice sessions.",
+      "tagline": "Compare voice pitch and hand movement",
       "how": "Read a baseline phrase, then answer a prompt and compare pitch, energy and hand movement. The results are for reflection and cannot determine emotions or truthfulness."
     },
     "sonic-mask-voice": {
       "summary": "Try different voice effects on a recording or typed text.",
+      "tagline": "Voice changer with robot and echo effects",
       "how": "Record a line or type it out, then try a robot voice or echo. Adjust the effect strength and save the version you like to your library."
     },
     "vibe-deckfuse": {
       "summary": "Mix two tracks with a crossfader, EQ and effects.",
+      "tagline": "DJ mixer app with two decks",
       "how": "Load a track from your device into each deck. Move the crossfader to practice a transition, then add a loop or an echo to one side."
     },
     "quickdock-home": {
       "summary": "Set up a home screen with large, readable tiles.",
+      "tagline": "Home screen launcher with large tiles",
       "how": "Choose your favorite apps and adjust tile and text sizes to fit your screen. Select a city for the weather card if you prefer to keep location access off."
     },
     "vibe-edgeaura": {
       "summary": "Add colorful edge lights to your wallpaper.",
+      "tagline": "Edge lighting live wallpaper",
       "how": "Pick a wallpaper and adjust the glow around its edges. For a seasonal look, open Magical Scenes and choose Holiday Lights."
     },
     "vibe-screen": {
       "summary": "Preview wallpapers for your home and lock screens.",
+      "tagline": "Wallpapers for home and lock screens",
       "how": "Open a full-screen preview before applying the image to your home screen, lock screen or both. You can feel the selection through tap feedback."
     },
     "vibe-volt": {
       "summary": "Customize the charging screen and review past sessions.",
+      "tagline": "Charging screen themes and charging history",
       "how": "Choose a charging theme and connect the charger. Check the battery percentage and compare recent sessions on the charging dashboard."
     },
     "ray-craft": {
       "summary": "Use the flashlight or display colors, shapes and text.",
+      "tagline": "Flashlight, screen light and text sign",
       "how": "For a sign someone can read across the room, choose text mode and enter a short message. Switch to a solid color for a simple screen light."
     },
     "dinner-spinner": {
       "summary": "Spin a wheel to decide what’s for dinner.",
+      "tagline": "Spin a food wheel to choose dinner",
       "how": "Start with the dishes already on the wheel, or add your own and delete any you don’t want. Then spin and share the result."
     },
     "solwing-99": {
       "title": "Solwing 99: Space Shooter",
       "summary": "Defend the Moon and take on 10 bosses in an offline space shooter.",
+      "tagline": "Offline arcade game with 10 bosses",
       "how": "Hold the screen to fire your laser and drag to dodge incoming shots. In Arcade mode, shoot down 99 ships in each mission to draw out the flagship."
     },
     "partynaut": {
       "summary": "Pass one phone around for quick party games.",
+      "tagline": "Party games on one phone",
       "how": "Add the players and choose a short challenge. Try drawing the roundest circle, then pass the phone to the next player to compare results."
     },
     "sumfall-10": {
       "summary": "Clear number blocks by making a total of ten.",
+      "tagline": "Make-ten number puzzle game",
       "screenLabels": [
         "Start menu with Endless and Daily modes and best scores",
         "A falling 3 and its landing spot with two blocks left to play",
@@ -248,14 +280,17 @@
     },
     "memory-card-game": {
       "summary": "Find matching pairs at your own pace.",
+      "tagline": "Card matching game without a timer",
       "how": "Turn over two cards and remember their positions if they differ. Take as much time as you need to find the pairs."
     },
     "coin-flip": {
       "summary": "Make a quick choice with a virtual coin toss.",
+      "tagline": "Heads or tails coin toss app",
       "how": "Assign an option to heads and another to tails. Tap the coin to settle who goes first or which movie to watch."
     },
     "fart-app": {
       "summary": "Play a silly sound effect with one tap.",
+      "tagline": "One-tap fart sound button",
       "how": "Set the media volume to a comfortable level and tap the button to play the sound. Tap again to repeat it."
     }
   },

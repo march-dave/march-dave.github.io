@@ -55,6 +55,10 @@ languages={('' if k=='en' else k.lower()):k for k in names}
 translations={code:json.loads((root/'locales'/f'{code}.json').read_text()) for code in names}
 order=json.loads((root/'order.json').read_text())
 anchors=order['faq']
+for code,copy in translations.items():
+    taglines=[a['tagline'] for a in copy['apps'].values() if 'tagline' in a]
+    assert len(set(taglines))==len(taglines),code
+    assert not [t for t in taglines if t!=t.strip() or t[-1:] in '.。।' or ' · ' in t],code
 assert len(anchors)==16
 def check_faq(doc,code):
     assert list(doc.faq)==anchors,code
@@ -522,9 +526,10 @@ for f,p in pages.items():
                 assert '/apps/assets/free-use.css' in p.links,f
                 assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
             assert p.ld[0]['description']==description and copy['how'],f
-            if 'pageTitle' in copy:
-                assert '<title>'+escape(copy['pageTitle'])+'</title>' in f.read_text(),f
-                assert [d['content'] for k,d in p.tags if d.get('property')=='og:title']==[copy['pageTitle']],f
+            tagline=copy.get('tagline') or copy['summary'].rstrip('.。।')
+            page_title=copy.get('pageTitle') or f"{copy.get('title',a['name'])} · {tagline}"
+            assert '<title>'+escape(page_title)+'</title>' in f.read_text(),f
+            assert [d['content'] for k,d in p.tags if d.get('property')=='og:title']==[page_title],f
             assert len(p.ld[0]['screenshot'])==a['count']
             if code=='en' and slug in ('chef-scan','sumfall-10'):
                 assert 'screenLabels' in copy,f
