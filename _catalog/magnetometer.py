@@ -40,6 +40,26 @@ def example(m):
 </div></section>"""
 
 
+def overview(locale, home, icon):
+    # Features, steps and common questions for the languages that have these texts.
+    m, ui = locale['magnetometer'], locale['ui']
+    if 'overview' not in m:
+        return ''
+    copy = m['overview']
+    def rows(key):
+        return ''.join(f'<li>{e(row)}</li>' for row in copy[key])
+    def related(key):
+        return f'<a class="watch" href="{home}{key}/">{e(m["guides"][key]["title"])} {icon("right")}</a>' if key else ''
+    questions = ''.join(f'<div><h3>{e(q["question"])}</h3><p>{e(q["answer"])}</p>{related(q.get("topic"))}</div>'
+                        for q in copy['questions'])
+    return f"""
+<section class="mag-use">
+<div><h2>{e(copy['shows'])}</h2><ul>{rows('points')}</ul></div>
+<div><h2>{e(copy['use'])}</h2><ol>{rows('steps')}</ol></div>
+</section>
+<section class="mag-next" id="faq"><h2>{e(ui['questions'])}</h2><div>{questions}</div></section>"""
+
+
 def render(locale, topic, home, images, badge, button, languages, zoom, icon):
     m, ui = locale['magnetometer'], locale['ui']
     items = m['guides']
@@ -61,7 +81,7 @@ def render(locale, topic, home, images, badge, button, languages, zoom, icon):
 <div class="actions">{button}<a href="#topics" class="btn sub">{e(m['topics'])} ↓</a></div>
 {languages}</div>
 <figure><div class="mag-gallery">{shot(0)}{shot(1)}{shot(2)}</div>{caption}</figure>
-</section>{index}{example(m)}"""
+</section>{overview(locale, home, icon)}{index}{example(m)}"""
     item = items[topic]
     number, (source, href), related = GUIDES[topic]
     notes = ''.join(f'<li>{e(point)}</li>' for point in item['points'])

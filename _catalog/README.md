@@ -135,6 +135,15 @@ links to the same guide in that language, except the current selection.
 The check uses only predefined choices, without Bluetooth, location or storage.
 All tutorials and FAQs remain readable without JavaScript.
 
+A guide can open with the maker's own steps. Give its texts an `official`
+block (heading, steps, note and the labels of two links), the heading `nearby`
+for the BLE Finder steps and a list of `questions`, and add the maker's finder
+to `ble.FINDERS`. A question can name a related guide in `topic`. English has
+these texts for AirPods and Galaxy Buds. Compare each step with the maker's
+current help page before you change or translate it. An optional `searchTitle`
+replaces the title in search results, browser tabs and shared links. The
+heading on the page and the links to it keep `title`.
+
 The 1.2.3 screenshots are lossless WebP copies of the ad-free Android captures
 with sample device names and signals. Use the lowercase website language code
 in `apps/assets/ble-finder/<code>-123-<number>.webp`. The four images show
@@ -168,6 +177,10 @@ of magnitude 50 µT. Their difference has magnitude 100 sin(angle/2) µT.
 It illustrates the effect of orientation on a vector baseline. It neither
 reads sensors nor simulates a particular object. The questions, answers,
 references, navigation and Play links work without JavaScript.
+
+An optional `overview` block adds the features, the steps, common questions
+and a search title to the overview page. Only English has it. Check each
+statement against the app and its Play listing.
 
 Use the website GA4 event `magnetometer_play_click` and group by page path
 or Link URL. Each Play URL carries `utm_campaign=magnetometer` and

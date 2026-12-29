@@ -32,7 +32,8 @@ by_slug = {app['slug']: app for app in data}
 assert set(by_slug)==set(order['apps']) and len(data)==len(by_slug)
 for code,locale in zip(CODES,locales):
     for section in ('ui','apps','faq','categories','ble','magnetometer'):
-        assert set(locale[section])==set(locales[0][section]), (code, section)
+        # Only the longer Magnetometer overview is optional.
+        assert set(locale[section])-{'overview'}==set(locales[0][section])-{'overview'}, (code, section)
     assert set(locale['ble']['guides'])==set(ble.GUIDES), code
     assert set(locale['magnetometer']['guides'])==set(magnetometer.GUIDES), code
     assert set(locale['apps'])==set(by_slug)
@@ -164,6 +165,8 @@ def write(lang, app=None, topic=None):
     if slug in ('magnetometer','skreela'):
         guide = link(slug)
         guide_title, guide_anchor, help_anchor = e(app['name']), 'main', 'topics'
+        if slug == 'magnetometer' and 'overview' in locale[slug]:
+            help_anchor = 'faq'
     def app_title(a, short=False):
         return locale['apps'][a['slug']].get('title', a['name'] if short else a['title'])
     def appicon(a):
@@ -297,7 +300,7 @@ def write(lang, app=None, topic=None):
             if topic:
                 images = [ble.shot(ble_locale, ble.GUIDES[topic][1])]
                 copy = locale['ble']['guides'][topic]
-                title = copy['title']+' | BLE Finder'
+                title = copy.get('searchTitle', copy['title'])+' | BLE Finder'
                 description = copy['lead']
                 body = ble.article(locale, ble_locale, topic, guide, store(BLE), app_languages(BLE), zoom, icon, demo)
                 body += ble.topics(locale, guide, icon, topic)
@@ -313,7 +316,8 @@ def write(lang, app=None, topic=None):
             body = skreela.render(code,topic,guide,images,appicon(app),store(app),app_languages(app),listings,zoom,icon,tr)
         elif slug=='magnetometer':
             m = locale['magnetometer']
-            title, description = 'Magnetometer | '+m['headline'], m['intro']
+            title = m.get('overview', {}).get('searchTitle', 'Magnetometer | '+m['headline'])
+            description = m['intro']
             overview_description = m['intro']
             if topic=='sensor-check':
                 screen_code = code.lower() if code in app['languages'] else 'en'
@@ -418,7 +422,7 @@ def write(lang, app=None, topic=None):
     # should not count as a visit to BLE Finder.
     head += referral_script((topic or 'overview') if app else 'catalog', app or BLE)
     if slug == 'ble-finder':
-        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=3"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
+        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=4"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
     if slug in ('magnetometer','skreela'):

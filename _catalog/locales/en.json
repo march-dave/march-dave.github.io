@@ -383,13 +383,89 @@
     "guides": {
       "galaxy-buds": {
         "title": "Find lost Galaxy Buds",
-        "lead": "If you set up Samsung Find, select your Buds and check when the map last updated.",
-        "tip": "At that spot, check pockets and the charging case. Some models stop broadcasting inside it. Try a scan only for a nearby, active bud."
+        "searchTitle": "Find lost Galaxy Buds: ring them or check the map",
+        "lead": "Ring your Buds while they are connected. A Galaxy phone can also show where they were last seen. If they are nearby, you can follow their Bluetooth signal.",
+        "official": {
+          "heading": "Make them ring first",
+          "steps": [
+            "On a Galaxy phone, open Samsung Find, tap Devices and choose your Buds. On another Android phone, open the Galaxy Wearable app and tap Find My Earbuds.",
+            "Tap Ring if you see it, then Start and Play sound. Walk around and listen.",
+            "No sound? If you see a map, check where the Buds are or were last seen. If not, go back to where you last used them."
+          ],
+          "note": "Ring works only while the Buds are connected to your phone by Bluetooth. Menu names can differ by phone and app version.",
+          "open": "Open the Samsung Find website",
+          "source": "Samsung’s guide"
+        },
+        "nearby": "Search nearby with BLE Finder",
+        "tip": "Go to the last place on the map or where you last used them. Check pockets and the charging case. Some models stop broadcasting inside the case, so a scan can only pick up a bud that is active and nearby.",
+        "questions": [
+          {
+            "question": "Will Galaxy Buds ring inside the charging case?",
+            "answer": "Samsung UK says only Buds3 and Buds4 ring inside the case. Other models ring only outside it. With Buds FE, Buds2 and earlier, Samsung’s nearby search does not work inside the case either."
+          },
+          {
+            "question": "What if they are out of range or the battery is empty?",
+            "answer": "They cannot ring, but a Galaxy phone can show the last place they were connected or seen. With Offline finding turned on, other Galaxy devices can help locate many models. Samsung says they cannot be located if the earbuds and the case are both completely empty."
+          },
+          {
+            "question": "What if only one earbud is missing?",
+            "answer": "For Buds3 and Buds3 Pro, Samsung Find has a switch for the left or right earbud. Choose the missing one, then tap Ring.",
+            "topic": "one-earbud"
+          },
+          {
+            "question": "Can I look for them without my phone?",
+            "answer": "Yes. Sign in to the Samsung Find website with your Samsung account to see your Buds on the map. Buds used only with another brand of phone may not be listed. Turn on “Notify me when it’s found” to get an email when they are located."
+          },
+          {
+            "question": "Can I find the charging case without the earbuds in it?",
+            "answer": "No. Samsung says the location of the case alone cannot be checked."
+          }
+        ]
       },
       "airpods-android": {
-        "title": "Find AirPods with an Android phone",
-        "lead": "If your AirPods were linked to your Apple Account, first check iCloud.com/find in a browser.",
-        "tip": "On Android, compare nearby signals only if you can identify your AirPods. BLE Finder cannot access Apple’s map or confirm ownership."
+        "title": "Find lost AirPods with an Android phone",
+        "lead": "Sign in at iCloud.com/find in your browser to see your AirPods on a map and play a sound. If they are nearby, you can also follow their Bluetooth signal.",
+        "official": {
+          "heading": "Start with Apple’s website",
+          "steps": [
+            "Open iCloud.com/find in your phone’s browser and sign in to your Apple Account.",
+            "Select All Devices, then your AirPods. The map shows where they are or their last known location.",
+            "If you are close to that spot, select Play Sound and listen. The AirPods must be out of their case."
+          ],
+          "note": "Your AirPods appear there only if they were paired with an iPhone or iPad signed in to your Apple Account, with Find My turned on before you lost them.",
+          "open": "Open iCloud.com/find",
+          "source": "Apple’s guide"
+        },
+        "nearby": "Search nearby with BLE Finder",
+        "tip": "Go to the place where you last used them. BLE Finder picks up Bluetooth signals around your phone. It cannot open Apple’s map or confirm whose AirPods they are.",
+        "questions": [
+          {
+            "question": "Why don’t my AirPods show up at iCloud.com/find?",
+            "answer": "They must have been paired with an iPhone or iPad signed in to your Apple Account. AirPods that you used only with an Android phone are not listed. Go back to where you last had them and search nearby."
+          },
+          {
+            "question": "What if the map says “Offline” or “No location found”?",
+            "answer": "The AirPods are out of range or need charging. You may still see their last known location for up to 24 hours, but a sound cannot play until they are back online. Select “Notify me when found” to get an email when that happens."
+          },
+          {
+            "question": "What if the sign-in code goes to an Apple device I don’t have?",
+            "answer": "Apple lets you open Find Devices without the two-factor code. Select the Find Devices button at the bottom of the window."
+          },
+          {
+            "question": "What if only one AirPod is missing?",
+            "answer": "On most models, Apple’s map shows one separated AirPod at a time. Pick up the one it shows, put it in the case and refresh the map to look for the other. While the sound plays, you can mute the left or right one.",
+            "topic": "one-earbud"
+          },
+          {
+            "question": "Can I find the charging case?",
+            "answer": "Apple’s map also shows the case of AirPods 4 (ANC), AirPods 5 with Wireless Charging Case, AirPods Pro 2 and AirPods Pro 3. You cannot play a sound on the case from iCloud.com."
+          },
+          {
+            "question": "How do I recognize my AirPods in BLE Finder?",
+            "answer": "The app shows the name a device sends or the one your phone knows. Otherwise the row says “Unnamed device” with an ID. Nothing marks an unnamed row as AirPods, so compare how the signals change as you walk.",
+            "topic": "unnamed-device"
+          }
+        ]
       },
       "one-earbud": {
         "title": "Find one missing earbud",
@@ -424,8 +500,45 @@
     }
   },
   "magnetometer": {
-    "headline": "Read magnetic fields on Android",
-    "intro": "See how the magnetic field changes as you move your phone. Follow the reading in µT and the graph side by side. Live readings require a magnetic field sensor.",
+    "headline": "Magnetometer app for Android",
+    "intro": "See what your phone’s magnetic field sensor reads: live µT values, the X, Y and Z axes, a compass heading and a graph. The app is free and shows ads.",
+    "overview": {
+      "searchTitle": "Magnetometer app for Android | Live magnetic field in µT",
+      "shows": "What you get",
+      "points": [
+        "Total field and field change in µT, with separate X, Y and Z values",
+        "A compass heading and a graph of recent readings",
+        "Sound and vibration alerts that speed up as the signal gets stronger, with a threshold you can adjust",
+        "The name, range and resolution of the sensor in your phone"
+      ],
+      "use": "How to take a reading",
+      "steps": [
+        "Move away from metal and magnets. Take off a magnetic case.",
+        "Hold the phone still and tap “Re-zero here” to set the zero point.",
+        "Keep the phone facing the same way and move it slowly. A stronger signal turns the ring red and raises the graph."
+      ],
+      "questions": [
+        {
+          "question": "Does my phone have a magnetic field sensor?",
+          "answer": "Most Android phones and tablets have a magnetometer, but Android does not require one. Without it, the app shows “Magnetometer not supported” and offers a demo mode with simulated values.",
+          "topic": "sensor-check"
+        },
+        {
+          "question": "What is a normal reading?",
+          "answer": "Away from metal and magnets, the total field should be close to the Earth’s own field, which is roughly 25 to 65 µT depending on where you are. A much higher value usually means that a magnet or steel is close to the phone.",
+          "topic": "microtesla"
+        },
+        {
+          "question": "What can the app detect?",
+          "answer": "It responds to magnets, iron and magnetic steel. It cannot find gold, silver, copper or aluminum, and it does not replace a professional metal detector.",
+          "topic": "metal-detection"
+        },
+        {
+          "question": "Is the app free?",
+          "answer": "Yes. It is free to install and has no in-app purchases. It shows ads. You need Android 7.0 or later."
+        }
+      ]
+    },
     "topics": "Magnetometer guides",
     "caption": "English app screens with simulated readings.",
     "dial": "Field change and heading",

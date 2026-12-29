@@ -15,6 +15,11 @@ GUIDES = {
     'unnamed-device': ('M4 20V8m-3 3 3-3 3 3m5-7v16m5-9 3 3 3-3m-3 3V4', '02', ('name','saved'), None),
     'free-scanner': ('M6 12h2l2-4 4 8 2-4h2M3 8V4h4m10 0h4v4m0 8v4h-4M7 20H3v-4', '01', ('permissions','price'), None),
 }
+# The maker's own finder, for guides whose texts begin with the maker's steps.
+FINDERS = {
+    'galaxy-buds': 'https://samsungfind.samsung.com/',
+    'airpods-android': 'https://www.icloud.com/find',
+}
 
 
 def shot(code, number):
@@ -62,11 +67,26 @@ stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"><path d="{path
             f'<div>{"".join(cards)}</div></section>')
 
 
+def text(value):
+    # Automatic hyphenation would add a hyphen to the address at the end of a line.
+    return e(value).replace('iCloud.com/find', '<span class="ble-address">iCloud.com/find</span>')
+
+
+def numbered(steps):
+    items = ''
+    for html in map(text, steps):
+        # Each step is a flex row, so a step with markup needs a box of its own.
+        items += f'<li><span>{html}</span></li>' if '<' in html else f'<li>{html}</li>'
+    return f'<ol>{items}</ol>'
+
+
 def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo):
     ui = locale['ui']
-    copy = locale['ble']['guides'][topic]
+    guides = locale['ble']['guides']
+    copy = guides[topic]
+    official = copy.get('official')
     _, number, keys, help_link = GUIDES[topic]
-    faqs = [locale['faq'][key] for key in keys]
+    faqs = copy.get('questions', []) + [locale['faq'][key] for key in keys]
     if topic == 'signal-strength':
         steps = (locale['faq']['rssi']['answer'], copy['tip'], ui['gaugeBody'])
     elif topic == 'device-not-showing':
@@ -74,23 +94,32 @@ def article(locale, code, topic, guide, button, app_languages, zoom, icon, demo)
     elif topic in ('unnamed-device', 'free-scanner'):
         steps = (ui['scanBody'], copy['tip'], ui['saveBody'])
     elif topic in ('one-earbud', 'airpods-android', 'smartwatch'):
-        steps = (copy['tip'], ui['scanBody'], locale['ble']['guides']['unnamed-device']['tip'])
+        steps = (copy['tip'], ui['scanBody'], guides['unnamed-device']['tip'])
     else:
         steps = (copy['tip'], ui['scanBody'], ui['gaugeBody'])
-    questions = ''.join(f'<h3>{e(q["question"])}</h3><p>{e(q["answer"])}</p>' for q in faqs)
+    def related(key):
+        return f'<a class="watch" href="{guide}{key}/">{e(guides[key]["title"])} {icon("right")}</a>' if key else ''
+    questions = ''.join(f'<h3>{text(q["question"])}</h3><p>{text(q["answer"])}</p>{related(q.get("topic"))}' for q in faqs)
     reference = ''
-    if help_link:
+    if official:
+        reference = f"""
+<h2>{e(official['heading'])}</h2>
+{numbered(official['steps'])}
+<p class="ble-limit">{text(official['note'])}</p>
+<div class="ble-links"><a class="watch" href="{FINDERS[topic]}">{e(official['open'])} {icon('out')}</a>
+<a class="watch" href="{help_link[1]}">{e(official['source'])} {icon('out')}</a></div>"""
+    elif help_link:
         source, href = help_link
         reference = f'<a class="watch" href="{href}"><bdi>{source}</bdi> {icon("out")}</a>'
     alt = copy['title'] if number == '02' else ui[{'01':'scan','03':'strong','04':'save'}[number]]
     screenshot = zoom('/apps/assets/'+shot(code,number), 'BLE Finder · '+alt)
     return f"""
-<article class="ble-article">
+<article class="ble-article{' ble-long' if official else ''}">
 <div class="ble-reading">
 <a class="ble-parent" href="{guide}">{e(ui["guide"])}</a>
-<h1>{e(copy['title'])}</h1><p class="intro">{e(copy['lead'])}</p>{reference}
-<h2>{e(ui['how'])}</h2>
-<ol>{''.join('<li>'+e(text)+'</li>' for text in steps)}</ol>
+<h1>{e(copy['title'])}</h1><p class="intro">{text(copy['lead'])}</p>{reference}
+<h2>{e(copy['nearby'] if official else ui['how'])}</h2>
+{numbered(steps)}
 <p class="ble-limit">{e(ui['conditions'])}</p>
 <div class="actions">{button}<a class="watch" data-ble-check hidden href="{guide}#check">{e(locale['ble']['check'])} {icon("right")}</a><noscript><a class="watch" href="{guide}#guide">{e(ui['guide'])}</a></noscript></div>
 {app_languages}</div>

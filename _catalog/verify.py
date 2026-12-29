@@ -75,6 +75,16 @@ def check_faq(doc,code):
             if code.startswith('zh-'): assert re.search('[一-鿿]',text)
         assert q.startswith('¿')==(code=='es'),(code,key,q)
         assert len({loc['faq'][key]['answer'] for loc in translations.values()})==len(names),key
+def check_questions(questions,topics,text,render,f):
+    assert questions and len({q['question'] for q in questions})==len(questions),f
+    for q in questions:
+        assert set(q)-{'topic'}=={'question','answer'} and q['question'].endswith(('?', '？', '؟')),(f,q)
+        assert q['answer'].strip() and not q['answer'].endswith(('?', '？', '؟')),(f,q)
+        assert f"<h3>{render(q['question'])}</h3><p>{render(q['answer'])}</p>" in text,(f,q)
+        if 'topic' in q:
+            # The list of all guides links there too, so look right after the answer.
+            after=text.split(f"<p>{render(q['answer'])}</p>",1)[1]
+            assert q['topic'] in topics and re.match(rf'<a class="watch" href="/apps/[^"]*/{q["topic"]}/">',after),(f,q)
 analytics=(root/'analytics.html').read_text()
 verification=(root/'site-tags.html').read_text()
 policies={}
@@ -250,7 +260,18 @@ for f,p in pages.items():
         text=f.read_text()
         links=[d['data-mag-topic'] for k,d in p.tags if 'data-mag-topic' in d]
         assert set(links)==set(magnetometer.GUIDES)-{topic} and len(links)==len(set(links)),f
-        assert all(v.strip() for k,v in m.items() if k!='guides'),code
+        assert all(v.strip() for k,v in m.items() if k not in ('guides','overview')),code
+        more=None if topic else m.get('overview')
+        assert ('faq' in p.ids)==('class="mag-use"' in text)==bool(more),f
+        if more:
+            assert set(more)=={'searchTitle','shows','points','use','steps','questions'},f
+            rows=[more['shows'],*more['points'],more['use'],*more['steps']]
+            assert all(row.strip() and escape(row) in text for row in rows) and len(set(rows))==len(rows),f
+            check_questions(more['questions'],magnetometer.GUIDES,text,escape,f)
+        if not topic:
+            page_title=more['searchTitle'] if more else 'Magnetometer | '+m['headline']
+            assert f'<title>{escape(page_title)}</title>' in text,f
+            assert f"<h1>{escape(m['headline'])}</h1><p>{escape(m['intro'])}</p>" in text,f
         assert 'topics' in p.ids and escape(m['caption']) in text,f
         model=topic in (None,'microtesla','compass-calibration','not-working')
         assert ('angle' in p.ids)==('example' in p.ids)==model,f
@@ -284,7 +305,7 @@ for f,p in pages.items():
         assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js?v=2')==int(catalog and slug in ('','ble-finder')),f
-    for resource in ('guide.css?v=3','guide.js?v=2'):
+    for resource in ('guide.css?v=4','guide.js?v=2'):
         assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
     ble_locale = code if code in apps['ble-finder']['languages'] else 'en'
     if catalog and not slug:
@@ -305,10 +326,31 @@ for f,p in pages.items():
         assert sources==[ble_assets+f'{ble_locale.lower()}-123-{n}.webp' for n in screen_ids],f
         if topic:
             content=strings['guides'][topic]
-            assert set(content)=={'title','lead','tip'} and all(v.strip() for v in content.values()),f
+            assert all(content[key].strip() for key in ('title','lead','tip')),f
             for key,value in content.items():
                 if code!='en':
-                    assert value!=translations['en']['ble']['guides'][topic][key],(code,topic,key)
+                    assert value!=translations['en']['ble']['guides'][topic].get(key),(code,topic,key)
+            text=f.read_text()
+            page_title=content.get('searchTitle',content['title'])+' | BLE Finder'
+            assert f'<title>{escape(page_title)}</title>' in text,f
+            assert f"<h1>{escape(content['title'])}</h1><p class=\"intro\">{ble.text(content['lead'])}</p>" in text,f
+            assert ble.numbered([content['tip']])[4:-5] in text,f
+            for key in ble.GUIDES[topic][2]:
+                q=translations[code]['faq'][key]
+                assert f"<h3>{ble.text(q['question'])}</h3><p>{ble.text(q['answer'])}</p>" in text,(f,key)
+            # A guide can open with the maker's own steps and add its own questions.
+            more=set(content)-{'title','searchTitle','lead','tip'}
+            assert more in (set(),{'official','nearby','questions'}),f
+            assert ('ble-long' in text)==bool(more),f
+            if more:
+                official=content['official']
+                assert ble.numbered(official['steps']) in text,f
+                assert ble.numbered([translations[code]['ui']['scanBody']])[4:-5] in text,f
+                rows=[official['heading'],*official['steps'],official['note'],content['nearby']]
+                assert all(row.strip() and ble.text(row) in text for row in rows) and len(set(rows))==len(rows),f
+                for label,address in ((official['open'],ble.FINDERS[topic]),(official['source'],ble.GUIDES[topic][3][1])):
+                    assert f'<a class="watch" href="{address}">{escape(label)} ' in text,f
+                check_questions(content['questions'],ble.GUIDES,text,ble.text,f)
             assert p.ld[1]['@type']=='Article' and p.ld[1]['description']==content['lead'],f
             assert p.ld[1]['headline']==content['title'] and p.ld[1]['inLanguage']==code,f
             assert p.ld[1]['url']==domain+'/'+f.relative_to(site).parent.as_posix()+'/',f

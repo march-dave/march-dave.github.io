@@ -35,6 +35,16 @@
 .mag-link:hover,.mag-link:focus-visible{color:var(--blue)}
 [dir=rtl] .mag-link .i{scale:-1 1}
 .mag-next p{max-width:62ch;line-height:1.7}
+.mag-next h3{font-size:18px;padding-block:18px 8px}
+/* English words fit on narrow screens without automatic hyphens. */
+:lang(en) :is(.mag-use,.mag-next,.mag-model) :is(h2,h3){hyphens:manual}
+.mag-next .watch{margin-block:8px 10px;font-size:15px}
+.mag-use{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:46px;padding:clamp(24px,4.2vw,60px);background:white;border:1px solid var(--line);border-radius:28px}
+.mag-use h2{font-size:clamp(23px,2.2vw,30px)}
+.mag-use :is(ul,ol){margin:18px 0 0;padding-inline-start:21px}
+.mag-use li{padding-inline-start:5px;line-height:1.6;font-size:17px}
+.mag-use li+li{margin-top:12px}
+.mag-use li::marker{color:var(--blue);font-weight:700}
 .mag-model{grid-template-columns:minmax(0,1fr) minmax(265px,35%)}
 .mag-model p{margin-block:16px 26px;font-size:16px}
 .mag-angle,.mag-result,.mag-scale{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
@@ -51,12 +61,13 @@
   .mag-hero figcaption{margin-top:5px}
 }
 @media(max-width:740px){
-  .mag-reading,.mag-model,.mag-index>div,.mag-next>div{grid-template-columns:minmax(0,1fr)}
+  .mag-reading,.mag-model,.mag-use,.mag-index>div,.mag-next>div{grid-template-columns:minmax(0,1fr)}
   .mag-reading figure{width:min(245px,92%);margin:auto}
-  .mag-index,.mag-model,.mag-next{margin-top:32px}
-  .mag-hero,.mag-model,.mag-reading{border-radius:20px;padding:22px 18px;gap:18px}
+  .mag-index,.mag-model,.mag-next,.mag-use{margin-top:32px}
+  .mag-hero,.mag-model,.mag-reading,.mag-use{border-radius:20px;padding:22px 18px;gap:18px}
+  .mag-use{row-gap:32px}
   .mag-hero h1,.mag-reading h1{font-size:clamp(26px,6.6vw,38px);margin:20px 0 14px}
-  .mag-hero p,.mag-reading .mag-lead,.mag-link,.mag-reading li{font-size:16px}
+  .mag-hero p,.mag-reading .mag-lead,.mag-link,.mag-reading li,.mag-use li{font-size:16px}
   .mag-next .mag-link{padding-bottom:8px}
   .mag-gallery{padding-block:15px;gap:6px}
   .mag-gallery .zoom img{border-radius:10px}

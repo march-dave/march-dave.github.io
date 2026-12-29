@@ -76,6 +76,14 @@
 .ble-article .btn.primary:hover { background: var(--blue); }
 .ble-article .intro,.ble-answers p { line-height: 1.6; }
 .ble-answers h3 { font-size: 20px; }
+.ble-answers .watch { margin-top: 10px; }
+.ble-address { white-space: nowrap; hyphens: manual; }
+/* English words fit on narrow screens without automatic hyphens. */
+:lang(en) :is(.ble-reading,.ble-article h2,.ble-answers :is(h2,h3),.ble-topics :is(h2,a)) { hyphens: manual; }
+/* Guides that begin with the maker's own steps are long, so the picture stays in view. */
+.ble-long { align-items: start; }
+.ble-long figure { position: sticky; top: 24px; }
+.ble-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
 html:is(:lang(ar),:lang(fa),:lang(hi),:lang(th)) :is(.ble-topics a,.ble-article h1,.ble-check h2,.ble-topics h2,.ble-answers h2) {
   line-height: 1.5; letter-spacing: normal;
 }
@@ -87,6 +95,7 @@ html:is(:lang(ar),:lang(fa),:lang(hi),:lang(th)) :is(.ble-topics a,.ble-article 
 @media(max-width:760px) {
   .ble-article { grid-template-columns: minmax(0,1fr); border-radius: 20px; padding: 22px 18px; }
   .ble-article figure { max-width: 294px; margin: 0 auto; padding: 18px; }
+  .ble-long figure { position: static; }
   .ble-article .intro,.ble-article li,.ble-article .watch,.ble-topics a { font-size: 16px; }
   .ble-article h1 { font-size: clamp(28px,7.5vw,38px); }
   .ble-topics a { padding: 14px; gap: 10px; }
