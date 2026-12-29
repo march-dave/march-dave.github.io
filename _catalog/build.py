@@ -374,7 +374,7 @@ def write(lang, app=None, topic=None):
                     '<img src="https://www.ideavalu.com/badge/spectrum-meter.svg" width="224" height="56" '
                     'alt="Spectrum Meter - IDEAVALUで掲載中" referrerpolicy="no-referrer"></a>'
                 )
-            # Keep the five SOLWING links in the intro, with room to span both columns.
+            # Keep the SOLWING links in the intro, with room to span both columns.
             wide_links = ''
             if is_solwing:
                 product_links = ''
@@ -460,7 +460,7 @@ def write(lang, app=None, topic=None):
         version = 5 if code == 'ja' and slug == 'skreela' else 4
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=8">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'

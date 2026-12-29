@@ -7,7 +7,7 @@
   --rule:var(--line);--caption:var(--muted);--accent:var(--blue);--wordmark:var(--ink);
   margin:0;padding:0;overflow:visible;
   display:flex;flex-wrap:wrap;align-items:start;justify-content:center;
-  gap:22px clamp(32px,3.5vw,56px);container-type:inline-size
+  gap:22px clamp(32px,3.5vw,56px);container:product-links / inline-size
 }
 .directory-links,.press-links{
   display:grid;direction:ltr;align-items:center;min-width:0;row-gap:12px;container-type:inline-size
@@ -24,7 +24,7 @@
   content:"";flex:1;height:1px;background:var(--rule)
 }
 .directory-links{
-  flex:1.66 1 0;max-width:644px;column-gap:14px;
+  flex:1.14 1 0;max-width:644px;column-gap:14px;
   grid-template-columns:minmax(0,4.63fr) minmax(0,3.7fr) minmax(0,3.57fr)
 }
 .directory-links a{
@@ -32,15 +32,15 @@
 }
 .directory-links img{display:block;width:100%;height:auto;border-radius:0}
 .press-links{
-  flex:1 1 0;max-width:396px;
-  grid-template-columns:minmax(0,1.9fr) minmax(0,1fr)
+  flex:1 1 0;max-width:540px;
+  grid-template-columns:minmax(0,45fr) minmax(0,23fr) minmax(0,32fr)
 }
 .product-links .press-link{
   display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
   min-height:clamp(44px,13cqw,52px);color:var(--wordmark);border-radius:5px;
-  line-height:1;text-decoration:none;white-space:nowrap
+  line-height:1;text-decoration:none;white-space:nowrap;scroll-margin-block-start:88px
 }
-.product-links .press-link strong{font:700 min(28px,7.1cqw)/1.15 Georgia,serif;letter-spacing:-.04em}
+.product-links .press-link strong{font:700 min(26px,4.6cqw)/1.15 Georgia,serif;letter-spacing:-.04em}
 .product-links .press-link::after{
   content:"";width:min(12px,3.2cqw);aspect-ratio:1;
   background:var(--accent);
@@ -57,7 +57,11 @@
   .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
   .directory-links{column-gap:10px}
 }
-@container (max-width:415px){
+@container product-links (max-width:415px){
+  .press-links{grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:376px;row-gap:6px}
+  .press-links #gamenewsdaily{grid-column:1/-1}
+  .press-links #astig::before{display:none}
+  .product-links .press-link strong{font-size:min(24px,7.1cqw)}
   .directory-links{
     grid-template-columns:minmax(0,185fr) minmax(0,179fr);max-width:376px;row-gap:6px
   }
