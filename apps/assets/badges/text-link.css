@@ -55,3 +55,31 @@
   .sk-cover .listing-badges:has(>#accessible-android)>a{--gaps:calc(36px + .3*var(--row))}
   #accessible-android strong{font-size:clamp(14px,3.1cqw,17px)}
 }
+
+/* Keep the Japanese Skreela links in the same scrollable row as the launch badges.
+   Let the two logo badges shrink in width while keeping all four links 44px tall. */
+.sk-cover .listing-badges:has(>#yurukeizai){
+  flex-wrap:nowrap;scroll-snap-type:x proximity
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>a{
+  zoom:1;scroll-snap-align:start
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>:is(#appnavi,#producthunt){
+  flex-shrink:1;min-width:118px
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>#appnavi{width:190px}
+.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt{
+  gap:6px;font-size:clamp(8px,2cqw,10px)
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt svg{
+  flex:none;width:clamp(20px,4.2cqw,30px);height:auto
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt strong{
+  font-size:clamp(13px,3cqw,18px)
+}
+.sk-cover .listing-badges:has(>#yurukeizai)>#tamago strong{font-size:19px}
+.sk-cover .listing-badges:has(>#yurukeizai)>#yurukeizai{scroll-snap-align:end}
+.sk-cover .listing-badges #yurukeizai strong{
+  font:bold 17px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  letter-spacing:0
+}

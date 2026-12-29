@@ -457,7 +457,8 @@ def write(lang, app=None, topic=None):
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
     if text_links or get_indie_apps:
-        head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v=4">'
+        version = 5 if code == 'ja' and slug == 'skreela' else 4
+        head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=7">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'

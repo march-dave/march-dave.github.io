@@ -455,7 +455,8 @@ for f,p in pages.items():
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
     assert len(text_links)==len(configured_text_links)+bool(get_indie_apps),f
-    assert p.links.count('/apps/assets/badges/text-link.css?v=4')==int(bool(text_links)),f
+    version = 5 if code == 'ja' and slug == 'skreela' else 4
+    assert p.links.count(f'/apps/assets/badges/text-link.css?v={version}')==int(bool(text_links)),f
     if get_indie_apps:
         link=text_links[-1]
         assert link['id']=='get-indie-apps' and (link['lang'],link['dir'])==('en','ltr'),f
