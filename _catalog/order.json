@@ -39,6 +39,9 @@
     "coin-flip": "games",
     "fart-app": "games"
   },
+  "lead": {
+    "tools": "skreela"
+  },
   "faq": [
     "earbuds",
     "fitness",

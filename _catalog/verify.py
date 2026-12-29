@@ -491,6 +491,11 @@ for f,p in pages.items():
             assert image['alt']==app_name and 'aria-hidden' not in image,(f,image)
         assert any(d.get('action')=='https://formspree.io/f/mjkrrewo' for k,d in p.tags)
         continue
+    if slug:
+        # Four different other apps, linked in the language of the page.
+        base='/apps/'+('' if code=='en' else code.lower()+'/')
+        cards=[d['href'] for k,d in p.tags if k=='a' and d.get('class')=='card']
+        assert len(set(cards))==len(cards)==4 and set(cards)<={f'{base}{key}/' for key in apps if key!=slug},(f,cards)
     assert len(play)==1
     a=apps.get(slug,apps['ble-finder'])
     params=dict(id=[a['id']],hl=[{'zh-Hans':'zh_CN','zh-Hant':'zh_TW'}.get(code,code.replace('-','_'))],utm_source=['diamond_dave'],utm_medium=['referral'],utm_campaign=[a['slug']])

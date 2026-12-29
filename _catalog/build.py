@@ -373,13 +373,13 @@ def write(lang, app=None, topic=None):
 <div class="screens">{gallery}</div></section>{film_panel}"""
         if slug=='sumfall-10':
             body=body.replace('</div>\n<div class="screens">',f'<a class="watch" href="/sumfall/">{tr("playGame")} {icon("right")}</a></div>\n<div class="screens">')
-        # The first app of the category, then the apps after this one, starting again at the top,
+        # The leading app of the category, then the apps after this one, starting again at the top,
         # so that every app is recommended on some pages.
         here=APPS.index(app)
         same=[a for a in APPS[here+1:]+APPS[:here] if a['cat']==app['cat']]
-        lead=min(same,key=APPS.index)
-        same.remove(lead)
-        related=([lead]+same+[a for a in APPS if a['cat']!=app['cat']])[:4]
+        lead=min(same,key=lambda a:(a['slug']!=order['lead'].get(app['cat']),APPS.index(a)),default=None)
+        same.sort(key=lambda a:a is not lead)
+        related=(same+[a for a in APPS if a['cat']!=app['cat']])[:4]
         if slug=='magnetometer':
             related = [item for item in APPS if item['slug'] in ('ble-finder','spectrum-meter','course-compass','ar-measure-toolbox')]
         privacy = app['privacy']
