@@ -467,8 +467,6 @@ def write(lang, app=None, topic=None):
     verification = '<small>yk-bb1e433d</small>' if code == 'ja' and route == 'skreela' else ''
     # Developer verification on the canonical English game page only.
     footer_extra = '<a href="https://imho.run/" rel="nofollow noreferrer">imho.run</a>' if is_solwing and code == 'en' else ''
-    if is_solwing and code == 'en':
-        footer_extra += '<!-- front-row-check-127-ae77 -->'
     root=OUT/f
     root.parent.mkdir(parents=True,exist_ok=True)
     root.write_text(f"""<!doctype html>
