@@ -1,30 +1,29 @@
-/* Keep the full Pinoy Gaming Network name on one line. */
+/* Five English press links: one row on wide screens, three and two on tablets, pairs on phones. */
 .product > .product-links{flex-direction:column;align-items:center;row-gap:32px}
 .directory-links,.press-links{flex:none;width:100%;row-gap:16px}
 .directory-links{max-width:580px;column-gap:18px}
 .press-links{
-  max-width:920px;
-  grid-template-columns:minmax(0,28fr) minmax(0,15fr) minmax(0,21fr) minmax(0,36fr)
+  max-width:1000px;
+  grid-template-columns:minmax(0,24fr) minmax(0,13fr) minmax(0,18fr) minmax(0,20fr) minmax(0,33fr)
 }
 .product-links .press-link{scroll-margin-block-start:min(36vh,210px)}
-.product-links .press-link strong{font-size:min(21px,2.75cqw)}
+.product-links .press-link strong{font-size:min(21px,2.3cqw)}
 .product-links .press-link::after{width:10px;background:var(--caption)}
 .product-links .press-link:is(:hover,:focus-visible)::after{background:var(--accent)}
 .product-links .press-link + .press-link::before{display:none}
-@container product-links (width <= 620px){
-  .press-links{
-    max-width:490px;row-gap:8px;
-    grid-template-columns:minmax(0,35fr) minmax(0,30fr) minmax(0,35fr)
-  }
-  .press-links #gamenewsdaily,.press-links #pinoy-gaming{grid-column:span 2}
-  .product-links .press-link strong{font-size:min(20px,5cqw)}
-  .product-links #pinoy-gaming{scroll-margin-block-start:min(45vh,265px)}
+@container product-links (width <= 860px){
+  .press-links{max-width:620px;row-gap:8px;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .press-links .press-link{grid-column:span 2}
+  .press-links :is(#techplugged,#pinoy-gaming){grid-column:span 3}
+  .product-links .press-link strong{font-size:min(21px,3.6cqw)}
+  .product-links :is(#techplugged,#pinoy-gaming){scroll-margin-block-start:min(45vh,265px)}
 }
-@container product-links (width <= 415px){
+@container product-links (width <= 520px){
   .directory-links,.press-links{max-width:376px;row-gap:10px}
   .directory-links{column-gap:12px}
-  .press-links{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
-  .press-links #gamenewsdaily,.press-links #pinoy-gaming{grid-column:1/-1}
+  .press-links{grid-template-columns:minmax(0,27fr) minmax(0,23fr);row-gap:6px}
+  .press-links :is(#gamenewsdaily,#astig,#onedigital,#techplugged){grid-column:auto}
+  .press-links #pinoy-gaming{grid-column:1/-1}
   .product-links .press-link strong{font-size:min(19px,5.7cqw)}
   .product-links #pinoy-gaming{scroll-margin-block-start:min(50vh,340px)}
 }
