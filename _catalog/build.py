@@ -473,9 +473,8 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=8">'
-        if code == 'ja':
-            # This page alone has a fourth press link.
-            head += f'<link rel="stylesheet" href="{asset}badges/press-ja.css?v=1">'
+        if code in ('ja', 'fr'):
+            head += f'<link rel="stylesheet" href="{asset}badges/press-{code}.css?v=1">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':
         head += f'<script src="{asset}spectrum-referrals.js?v=2" defer></script>'

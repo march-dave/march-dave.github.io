@@ -384,6 +384,20 @@
         "publisher": "窓の杜",
         "locale": "ja",
         "url": "https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099"
+      },
+      {
+        "id": "info-lux",
+        "publisher": "Info-Lux",
+        "locale": "fr",
+        "caption": "Article original",
+        "url": "https://www.info-lux.com/gaming-jeu-mobile-solwing-99-il-ressuscite-son-jeu-video-23-ans-plus-tard-grace-a-lia/actualites/"
+      },
+      {
+        "id": "info-gaming",
+        "publisher": "Info-Gaming.fr",
+        "locale": "fr",
+        "caption": "Adaptation",
+        "url": "https://www.info-gaming.fr/solwing-99-shoot-em-up-android-gratuit-sans-pub-hors-ligne-10-boss-15-langues.html"
       }
     ],
     "privacy": "https://solwing99-davelee.web.app/",

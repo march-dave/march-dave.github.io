@@ -100,6 +100,15 @@ LINK_LABELS = {
 }
 
 
+def press_link(item):
+    caption = f'<small>{e(item["caption"])}</small>' if 'caption' in item else ''
+    return (
+        f'<a class="press-link" id="{e(item["id"])}" lang="{item.get("locale", "en")}" dir="ltr" '
+        f'{"data-locale-only " if "locale" in item else ""}href="{e(item["url"])}" '
+        f'target="_blank" rel="noopener noreferrer">{caption}<strong>{e(item["publisher"])}</strong></a>'
+    )
+
+
 def render_links(code, press):
     directory, coverage = map(e, LINK_LABELS[code])
     badges = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
@@ -108,12 +117,12 @@ def render_links(code, press):
 <img src="https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&amp;size=md" width="185" height="50" alt="Solwing 99: Space Shooter on ProjPilot" referrerpolicy="no-referrer"></a>
 <a id="frontrow" lang="en" dir="ltr" href="https://frontrow.games/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
 <img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>"""
-    articles = '\n'.join(
-        f'<a class="press-link" id="{e(item["id"])}" lang="{item.get("locale", "en")}" dir="ltr" '
-        f'{"data-locale-only " if "locale" in item else ""}href="{e(item["url"])}" '
-        f'target="_blank" rel="noopener noreferrer"><strong>{e(item["publisher"])}</strong></a>'
-        for item in press if item.get('locale', code) == code
-    )
+    visible = [item for item in press if item.get('locale', code) == code]
+    pair = [item for item in visible if item['id'] in ('info-lux', 'info-gaming')]
+    articles = '\n'.join(press_link(item) for item in visible if item not in pair)
+    if pair:
+        links = '\n'.join(press_link(item) for item in pair)
+        articles += f'\n<span class="press-pair" role="group" aria-label="Article d’Info-Lux et son adaptation">{links}</span>'
     return f"""<div class="product-links">
 <span class="directory-links" role="group" aria-labelledby="directory-title">
 <span class="link-title" id="directory-title">{directory}</span>

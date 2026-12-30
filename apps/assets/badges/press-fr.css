@@ -1,0 +1,30 @@
+/* Keep the French original and its adaptation together, including on small screens. */
+.press-pair{
+  display:grid;grid-column:1/-1;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
+  align-items:center;background:#f1f5ff;border-radius:10px
+}
+.product-links .press-pair .press-link{
+  display:grid;grid-template-columns:auto auto;align-content:center;gap:3px 5px;
+  min-height:54px;scroll-margin-block-start:140px
+}
+.press-pair small{
+  grid-column:1/-1;grid-row:2;text-align:center;
+  font-size:12px;line-height:1.2;font-weight:600;color:var(--caption)
+}
+@container product-links (width > 1050px){
+  .press-links{flex-grow:1.8}
+}
+@container product-links (843px < width <= 1050px){
+  .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
+}
+@container product-links (width > 620px){
+  .press-links{
+    max-width:860px;
+    grid-template-columns:minmax(0,27fr) minmax(0,13fr) minmax(0,19fr) minmax(0,41fr)
+  }
+  .press-pair{grid-column:auto}
+  .product-links .press-link strong{font-size:min(24px,2.7cqw)}
+}
+@container product-links (width <= 415px){
+  .product-links .press-pair .press-link strong{font-size:min(22px,6.4cqw)}
+}

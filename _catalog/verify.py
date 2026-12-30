@@ -184,11 +184,19 @@ for f,p in pages.items():
     assert len(coverage)==len(press),f
     assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
     if slug=='solwing-99' and not topic:
-        assert press==[
+        expected_press=[
             {'id':'gamenewsdaily','publisher':'GameNewsDaily','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'},
             {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
             {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'}
-        ]+[{'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'}]*(code=='ja'),f
+        ]
+        if code=='ja':
+            expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
+        if code=='fr':
+            expected_press.extend([
+                {'id': 'info-lux', 'publisher': 'Info-Lux', 'locale': 'fr', 'caption': 'Article original', 'url': 'https://www.info-lux.com/gaming-jeu-mobile-solwing-99-il-ressuscite-son-jeu-video-23-ans-plus-tard-grace-a-lia/actualites/'},
+                {'id': 'info-gaming', 'publisher': 'Info-Gaming.fr', 'locale': 'fr', 'caption': 'Adaptation', 'url': 'https://www.info-gaming.fr/solwing-99-shoot-em-up-android-gratuit-sans-pub-hors-ligne-10-boss-15-langues.html'}
+            ])
+        assert press==expected_press,f
     if slug=='spectrum-meter' and not topic:
         assert press==[{'id':'hortidaily','publisher':'HortiDaily','url':'https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/'}],f
     if press:
@@ -200,6 +208,8 @@ for f,p in pages.items():
             assert ('data-locale-only' in link)==('locale' in item),f
             assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
             prefix='' if slug=='solwing-99' else '<span>Featured in</span> '
+            if 'caption' in item:
+                prefix=f"<small>{item['caption']}</small>"
             assert f"{prefix}<strong>{item['publisher']}</strong></a>" in row,f
         if slug=='solwing-99':
             expected_links=[
@@ -416,7 +426,9 @@ for f,p in pages.items():
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
     assert p.links.count('/apps/assets/badges/pixelpicked.css?v=8')==int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/press-ja.css?v=1')==int(show_pixelpicked and code=='ja'),f
+    for locale in ('ja','fr'):
+        assert p.links.count(f'/apps/assets/badges/press-{locale}.css?v=1')==int(show_pixelpicked and code==locale),f
+    assert sum(d.get('class')=='press-pair' for k,d in p.tags)==int(show_pixelpicked and code=='fr'),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
     assert len(projpilot)==2*int(show_pixelpicked),f
     if projpilot:
