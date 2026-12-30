@@ -1,30 +1,39 @@
-/* Keep the French original and its adaptation together, including on small screens. */
+/* Give the directory badges and the press links their own centered rows. */
+.product > .product-links{flex-direction:column;align-items:center;row-gap:32px}
+.directory-links,.press-links{flex:none;width:100%;max-width:580px;row-gap:16px}
+.directory-links{column-gap:18px}
+.product-links .press-link strong{font-size:min(20px,4.3cqw)}
+.product-links .press-link::after{width:10px;background:var(--caption)}
+.product-links .press-link:is(:hover,:focus-visible)::after{background:var(--accent)}
+.product-links .press-link + .press-link::before{display:none}
+
+/* The two French links share a source. Keep them side by side at every width. */
 .press-pair{
   display:grid;grid-column:1/-1;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
-  align-items:center;background:#f1f5ff;border-radius:10px
+  width:100%;max-width:420px;justify-self:center
 }
 .product-links .press-pair .press-link{
-  display:grid;grid-template-columns:auto auto;align-content:center;gap:3px 5px;
-  min-height:54px;scroll-margin-block-start:140px
+  display:grid;grid-template-columns:auto auto;align-content:center;gap:5px 6px;
+  min-height:66px;scroll-margin-block-start:min(46vh,290px);border-radius:8px
 }
 .press-pair small{
   grid-column:1/-1;grid-row:2;text-align:center;
-  font-size:12px;line-height:1.2;font-weight:600;color:var(--caption)
+  font-size:12px;line-height:1.25;font-weight:500;color:var(--caption)
 }
-@container product-links (width > 1050px){
-  .press-links{flex-grow:1.8}
-}
-@container product-links (843px < width <= 1050px){
-  .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
-}
-@container product-links (width > 620px){
+@container product-links (width > 700px){
   .press-links{
-    max-width:860px;
-    grid-template-columns:minmax(0,27fr) minmax(0,13fr) minmax(0,19fr) minmax(0,41fr)
+    max-width:990px;
+    grid-template-columns:minmax(0,26fr) minmax(0,14fr) minmax(0,19fr) minmax(0,41fr)
   }
   .press-pair{grid-column:auto}
-  .product-links .press-link strong{font-size:min(24px,2.7cqw)}
+  /* Reserve the caption line so all five names share a baseline. */
+  .press-links > .press-link{min-height:66px;padding-bottom:20px}
+  .product-links .press-pair .press-link{scroll-margin-block-start:min(38vh,220px)}
+  .product-links .press-link strong{font-size:min(21px,2.47cqw)}
 }
 @container product-links (width <= 415px){
-  .product-links .press-pair .press-link strong{font-size:min(22px,6.4cqw)}
+  .directory-links,.press-links{max-width:376px;row-gap:10px}
+  .directory-links{column-gap:12px}
+  .product-links .press-link strong{font-size:min(19px,5.7cqw)}
+  .product-links .press-pair .press-link{scroll-margin-block-start:min(50vh,340px)}
 }
