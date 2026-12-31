@@ -245,9 +245,10 @@ def write(lang, app=None, topic=None):
         primary = f'<a class="btn primary" href="{guide}">{tr("explore")} {icon("right")}</a>' if main else store(BLE)
         secondary = store(BLE,True) if main else f'<a class="btn sub" href="#guide">{tr("how")} ↓</a><a class="ble-jump" href="#check" hidden>{e(locale["ble"]["check"])} ↓</a>'
         alt=e(tr("strong"))
+        inline, wide = ('', listings) if code == 'ja' else (listings, '')
         return f"""<section class="hero"><div class="hero-copy">
 <div class="app-label">{small}</div><h1>{title}</h1><p>{lead}</p>
-<div class="actions">{primary}{secondary}</div>{"" if main else app_languages(BLE)}{listings}</div>
+<div class="actions">{primary}{secondary}</div>{"" if main else app_languages(BLE)}{inline}</div>{wide}
 <div class="stage"><div class="orbit" aria-hidden="true"><b></b><b></b><b></b><b></b></div>
 <span class="token blue">{icon('bt')}</span><span class="token mint">{icon('buds')}</span>
 <div class="phone"><img src="{asset}{ble.shot(ble_locale,'03')}" width="1080" height="1920" alt="{alt}"></div></div></section>"""
@@ -453,7 +454,8 @@ def write(lang, app=None, topic=None):
     # should not count as a visit to BLE Finder.
     head += referral_script((topic or 'overview') if app else 'catalog', app or BLE)
     if slug == 'ble-finder':
-        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=4"><script defer src="{asset}ble-finder/guide.js?v=2"></script>'
+        guide_version = 3 if code == 'ja' and not topic else 2
+        head += f'<link rel="stylesheet" href="{asset}ble-finder/guide.css?v=4"><script defer src="{asset}ble-finder/guide.js?v={guide_version}"></script>'
     if not slug or slug == 'ble-finder':
         head += f'<script defer src="{asset}ble-finder/referrals.js?v=2"></script>'
     if slug in ('magnetometer','skreela'):
@@ -469,7 +471,7 @@ def write(lang, app=None, topic=None):
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
     if text_links or get_indie_apps:
-        version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8}.get((code, slug), 4)
+        version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8, ('ja', 'ble-finder'): 9}.get((code, slug), 4)
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=9">'

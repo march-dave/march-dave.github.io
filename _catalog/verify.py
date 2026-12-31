@@ -110,6 +110,7 @@ text_link_urls={(code,slug,link['id']):link['url'] for code,loc in translations.
 assert text_link_urls=={
     ('en','skreela','accessible-android'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
     ('en','skreela','top-tech-tidbits'):'https://toptechtidbits.com/directories/app-directory/#skreela-floating-screenshot',
+    ('ja','ble-finder','suzaku-manga'):'https://suzaku.or.jp/suzaku-studio/archives/79567',
     ('ja','ble-finder','suzaku'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela','tamago'):'https://tamago.atombase.app/product/skreela--my2faml1',
     ('ja','skreela','yurukeizai'):'https://yurukeizai.tetodo.jp/articles/pr-a2j4z4m334x5b1f/',
@@ -339,7 +340,8 @@ for f,p in pages.items():
         assert [d['content'] for k,d in p.tags if d.get('name')=='description']==[description],f
     ble_assets='/apps/assets/ble-finder/'
     assert p.links.count(ble_assets+'referrals.js?v=2')==int(catalog and slug in ('','ble-finder')),f
-    for resource in ('guide.css?v=4','guide.js?v=2'):
+    guide_version = 3 if code == 'ja' and not topic else 2
+    for resource in ('guide.css?v=4',f'guide.js?v={guide_version}'):
         assert p.links.count(ble_assets+resource)==int(slug=='ble-finder'),f
     ble_locale = code if code in apps['ble-finder']['languages'] else 'en'
     if catalog and not slug:
@@ -487,7 +489,7 @@ for f,p in pages.items():
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
     assert len(text_links)==len(configured_text_links)+bool(get_indie_apps),f
-    version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8}.get((code, slug), 4)
+    version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8, ('ja', 'ble-finder'): 9}.get((code, slug), 4)
     assert p.links.count(f'/apps/assets/badges/text-link.css?v={version}')==int(bool(text_links)),f
     if get_indie_apps:
         link=text_links[-1]
@@ -546,6 +548,9 @@ for f,p in pages.items():
         # Listing links open one row, directly below the app languages in a dark intro and
         # directly below the instructions elsewhere.
         holder,above=('listing-badges','</details>') if slug in ('ble-finder','skreela') else ('product-links','</p>')
+        if (slug, code) == ('ble-finder', 'ja'):
+            above = '</details></div>'
+            assert [a['id'] for a in text_links] == ['suzaku-manga','suzaku','get-indie-apps'],f
         if (slug, code) == ('skreela', 'ja'):
             above = '</details>\n</div>'
         if 'overview' in translations[code]['apps'][slug]:

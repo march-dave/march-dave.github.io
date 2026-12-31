@@ -62,6 +62,23 @@ test('only activation and middle-click trigger a website click event',()=>{
   delete state.window.gtag;
   state.handlers.click({type:'click'});
 });
+test('only keyboard focus scrolls a badge into view', () => {
+  const handlers = {}, calls = [];
+  const row = {addEventListener: (event, fn) => { handlers[event] = fn; }};
+  const document = {
+    querySelector: q => q === '.hero > .listing-badges' ? row : null,
+    getElementById: () => null
+  };
+  vm.runInNewContext(script('guide'), {document});
+  for (const keyboard of [false, true]) {
+    handlers.focusin({target: {
+      matches: selector => keyboard && selector === 'a:focus-visible',
+      scrollIntoView: opts => calls.push([opts.block, opts.inline])
+    }});
+    assert.equal(calls.length, Number(keyboard));
+  }
+  assert.deepEqual(calls, [['nearest', 'nearest']]);
+});
 test('each decision provides one local answer, hides stale advice and ignores a hidden case',()=>{
   const handlers={}, labels={}, cased={};
   let focused;
@@ -72,7 +89,7 @@ test('each decision provides one local answer, hides stale advice and ignores a 
   const outcomes = ['off','away','closed','maybe','ready'].map(outcome=>({dataset:{outcome}}));
   const result = {querySelectorAll:()=>outcomes,querySelector:()=>labels,focus(){}};
   const panel = {querySelector:q=>q==='form'?form:result};
-  const document = {getElementById:()=>panel,querySelector:q=>({href:q,textContent:q})};
+  const document = {getElementById:()=>panel,querySelector:q=>q==='.hero > .listing-badges'?null:{href:q,textContent:q}};
   let afterReset;
   vm.runInNewContext(script('guide'),{document,setTimeout:fn=>{ afterReset=fn; }});
   for (const [device,power,lid,near,expected,topic] of [

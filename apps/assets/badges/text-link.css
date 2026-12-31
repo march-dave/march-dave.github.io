@@ -31,11 +31,25 @@
   .hero .listing-badges:has(#mangomarket){grid-template-columns:202px 190px auto;max-width:none}
   .hero .listing-badges:has(#mangomarket)>#get-indie-apps{grid-column:auto}
 }
-/* Japanese: the name is Japanese. All three links share a line where they fit. */
-.hero .listing-badges:has(#suzaku){max-width:none}
-#suzaku{gap:6px}
-#suzaku strong{
-  font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em
+/* Japanese BLE Finder: share the intro width, with the manga next to APP NAVI. */
+.hero:has(>.listing-badges){overflow:clip}
+.hero>.listing-badges{
+  position:relative;z-index:1;flex-wrap:nowrap;overflow-x:auto;max-width:none;
+  container-type:inline-size;justify-content:safe center;gap:clamp(14px,5vw - 26px,42px);
+  margin:0 8px;padding:10px 8px;scroll-padding-inline:8px
+}
+.hero>.listing-badges #appnavi{flex-shrink:1;min-width:clamp(104px,42cqw,150px)}
+#suzaku,#suzaku-manga{gap:6px}
+.hero :is(#suzaku,#suzaku-manga) strong{
+  font:bold clamp(16px,2.4cqw,21px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  letter-spacing:0
+}
+@media(min-width:721px){
+  .hero>.listing-badges{
+    grid-column:1/-1;grid-row:2;border-top:1px solid #d3deff40;
+    margin-inline:clamp(20px,4vw,60px);padding-block:22px
+  }
+  .hero:has(>.listing-badges) .stage{clip-path:inset(-100% -100% 0)}
 }
 
 :is(.hero,.sk-cover) .listing-badges>.text-link{width:auto;zoom:1}

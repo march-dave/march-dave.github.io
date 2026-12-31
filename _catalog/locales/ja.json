@@ -94,6 +94,12 @@
       "how": "一覧から自分の機器を選び、数歩進んで止まります。ゲージと直近の履歴を比べてみましょう。",
       "textLinks": [
         {
+          "id": "suzaku-manga",
+          "label": "マンガで読む",
+          "name": "京都朱雀スタジオ",
+          "url": "https://suzaku.or.jp/suzaku-studio/archives/79567"
+        },
+        {
           "id": "suzaku",
           "label": "紹介記事",
           "name": "京都朱雀スタジオ",

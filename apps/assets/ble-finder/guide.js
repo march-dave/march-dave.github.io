@@ -1,5 +1,10 @@
 // No radio access, location prompt, network call or saved answers.
 (() => {
+  // Some browsers leave a partially visible badge clipped on Tab.
+  document.querySelector('.hero > .listing-badges')?.addEventListener('focusin', ({target}) => {
+    if (target.matches('a:focus-visible')) target.scrollIntoView({block: 'nearest', inline: 'nearest'});
+  });
+
   const panel = document.getElementById('check');
   if (!panel) {
     const link = document.querySelector('[data-ble-check]');
