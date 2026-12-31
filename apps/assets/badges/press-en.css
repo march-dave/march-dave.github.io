@@ -1,27 +1,21 @@
-/* Six English press links: three to a row, or pairs on phones. */
+/* Seven English press links in centered rows: four and three, three and pairs on tablets, pairs on phones. */
 .product > .product-links{flex-direction:column;align-items:center;row-gap:32px}
-.directory-links,.press-links{flex:none;width:100%;row-gap:16px}
-.directory-links{max-width:580px;column-gap:18px}
-.press-links{
-  max-width:720px;row-gap:8px;
-  grid-template-columns:repeat(3,auto);justify-content:space-between
-}
-.product-links .press-link{scroll-margin-block-start:min(36vh,210px)}
-.product-links :is(#multianime,#techplugged,#pinoy-gaming){scroll-margin-block-start:min(45vh,265px)}
-.product-links .press-link strong{font-size:min(21px,3.4cqw)}
+.directory-links,.press-links{flex:none;width:100%}
+.directory-links{max-width:580px;gap:16px 18px}
+.press-links{display:flex;flex-wrap:wrap;justify-content:center;max-width:800px;gap:8px 36px}
+.press-links .link-title{width:100%}
+.product-links .press-link{scroll-margin-block-start:min(45vh,265px)}
+.product-links .press-link strong{font-size:21px}
 .product-links .press-link::after{width:10px;background:var(--caption)}
 .product-links .press-link:is(:hover,:focus-visible)::after{background:var(--accent)}
 .product-links .press-link + .press-link::before{display:none}
+@container product-links (width <= 800px){
+  .press-links{max-width:560px}
+  .product-links .press-link strong{font-size:min(20px,3.7cqw)}
+}
 @container product-links (width <= 520px){
-  .directory-links,.press-links{max-width:376px;row-gap:10px}
-  .directory-links{column-gap:12px}
-  /* The longest name only fits beside the shortest one. */
-  .press-links{grid-template-columns:repeat(20,minmax(0,1fr));row-gap:6px}
-  .press-links .press-link{grid-column:span 10}
-  .press-links #gamenewsdaily{grid-column:span 11}
-  .press-links #onedigital{grid-column:span 9}
-  .press-links #astig{grid-column:span 6;order:1}
-  .press-links #pinoy-gaming{grid-column:span 14;order:1}
+  .directory-links,.press-links{max-width:376px}
+  .directory-links{gap:10px 12px}
+  .press-links{gap:6px 14px}
   .product-links .press-link strong{font-size:min(19px,5.6cqw)}
-  .product-links :is(#astig,#pinoy-gaming){scroll-margin-block-start:min(50vh,340px)}
 }

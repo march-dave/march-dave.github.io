@@ -194,9 +194,10 @@ for f,p in pages.items():
         if code=='es':
             expected_press.insert(0,multianime)
         if code=='en':
-            expected_press.append(multianime)
+            expected_press.insert(1,multianime)
+            expected_press.insert(3,{'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
             expected_press.append({'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
-            expected_press.append({'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
+            expected_press.append({'id': 'kongmng', 'publisher': 'KongMNG Game Wire', 'locale': 'en', 'url': 'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'})
         if code=='ja':
             expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
         if code=='fr':
@@ -434,7 +435,7 @@ for f,p in pages.items():
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
     assert p.links.count('/apps/assets/badges/pixelpicked.css?v=8')==int(show_pixelpicked),f
-    for locale,version in (('en',3),('es',1),('ja',1),('fr',2)):
+    for locale,version in (('en',4),('es',1),('ja',1),('fr',2)):
         assert p.links.count(f'/apps/assets/badges/press-{locale}.css?v={version}')==int(show_pixelpicked and code==locale),f
     assert sum(d.get('class')=='press-pair' for k,d in p.tags)==int(show_pixelpicked and code=='fr'),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]

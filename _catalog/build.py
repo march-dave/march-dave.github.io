@@ -474,7 +474,7 @@ def write(lang, app=None, topic=None):
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=8">'
         if code in ('en', 'es', 'ja', 'fr'):
-            version = {'en': 3, 'fr': 2}.get(code, 1)
+            version = {'en': 4, 'fr': 2}.get(code, 1)
             head += f'<link rel="stylesheet" href="{asset}badges/press-{code}.css?v={version}">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':
