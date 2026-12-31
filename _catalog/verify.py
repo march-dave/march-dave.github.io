@@ -194,6 +194,11 @@ for f,p in pages.items():
             {'id':'kongmng','publisher':'KongMNG Game Wire','url':'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'}
         ]
         multianime={'id':'multianime','publisher':'MultiAnime','locale':code,'url':'https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/'}
+        if code=='vi':
+            expected_press[0:0]=[
+                {'id':'game2t','publisher':'Game2T','locale':'vi','url':'https://game2t.com/solwing-99-dua-game-ban-tau-c-nam-2003-len-android-voi-long-tieng-viet-mien-phi/'},
+                {'id':'tek2t','publisher':'Tek2T','locale':'vi','url':'https://tek2t.com/solwing-99-hoi-sinh-tro-choi-c-nam-2003-len-android-bang-quy-trinh-phat-trien-ai/'}
+            ]
         if code=='es':
             expected_press.insert(0,multianime)
         if code=='en':

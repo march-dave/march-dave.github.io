@@ -365,6 +365,18 @@
     "name": "Solwing 99",
     "press": [
       {
+        "id": "game2t",
+        "publisher": "Game2T",
+        "locale": "vi",
+        "url": "https://game2t.com/solwing-99-dua-game-ban-tau-c-nam-2003-len-android-voi-long-tieng-viet-mien-phi/"
+      },
+      {
+        "id": "tek2t",
+        "publisher": "Tek2T",
+        "locale": "vi",
+        "url": "https://tek2t.com/solwing-99-hoi-sinh-tro-choi-c-nam-2003-len-android-bang-quy-trinh-phat-trien-ai/"
+      },
+      {
         "id": "multianime",
         "publisher": "MultiAnime",
         "locale": "es",
