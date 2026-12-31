@@ -365,6 +365,12 @@
     "name": "Solwing 99",
     "press": [
       {
+        "id": "multianime",
+        "publisher": "MultiAnime",
+        "locale": "es",
+        "url": "https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/"
+      },
+      {
         "id": "gamenewsdaily",
         "publisher": "GameNewsDaily",
         "url": "https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/"
@@ -378,6 +384,12 @@
         "id": "onedigital",
         "publisher": "OneDigital",
         "url": "https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/"
+      },
+      {
+        "id": "multianime",
+        "publisher": "MultiAnime",
+        "locale": "en",
+        "url": "https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/"
       },
       {
         "id": "techplugged",
