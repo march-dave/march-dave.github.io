@@ -6,12 +6,9 @@
 .product > .product-links{
   --rule:var(--line);--caption:var(--muted);--accent:var(--blue);--wordmark:var(--ink);
   margin:0;padding:0;overflow:visible;
-  display:flex;flex-wrap:wrap;align-items:start;justify-content:center;
-  gap:22px clamp(32px,3.5vw,56px);container:product-links / inline-size
+  display:grid;justify-items:center;row-gap:32px;container:product-links / inline-size
 }
-.directory-links,.press-links{
-  display:grid;direction:ltr;align-items:center;min-width:0;row-gap:12px;container-type:inline-size
-}
+.directory-links,.press-links{direction:ltr;width:100%;min-width:0;container-type:inline-size}
 .link-title{
   display:flex;grid-column:1/-1;align-items:center;gap:14px;
   color:var(--caption);font-size:11px;line-height:1.5;font-weight:750;
@@ -24,46 +21,38 @@
   content:"";flex:1;height:1px;background:var(--rule)
 }
 .directory-links{
-  flex:1.14 1 0;max-width:644px;column-gap:14px;
+  display:grid;align-items:center;max-width:580px;gap:16px 18px;
   grid-template-columns:minmax(0,4.63fr) minmax(0,3.7fr) minmax(0,3.57fr)
 }
 .directory-links a{
   display:grid;align-items:center;min-height:44px;border-radius:10px
 }
 .directory-links img{display:block;width:100%;height:auto;border-radius:0}
-.press-links{
-  flex:1 1 0;max-width:540px;
-  grid-template-columns:minmax(0,45fr) minmax(0,23fr) minmax(0,32fr)
-}
+/* However many names there are, they stand in centered rows of similar length. */
+.press-links{display:block;max-width:940px;line-height:1;text-align:center;text-wrap:balance}
+.press-links .link-title{margin-bottom:8px}
 .product-links .press-link{
-  display:flex;flex-direction:row;align-items:center;justify-content:center;gap:6px;
-  min-height:clamp(44px,13cqw,52px);color:var(--wordmark);border-radius:5px;
-  line-height:1;text-decoration:none;white-space:nowrap;scroll-margin-block-start:88px
+  display:inline-flex;flex-direction:row;align-items:center;gap:6px;
+  min-height:52px;margin:4px 16px;color:var(--wordmark);border-radius:5px;
+  line-height:1;text-decoration:none;white-space:nowrap;scroll-margin-block-start:min(45vh,265px)
 }
-.product-links .press-link strong{font:700 min(26px,4.6cqw)/1.15 Georgia,serif;letter-spacing:-.04em}
+.product-links .press-link strong{font:700 21px/1.15 Georgia,serif;letter-spacing:-.04em}
 .product-links .press-link::after{
-  content:"";width:min(12px,3.2cqw);aspect-ratio:1;
-  background:var(--accent);
+  content:"";width:10px;aspect-ratio:1;
+  background:var(--caption);
   clip-path:polygon(16% 0,100% 0,100% 84%,85% 84%,85% 26%,11% 100%,0 89%,74% 15%,16% 15%)
 }
-.product-links .press-link + .press-link{position:relative}
-.product-links .press-link + .press-link::before{
-  content:"";position:absolute;left:0;top:25%;bottom:25%;width:1px;background:var(--rule)
-}
+.product-links .press-link:is(:hover,:focus-visible)::after{background:var(--accent)}
 .product-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .directory-links a:hover{box-shadow:0 0 0 2px var(--accent)}
 .product-links .press-link:hover{color:var(--accent)}
-@container (max-width:843px){
-  .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
-  .directory-links{column-gap:10px}
+@container product-links (width <= 520px){
+  .directory-links,.press-links{max-width:376px}
+  .directory-links{gap:10px 12px}
+  .product-links .press-link{min-height:44px;margin:3px 4px}
+  .product-links .press-link strong{font-size:min(20px,5.7cqw)}
 }
-@container product-links (max-width:415px){
-  .press-links{grid-template-columns:minmax(0,2fr) minmax(0,3fr);max-width:376px;row-gap:6px}
-  .press-links #gamenewsdaily{grid-column:1/-1}
-  .press-links #astig::before{display:none}
-  .product-links .press-link strong{font-size:min(24px,7.1cqw)}
-  .directory-links{
-    grid-template-columns:minmax(0,185fr) minmax(0,179fr);max-width:376px;row-gap:6px
-  }
+@container product-links (width <= 415px){
+  .directory-links{grid-template-columns:minmax(0,185fr) minmax(0,179fr)}
   .directory-links #pixelpicked{grid-column:1/-1;justify-self:center;width:62%}
 }

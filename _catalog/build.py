@@ -472,9 +472,9 @@ def write(lang, app=None, topic=None):
         version = {('en', 'skreela'): 6, ('ja', 'skreela'): 5}.get((code, slug), 4)
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=8">'
-        if code in ('en', 'es', 'ja', 'fr'):
-            version = {'en': 4, 'fr': 2}.get(code, 1)
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=9">'
+        if code in ('ja', 'fr'):
+            version = 3 if code == 'fr' else 2
             head += f'<link rel="stylesheet" href="{asset}badges/press-{code}.css?v={version}">'
         head += f'<link rel="stylesheet" href="{asset}solwing-99/film.css?v=3"><script defer src="{asset}solwing-99/film.js?v=3"></script>'
     if slug == 'spectrum-meter':

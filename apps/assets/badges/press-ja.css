@@ -1,16 +1,4 @@
-/* The Japanese SOLWING 99 page has four press links: one row, or two by two on phones. */
-.press-links{grid-template-columns:repeat(4,auto)}
-.product-links .press-link strong{font-size:min(26px,3.7cqw)}
+/* Set the name of 窓の杜 in a Japanese serif, like the Latin names. */
 .product-links #madonomori strong{
   font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP",serif;letter-spacing:0
-}
-@container (width > 843px) and (width <= 979px){
-  .directory-links,.press-links{flex:none;width:100%;row-gap:8px}
-}
-@container product-links (max-width:415px){
-  .press-links{grid-template-columns:repeat(2,auto)}
-  .press-links #gamenewsdaily{grid-column:auto}
-  .press-links #astig::before{display:block}
-  .press-links #onedigital::before{display:none}
-  .product-links .press-link strong{font-size:min(24px,6.8cqw)}
 }

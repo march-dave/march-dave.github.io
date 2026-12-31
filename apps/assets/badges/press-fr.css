@@ -1,39 +1,9 @@
-/* Give the directory badges and the press links their own centered rows. */
-.product > .product-links{flex-direction:column;align-items:center;row-gap:32px}
-.directory-links,.press-links{flex:none;width:100%;max-width:580px;row-gap:16px}
-.directory-links{column-gap:18px}
-.product-links .press-link strong{font-size:min(20px,4.3cqw)}
-.product-links .press-link::after{width:10px;background:var(--caption)}
-.product-links .press-link:is(:hover,:focus-visible)::after{background:var(--accent)}
-.product-links .press-link + .press-link::before{display:none}
-
-/* The two French links share a source. Keep them side by side at every width. */
-.press-pair{
-  display:grid;grid-column:1/-1;grid-template-columns:minmax(0,2fr) minmax(0,3fr);
-  width:100%;max-width:420px;justify-self:center
-}
+/* The two French links share a source. Keep them side by side, with a caption under each name. */
+.press-pair{display:inline-block;white-space:nowrap}
 .product-links .press-pair .press-link{
-  display:grid;grid-template-columns:auto auto;align-content:center;gap:5px 6px;
-  min-height:66px;scroll-margin-block-start:min(46vh,290px);border-radius:8px
+  display:inline-grid;grid-template-columns:auto auto;align-content:center;gap:5px 6px;min-height:56px
 }
 .press-pair small{
   grid-column:1/-1;grid-row:2;text-align:center;
   font-size:12px;line-height:1.25;font-weight:500;color:var(--caption)
-}
-@container product-links (width > 700px){
-  .press-links{
-    max-width:990px;
-    grid-template-columns:minmax(0,26fr) minmax(0,14fr) minmax(0,19fr) minmax(0,41fr)
-  }
-  .press-pair{grid-column:auto}
-  /* Reserve the caption line so all five names share a baseline. */
-  .press-links > .press-link{min-height:66px;padding-bottom:20px}
-  .product-links .press-pair .press-link{scroll-margin-block-start:min(38vh,220px)}
-  .product-links .press-link strong{font-size:min(21px,2.47cqw)}
-}
-@container product-links (width <= 415px){
-  .directory-links,.press-links{max-width:376px;row-gap:10px}
-  .directory-links{column-gap:12px}
-  .product-links .press-link strong{font-size:min(19px,5.7cqw)}
-  .product-links .press-pair .press-link{scroll-margin-block-start:min(50vh,340px)}
 }

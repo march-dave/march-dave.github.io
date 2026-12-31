@@ -187,17 +187,17 @@ for f,p in pages.items():
     if slug=='solwing-99' and not topic:
         expected_press=[
             {'id':'gamenewsdaily','publisher':'GameNewsDaily','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'},
+            {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'},
             {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
-            {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'}
+            {'id':'kongmng','publisher':'KongMNG Game Wire','url':'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'}
         ]
         multianime={'id':'multianime','publisher':'MultiAnime','locale':code,'url':'https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/'}
         if code=='es':
             expected_press.insert(0,multianime)
         if code=='en':
             expected_press.insert(1,multianime)
-            expected_press.insert(3,{'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
-            expected_press.append({'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
-            expected_press.append({'id': 'kongmng', 'publisher': 'KongMNG Game Wire', 'locale': 'en', 'url': 'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'})
+            expected_press.insert(3,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
+            expected_press.append({'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
         if code=='ja':
             expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
         if code=='fr':
@@ -434,8 +434,8 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=8')==int(show_pixelpicked),f
-    for locale,version in (('en',4),('es',1),('ja',1),('fr',2)):
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=9')==int(show_pixelpicked),f
+    for locale,version in (('ja',2),('fr',3)):
         assert p.links.count(f'/apps/assets/badges/press-{locale}.css?v={version}')==int(show_pixelpicked and code==locale),f
     assert sum(d.get('class')=='press-pair' for k,d in p.tags)==int(show_pixelpicked and code=='fr'),f
     projpilot=[d for k,d in p.tags if k in ('a','img') and 'projpilot.com/' in d.get('href',d.get('src',''))]
@@ -467,7 +467,7 @@ for f,p in pages.items():
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
-        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=8'),f
+        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=9'),f
         group=row.split('</div>',1)[0]
         assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="gamenewsdaily"'),f
         for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):

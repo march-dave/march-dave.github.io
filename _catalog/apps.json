@@ -382,17 +382,6 @@
         "url": "https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/"
       },
       {
-        "id": "astig",
-        "publisher": "ASTIG",
-        "url": "https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/"
-      },
-      {
-        "id": "pinoy-gaming",
-        "publisher": "Pinoy Gaming Network",
-        "locale": "en",
-        "url": "https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/"
-      },
-      {
         "id": "onedigital",
         "publisher": "OneDigital",
         "url": "https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/"
@@ -404,10 +393,20 @@
         "url": "https://techplugged.com/solwing-99-2003-command-prompt-game-android/"
       },
       {
+        "id": "astig",
+        "publisher": "ASTIG",
+        "url": "https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/"
+      },
+      {
         "id": "kongmng",
         "publisher": "KongMNG Game Wire",
-        "locale": "en",
         "url": "https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/"
+      },
+      {
+        "id": "pinoy-gaming",
+        "publisher": "Pinoy Gaming Network",
+        "locale": "en",
+        "url": "https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/"
       },
       {
         "id": "madonomori",
