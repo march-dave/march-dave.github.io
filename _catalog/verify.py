@@ -188,7 +188,6 @@ for f,p in pages.items():
     assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
     if slug=='solwing-99' and not topic:
         expected_press=[
-            {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'},
             {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
             {'id':'kongmng','publisher':'KongMNG Game Wire','url':'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'}
         ]
@@ -204,8 +203,10 @@ for f,p in pages.items():
             expected_press.insert(0,multianime)
         if code=='en':
             expected_press.insert(0,multianime)
-            expected_press.insert(2,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
+            expected_press.insert(1,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
             expected_press.append({'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
+        if code in ('es','en'):
+            expected_press.insert(1,{'id':'onedigital','publisher':'OneDigital','locale':code,'url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'})
         if code=='ja':
             expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
         if code=='fr':
