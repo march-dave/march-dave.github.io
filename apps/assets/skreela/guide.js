@@ -1,7 +1,7 @@
 // Keep Skreela referrals across guide and locale changes. Never forward arbitrary query values.
 (() => {
   // Browsers can leave a partially visible badge clipped when tabbing across the row.
-  const badges = document.querySelector('.sk-cover:lang(en) .listing-badges');
+  const badges = document.querySelector('.sk-cover:is(:lang(en), :lang(ja)) .listing-badges');
   badges?.addEventListener('focusin', ({target}) => {
     if (target.matches(':focus-visible') && badges.scrollWidth > badges.clientWidth) {
       target.scrollIntoView({block: 'nearest', inline: 'nearest'});

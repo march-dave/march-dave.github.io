@@ -41,8 +41,12 @@
 :is(.hero,.sk-cover) .listing-badges>.text-link{width:auto;zoom:1}
 
 /* Keep Skreela's directory links in the same scrollable row as the launch badges.
-   Let the two logo badges shrink in width while keeping all four links 44px tall. */
-.sk-cover .listing-badges:has(>#yurukeizai){scroll-snap-type:x proximity}
+   Let the two logo badges shrink in width while keeping all links 44px tall. */
+@media(min-width:881px){
+  .sk-cover .listing-badges:has(>.text-link){margin-inline-end:calc(-8px - min(3vw,42px))}
+  /* The fifth badge uses the full grid gap beside the two screenshots. */
+  .sk-cover .listing-badges:has(>#suzaku){margin-inline-end:calc(-8px - min(5vw,72px))}
+}
 .sk-cover .listing-badges:has(>.text-link)>a{
   zoom:1;scroll-snap-align:start
 }
@@ -50,31 +54,22 @@
   flex-shrink:1;min-width:118px
 }
 .sk-cover .listing-badges:has(>.text-link)>#appnavi{width:190px}
+/* Fit the Product Hunt artwork to the space left by the directory names. */
 .sk-cover .listing-badges:has(>.text-link)>#producthunt{
-  gap:6px;font-size:clamp(8px,2cqw,10px)
+  gap:6px;container-type:inline-size;white-space:nowrap
 }
 .sk-cover .listing-badges:has(>.text-link)>#producthunt svg{
-  flex:none;width:clamp(20px,4.2cqw,30px);height:auto
+  flex:none;width:clamp(20px,17cqw,30px);height:auto
 }
-.sk-cover .listing-badges:has(>.text-link)>#producthunt strong{
-  font-size:clamp(13px,3cqw,18px)
-}
+.sk-cover .listing-badges:has(>.text-link)>#producthunt span{font-size:clamp(8px,7cqw,10px)}
+.sk-cover .listing-badges:has(>.text-link)>#producthunt strong{font-size:clamp(13px,10.8cqw,18px)}
 .sk-cover .listing-badges>.text-link:last-child{scroll-snap-align:end}
-/* The English names are longer. Use some of the gutter beside the screenshots and
-   size the Product Hunt artwork to its own width so the name stays on one line. */
-@media(min-width:881px){
-  .sk-cover .listing-badges:has(>#top-tech-tidbits){margin-inline-end:calc(-8px - min(3vw,42px))}
-}
-.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt{
-  container-type:inline-size;white-space:nowrap
-}
-.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt svg{width:clamp(20px,17cqw,30px)}
-.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt span{font-size:clamp(8px,7cqw,10px)}
-.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt strong{font-size:clamp(13px,10.8cqw,18px)}
 .sk-cover .text-link:lang(en){gap:6px}
 .sk-cover .text-link:lang(en) strong{font-size:clamp(14px,2.6cqw,17px);letter-spacing:-.03em}
-#tamago strong{font-size:19px}
-.sk-cover .listing-badges #yurukeizai strong{
-  font:bold 17px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+.sk-cover .listing-badges:has(>#suzaku){gap:9px;scroll-snap-type:x proximity}
+.sk-cover .listing-badges:has(>#suzaku)>#appnavi{min-width:102px}
+#tamago strong{font-size:clamp(15px,2.8cqw,19px)}
+.sk-cover .listing-badges :is(#yurukeizai,#suzaku) strong{
+  font:bold clamp(14px,2.6cqw,17px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   letter-spacing:0
 }
