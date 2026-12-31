@@ -199,6 +199,8 @@ for f,p in pages.items():
             ]
         if code=='zh-Hant':
             expected_press.insert(0,{'id':'gamenewsdaily','publisher':'GameNewsDaily','locale':'zh-Hant','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'})
+        if code=='pt-BR':
+            expected_press.insert(0,{'id':'jwave','publisher':'JWave','locale':'pt-BR','url':'https://www.jwave.com.br/2026/12/solwing-99-jogo-de-nave-criado-em-2003-para-o-prompt-do-windows-ganha-versao-para-android-com-ajuda-de-ia/'})
         if code=='es':
             expected_press.insert(0,multianime)
         if code=='en':
