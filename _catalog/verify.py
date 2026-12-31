@@ -188,7 +188,6 @@ for f,p in pages.items():
     assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
     if slug=='solwing-99' and not topic:
         expected_press=[
-            {'id':'gamenewsdaily','publisher':'GameNewsDaily','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'},
             {'id':'onedigital','publisher':'OneDigital','url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'},
             {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
             {'id':'kongmng','publisher':'KongMNG Game Wire','url':'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'}
@@ -199,11 +198,13 @@ for f,p in pages.items():
                 {'id':'game2t','publisher':'Game2T','locale':'vi','url':'https://game2t.com/solwing-99-dua-game-ban-tau-c-nam-2003-len-android-voi-long-tieng-viet-mien-phi/'},
                 {'id':'tek2t','publisher':'Tek2T','locale':'vi','url':'https://tek2t.com/solwing-99-hoi-sinh-tro-choi-c-nam-2003-len-android-bang-quy-trinh-phat-trien-ai/'}
             ]
+        if code=='zh-Hant':
+            expected_press.insert(0,{'id':'gamenewsdaily','publisher':'GameNewsDaily','locale':'zh-Hant','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'})
         if code=='es':
             expected_press.insert(0,multianime)
         if code=='en':
-            expected_press.insert(1,multianime)
-            expected_press.insert(3,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
+            expected_press.insert(0,multianime)
+            expected_press.insert(2,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
             expected_press.append({'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
         if code=='ja':
             expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
@@ -477,7 +478,7 @@ for f,p in pages.items():
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
         assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=9'),f
         group=row.split('</div>',1)[0]
-        assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="gamenewsdaily"'),f
+        assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="astig"'),f
         for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):
             assert group.count(f'aria-labelledby="{key}"')==1,f
             assert group.count(f'<span class="link-title" id="{key}">{escape(label)}</span>')==1,f
