@@ -487,7 +487,7 @@ for f,p in pages.items():
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
     assert len(text_links)==len(configured_text_links)+bool(get_indie_apps),f
-    version = {('en', 'skreela'): 6, ('ja', 'skreela'): 7}.get((code, slug), 4)
+    version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8}.get((code, slug), 4)
     assert p.links.count(f'/apps/assets/badges/text-link.css?v={version}')==int(bool(text_links)),f
     if get_indie_apps:
         link=text_links[-1]
@@ -546,6 +546,8 @@ for f,p in pages.items():
         # Listing links open one row, directly below the app languages in a dark intro and
         # directly below the instructions elsewhere.
         holder,above=('listing-badges','</details>') if slug in ('ble-finder','skreela') else ('product-links','</p>')
+        if (slug, code) == ('skreela', 'ja'):
+            above = '</details>\n</div>'
         if 'overview' in translations[code]['apps'][slug]:
             above='</details>' if supported else '</a>'
         intro=f.read_text().split('</section>',1)[0]

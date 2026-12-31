@@ -43,9 +43,7 @@
 /* Keep Skreela's directory links in the same scrollable row as the launch badges.
    Let the two logo badges shrink in width while keeping all links 44px tall. */
 @media(min-width:881px){
-  .sk-cover .listing-badges:has(>.text-link){margin-inline-end:calc(-8px - min(3vw,42px))}
-  /* The fifth badge uses the full grid gap beside the two screenshots. */
-  .sk-cover .listing-badges:has(>#suzaku){margin-inline-end:calc(-8px - min(5vw,72px))}
+  .sk-cover>div .listing-badges:has(>.text-link){margin-inline-end:calc(-8px - min(3vw,42px))}
 }
 .sk-cover .listing-badges:has(>.text-link)>a{
   zoom:1;scroll-snap-align:start
@@ -66,10 +64,24 @@
 .sk-cover .listing-badges>.text-link:last-child{scroll-snap-align:end}
 .sk-cover .text-link:lang(en){gap:6px}
 .sk-cover .text-link:lang(en) strong{font-size:clamp(14px,2.6cqw,17px);letter-spacing:-.03em}
-.sk-cover .listing-badges:has(>#suzaku){gap:9px;scroll-snap-type:x proximity}
-.sk-cover .listing-badges:has(>#suzaku)>#appnavi{min-width:102px}
-#tamago strong{font-size:clamp(15px,2.8cqw,19px)}
+
+/* Japanese Skreela: one centered row below both columns. In a single column,
+   keep the links between the language selector and the photos. Clipping the cover
+   keeps keyboard focus from scrolling the entire intro along with the badges. */
+.sk-cover:has(>.listing-badges){row-gap:24px;overflow:clip}
+.sk-cover>.listing-badges{
+  margin-block:0;gap:clamp(16px,5vw - 30px,42px);scroll-snap-type:x proximity
+}
+@media(width > 880px){
+  .sk-cover:has(>.listing-badges){padding-block:clamp(32px,3vw,46px) 24px}
+  .sk-cover:has(>.listing-badges) figure{width:min(100%,450px);justify-self:center}
+  .sk-cover>.listing-badges{
+    grid-column:1/-1;grid-row:2;justify-content:safe center;
+    border-top:1px solid #d3deff40;padding-top:24px
+  }
+}
+#tamago strong{font-size:clamp(17px,2.3cqw,23px)}
 .sk-cover .listing-badges :is(#yurukeizai,#suzaku) strong{
-  font:bold clamp(14px,2.6cqw,17px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  font:bold clamp(16px,2.1cqw,21px)/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   letter-spacing:0
 }

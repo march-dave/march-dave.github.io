@@ -45,12 +45,14 @@ def render(code, topic, home, images, badge, button, languages, listings, zoom, 
     brand=f'<div class="app-label">{badge}<bdi>Skreela</bdi><span>Android</span></div>'
     gallery=f'<figure><div class="sk-photos">{"".join(map(photo,images))}</div><figcaption>{e(data["caption"])}</figcaption></figure>'
     if not topic:
+        # Give the five Japanese links their own row across the intro, before the photos on phones.
+        inline, wide = ('', listings) if code == 'ja' else (listings, '')
         return f"""<section class="sk-cover">
 <div>{brand}<h1>{e(data['title'])}</h1>
 <p>{e(data['lead'])}</p>
 <div class="actions">{button}<a href="#topics" class="btn sub">{e(tr('how'))} ↓</a></div>
 {languages}
-{listings}</div>{gallery}</section>
+{inline}</div>{wide}{gallery}</section>
 <div class="sk-note"><span aria-hidden="true">i</span><p>{e(data['note'])}</p></div>{topics}"""
     story=data['guides'][topic]
     steps=''.join('<li>'+e(line)+'</li>' for line in story['steps'])

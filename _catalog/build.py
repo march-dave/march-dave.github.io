@@ -469,7 +469,7 @@ def write(lang, app=None, topic=None):
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
     if text_links or get_indie_apps:
-        version = {('en', 'skreela'): 6, ('ja', 'skreela'): 7}.get((code, slug), 4)
+        version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8}.get((code, slug), 4)
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=9">'
