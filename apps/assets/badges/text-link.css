@@ -38,47 +38,42 @@
   font:bold 21px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;letter-spacing:.02em
 }
 
-/* Skreela: beside the badges, or below them when the row is narrow. The link does not
-   shrink with the badges. */
-.sk-cover .listing-badges:has(>.text-link){flex-wrap:wrap}
-.sk-cover .listing-badges:has(>.text-link)>a{--badges:404px;--gaps:132px}
 :is(.hero,.sk-cover) .listing-badges>.text-link{width:auto;zoom:1}
-@container (max-width:430px){
-  .sk-cover .listing-badges:has(>.text-link)>a{--gaps:24px}
-  .sk-cover .text-link strong{font-size:23px}
-}
-/* Accessible Android: a long name, set smaller so that it fits beside the badges on wider
-   rows. There the text and the badges shrink together. */
-#accessible-android{gap:6px}
-#accessible-android strong{font-size:16px;letter-spacing:-.03em}
-@container (width > 430px){
-  .sk-cover .listing-badges:has(>#accessible-android)>a{--gaps:calc(36px + .3*var(--row))}
-  #accessible-android strong{font-size:clamp(14px,3.1cqw,17px)}
-}
 
-/* Keep the Japanese Skreela links in the same scrollable row as the launch badges.
+/* Keep Skreela's directory links in the same scrollable row as the launch badges.
    Let the two logo badges shrink in width while keeping all four links 44px tall. */
-.sk-cover .listing-badges:has(>#yurukeizai){
-  flex-wrap:nowrap;scroll-snap-type:x proximity
-}
-.sk-cover .listing-badges:has(>#yurukeizai)>a{
+.sk-cover .listing-badges:has(>#yurukeizai){scroll-snap-type:x proximity}
+.sk-cover .listing-badges:has(>.text-link)>a{
   zoom:1;scroll-snap-align:start
 }
-.sk-cover .listing-badges:has(>#yurukeizai)>:is(#appnavi,#producthunt){
+.sk-cover .listing-badges:has(>.text-link)>:is(#appnavi,#producthunt){
   flex-shrink:1;min-width:118px
 }
-.sk-cover .listing-badges:has(>#yurukeizai)>#appnavi{width:190px}
-.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt{
+.sk-cover .listing-badges:has(>.text-link)>#appnavi{width:190px}
+.sk-cover .listing-badges:has(>.text-link)>#producthunt{
   gap:6px;font-size:clamp(8px,2cqw,10px)
 }
-.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt svg{
+.sk-cover .listing-badges:has(>.text-link)>#producthunt svg{
   flex:none;width:clamp(20px,4.2cqw,30px);height:auto
 }
-.sk-cover .listing-badges:has(>#yurukeizai)>#producthunt strong{
+.sk-cover .listing-badges:has(>.text-link)>#producthunt strong{
   font-size:clamp(13px,3cqw,18px)
 }
-.sk-cover .listing-badges:has(>#yurukeizai)>#tamago strong{font-size:19px}
-.sk-cover .listing-badges:has(>#yurukeizai)>#yurukeizai{scroll-snap-align:end}
+.sk-cover .listing-badges>.text-link:last-child{scroll-snap-align:end}
+/* The English names are longer. Use some of the gutter beside the screenshots and
+   size the Product Hunt artwork to its own width so the name stays on one line. */
+@media(min-width:881px){
+  .sk-cover .listing-badges:has(>#top-tech-tidbits){margin-inline-end:calc(-8px - min(3vw,42px))}
+}
+.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt{
+  container-type:inline-size;white-space:nowrap
+}
+.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt svg{width:clamp(20px,17cqw,30px)}
+.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt span{font-size:clamp(8px,7cqw,10px)}
+.sk-cover .listing-badges:has(>#top-tech-tidbits)>#producthunt strong{font-size:clamp(13px,10.8cqw,18px)}
+.sk-cover .text-link:lang(en){gap:6px}
+.sk-cover .text-link:lang(en) strong{font-size:clamp(14px,2.6cqw,17px);letter-spacing:-.03em}
+#tamago strong{font-size:19px}
 .sk-cover .listing-badges #yurukeizai strong{
   font:bold 17px/1.1 "Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
   letter-spacing:0

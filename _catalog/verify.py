@@ -109,6 +109,7 @@ text_link_urls={(code,slug,link['id']):link['url'] for code,loc in translations.
                 for slug,app in loc['apps'].items() for link in app.get('textLinks', [])}
 assert text_link_urls=={
     ('en','skreela','accessible-android'):'https://accessibleandroid.com/app/skreela-floating-screenshot/',
+    ('en','skreela','top-tech-tidbits'):'https://toptechtidbits.com/directories/app-directory/#skreela-floating-screenshot',
     ('ja','ble-finder','suzaku'):'https://suzaku.or.jp/suzaku-studio/archives/79280',
     ('ja','skreela','tamago'):'https://tamago.atombase.app/product/skreela--my2faml1',
     ('ja','skreela','yurukeizai'):'https://yurukeizai.tetodo.jp/articles/pr-a2j4z4m334x5b1f/',
@@ -480,7 +481,7 @@ for f,p in pages.items():
     text_links=[d for k,d in p.tags if k=='a' and d.get('class')=='text-link']
     get_indie_apps=apps.get(slug,{}).get('getIndieApps') if not topic else None
     assert len(text_links)==len(configured_text_links)+bool(get_indie_apps),f
-    version = 5 if code == 'ja' and slug == 'skreela' else 4
+    version = {('en', 'skreela'): 6, ('ja', 'skreela'): 5}.get((code, slug), 4)
     assert p.links.count(f'/apps/assets/badges/text-link.css?v={version}')==int(bool(text_links)),f
     if get_indie_apps:
         link=text_links[-1]

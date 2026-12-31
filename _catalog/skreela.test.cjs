@@ -5,7 +5,7 @@ const {join} = require('node:path');
 const vm = require('node:vm');
 const code = readFileSync(join(__dirname, '../apps/assets/skreela/guide.js'), 'utf8');
 
-function visit(search, aiSource, analytics=true) {
+function visit(search, aiSource, analytics=true, badges=null) {
   const root='https://march-dave.github.io';
   const page='/apps/skreela/blur-screenshot/';
   const query = new URLSearchParams({
@@ -18,11 +18,23 @@ function visit(search, aiSource, analytics=true) {
     '/apps/assets/skreela/en-edit.webp','/apps/ko/ble-finder/','/apps/skreela/?ai_ref=chatgpt.com'];
   const links=paths.map(path=>({href:root+path}));
   const events=[];
-  const document={querySelector:()=>play,querySelectorAll:()=>links};
+  const document={querySelector:selector=>selector.startsWith('a.btn')?play:badges,querySelectorAll:()=>links};
   const window=analytics ? {gtag:(...args)=>events.push(args)} : {};
   vm.runInNewContext(code, {window,document,location:{href:root+page+search}, URL,URLSearchParams});
   return {current,play,events,links:links.map(link=>link.href.slice(root.length)),paths};
 }
+
+test('keyboard focus reveals the full listing on narrow screens without moving a wide row',()=>{
+  const badges={scrollWidth:530,clientWidth:320,addEventListener(name,fn){this[name]=fn;}};
+  visit('',null,false,badges);
+  const calls=[];
+  const target={matches:selector=>selector===':focus-visible',scrollIntoView:opts=>calls.push({...opts})};
+  badges.focusin({target});
+  badges.focusin({target:{...target,matches:()=>false}});
+  badges.clientWidth=530;
+  badges.focusin({target});
+  assert.deepEqual(calls,[{block:'nearest',inline:'nearest'}]);
+});
 
 test('only an approved campaign survives topic and language changes',()=>{
   for (const source of ['youtube','instagram','reddit','tiktok']) {
