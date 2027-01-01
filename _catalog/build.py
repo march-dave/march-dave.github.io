@@ -5,6 +5,7 @@ from pathlib import Path
 from urllib.parse import urlencode
 import ble
 import magnetometer
+import press
 import skreela
 import solwing
 
@@ -399,13 +400,11 @@ def write(lang, app=None, topic=None):
             wide_links = ''
             if is_solwing:
                 product_links = ''
-                wide_links = solwing.render_links(code, app['press'])
+                wide_links = solwing.render_links(code)
             else:
                 product_links = listings + review_badge(app)
-                for press in app.get('press', []):
-                    product_links += f"""
-<a class="press-link" id="{e(press['id'])}" lang="en" dir="ltr" href="{e(press['url'])}" target="_blank" rel="noopener noreferrer">
-<span>Featured in</span> <strong>{e(press['publisher'])}</strong></a>"""
+                for article in sum(press.select(slug, code), []):
+                    product_links += '\n' + press.link(article, '\n<span>Featured in</span> ')
                 product_links += launch_badge
                 if product_links:
                     product_links = f'<div class="product-links">{product_links}</div>'
@@ -474,7 +473,7 @@ def write(lang, app=None, topic=None):
         head += f'<link rel="stylesheet" href="{asset}free-use.css">'
     if more:
         head += f'<link rel="stylesheet" href="{asset}overview.css?v=1">'
-    if app and 'press' in app:
+    if app and slug in press.DATA:
         head += f'<link rel="stylesheet" href="{asset}press.css?v=5">'
     if listings or is_solwing:
         head += f'<link rel="stylesheet" href="{asset}badges/listings.css?v=6">'
@@ -482,7 +481,7 @@ def write(lang, app=None, topic=None):
         version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8, ('ja', 'ble-finder'): 9}.get((code, slug), 4)
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=10">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=11">'
         if code in ('ja', 'fr'):
             version = 3 if code == 'fr' else 2
             head += f'<link rel="stylesheet" href="{asset}badges/press-{code}.css?v={version}">'

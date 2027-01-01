@@ -51,6 +51,22 @@
 .product-links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .directory-links a:hover{box-shadow:0 0 0 2px var(--accent)}
 .product-links .press-link:hover{color:var(--accent)}
+/* The English articles fold away below the articles in the page's own language. */
+.press-english{border:0}
+.link-title + .press-english{margin-top:16px}
+.press-english summary{
+  justify-content:center;gap:10px;box-sizing:border-box;width:fit-content;max-width:100%;min-height:44px;
+  margin:8px auto;padding:6px 20px;border:1px solid var(--rule);border-radius:22px;
+  color:var(--caption);font-size:15px;line-height:1.4;font-weight:600;letter-spacing:normal
+}
+[dir=rtl] .press-english summary{direction:rtl}
+.press-english summary::after,.press-english[open] summary::after{
+  content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg)
+}
+.press-english[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.press-english summary:is(:hover,:focus-visible){color:var(--accent);border-color:currentColor}
+.press-english summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 @container product-links (width <= 520px){
   .press-links{max-width:376px}
   .directory-links{row-gap:10px}

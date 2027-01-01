@@ -5,6 +5,7 @@ import json
 import re
 import ble
 import magnetometer
+import press as articles
 import skreela
 import solwing
 from html import escape
@@ -125,6 +126,18 @@ assert app_navi=={
     'skreela':'skreela-floating-screenshot',
     'tunowave-radio':'tunowave-radio',
 }
+assert set(articles.LABELS)==set(names)
+press_list=json.loads((root/'press.json').read_text())
+for slug,entry in press_list.items():
+    assert slug in apps and {'articles'}<=set(entry)<={'articles','listings'},slug
+    entries=[*entry['articles'],*entry.get('listings',[])]
+    for item in entries:
+        assert {'lang','id','publisher','url'}<=set(item)<={'lang','id','publisher','url','caption','pair'},(slug,item)
+        assert item['lang'] in names and re.fullmatch('[a-z0-9-]+',item['id']),(slug,item)
+        assert all(value and value==value.strip() for value in item.values()),(slug,item)
+        assert urlsplit(item['url']).scheme=='https',(slug,item)
+    # An article stands in the list once. Its language decides on which pages it appears.
+    assert len({item['id'] for item in entries})==len({item['url'] for item in entries})==len(entries),slug
 assert set(policies['tunowave-radio'])=={'en','it','ko'}
 assert set(policies['spectrum-meter'])=={'en','ja','ko'}
 pages={}
@@ -182,54 +195,27 @@ for f,p in pages.items():
             assert tracker['data-page']=='home' and 'data-app' not in tracker and 'data-package-id' not in tracker,f
         scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
         assert scripts[0]==tracker['src'],f
-    coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link' and d.get('id')!='gamebus']
-    gamebus='https://gamebus.app/new/solwing-99-space-shooter'
-    assert p.links.count(gamebus)==int(slug=='solwing-99' and not topic and code=='ko'),f
-    press=[item for item in apps.get(slug,{}).get('press',[]) if item.get('locale',code)==code] if not topic else []
-    assert len(coverage)==len(press),f
-    assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
-    if slug=='solwing-99' and not topic:
-        expected_press=[
-            {'id':'astig','publisher':'ASTIG','url':'https://astig.ph/solwing-99-space-shooter-android-indie-game-philippines-2026/'},
-            {'id':'kongmng','publisher':'KongMNG Game Wire','url':'https://kongmnggamewire.com/articles/solwing-99-android-2003-remake-free-offline/'}
-        ]
-        multianime={'id':'multianime','publisher':'MultiAnime','locale':code,'url':'https://multianime.com.mx/2026/12/30/solwing-99-juego-naves-gratis-android-ia/'}
-        if code=='vi':
-            expected_press[0:0]=[
-                {'id':'game2t','publisher':'Game2T','locale':'vi','url':'https://game2t.com/solwing-99-dua-game-ban-tau-c-nam-2003-len-android-voi-long-tieng-viet-mien-phi/'},
-                {'id':'tek2t','publisher':'Tek2T','locale':'vi','url':'https://tek2t.com/solwing-99-hoi-sinh-tro-choi-c-nam-2003-len-android-bang-quy-trinh-phat-trien-ai/'}
-            ]
-        if code=='zh-Hant':
-            expected_press.insert(0,{'id':'gamenewsdaily','publisher':'GameNewsDaily','locale':'zh-Hant','url':'https://gamenewsdaily.net/solwing-99-android-free-shooter-2003-remake/'})
-        if code=='pt-BR':
-            expected_press.insert(0,{'id':'jwave','publisher':'JWave','locale':'pt-BR','url':'https://www.jwave.com.br/2026/12/solwing-99-jogo-de-nave-criado-em-2003-para-o-prompt-do-windows-ganha-versao-para-android-com-ajuda-de-ia/'})
-        if code=='es':
-            expected_press.insert(0,multianime)
-        if code=='en':
-            expected_press.insert(0,multianime)
-            expected_press.insert(1,{'id': 'techplugged', 'publisher': 'TechPlugged', 'locale': 'en', 'url': 'https://techplugged.com/solwing-99-2003-command-prompt-game-android/'})
-            expected_press.append({'id': 'pinoy-gaming', 'publisher': 'Pinoy Gaming Network', 'locale': 'en', 'url': 'https://www.pinoygaming.net/solwing-99-space-shooter-android-offline/'})
-        if code in ('es','en'):
-            expected_press.insert(1,{'id':'onedigital','publisher':'OneDigital','locale':code,'url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'})
-        if code=='de':
-            expected_press.insert(0,{'id':'gamersat','publisher':'Gamers.at','locale':'de','url':'https://www.gamers.at/indie-roundup-week-53-skipisten-koop-chaos-neue-demos/#:~:text=SOLWING%2099'})
-        if code=='ja':
-            expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
-        if code=='fr':
-            expected_press.extend([
-                {'id': 'info-lux', 'publisher': 'Info-Lux', 'locale': 'fr', 'caption': 'Article original', 'url': 'https://www.info-lux.com/gaming-jeu-mobile-solwing-99-il-ressuscite-son-jeu-video-23-ans-plus-tard-grace-a-lia/actualites/'},
-                {'id': 'info-gaming', 'publisher': 'Info-Gaming.fr', 'locale': 'fr', 'caption': 'Adaptation', 'url': 'https://www.info-gaming.fr/solwing-99-shoot-em-up-android-gratuit-sans-pub-hors-ligne-10-boss-15-langues.html'}
-            ])
-        assert press==expected_press,f
-    if slug=='spectrum-meter' and not topic:
-        assert press==[{'id':'hortidaily','publisher':'HortiDaily','url':'https://www.hortidaily.com/article/9903816/a-first-look-at-light-uniformity-across-the-bench/'}],f
-    if press:
+    # English articles appear on every page, all others only on the page in their language.
+    entry=press_list.get(slug,{}) if not topic else {}
+    def written_in(language,kind='articles'):
+        return [item for item in entry.get(kind,[]) if item['lang']==language]
+    own=written_in(code) if code!='en' else []
+    english=written_in('en')
+    listings=(written_in(code,'listings') if code!='en' else [])+written_in('en','listings')
+    coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link']
+    press=listings+own+english
+    assert [d['id'] for d in coverage]==[item['id'] for item in press],f
+    assert p.links.count('/apps/assets/press.css?v=5')==int(bool(entry)),f
+    for item in press_list.get(slug,{}).get('articles',[])+press_list.get(slug,{}).get('listings',[]):
+        assert p.links.count(item['url'])==int(item in press),(f,item['id'])
+    folds=[d for k,d in p.tags if k=='details' and d.get('class')=='press-english']
+    assert len(folds)==int(slug=='solwing-99' and bool(english) and code!='en'),f
+    if entry:
         content=f.read_text()
-        row=content.split('<div class="product-links">',1)[1].split('</div>',1)[0]
+        row=content.split('<div class="product-links">',1)[1].split('<div class="screens">',1)[0]
         for link,item in zip(coverage,press,strict=True):
-            assert link['href']==item['url'] and p.links.count(item['url'])==1,f
-            assert link['id']==item['id'] and link['lang']==item.get('locale','en') and link['dir']=='ltr',f
-            assert ('data-locale-only' in link)==('locale' in item),f
+            assert link['href']==item['url'] and link['lang']==item['lang'] and link['dir']=='ltr',f
+            assert ('data-locale-only' in link)==(item['lang']!='en'),f
             assert link['target']=='_blank' and set(link['rel'].split())=={'noopener','noreferrer'},f
             prefix='' if slug=='solwing-99' else '<span>Featured in</span> '
             if 'caption' in item:
@@ -242,8 +228,6 @@ for f,p in pages.items():
                 'https://frontrow.games/games/solwing-99-space-shooter/',
                 'https://thegamedigger.com/game/solwing-99-space-shooter'
             ]
-            if code=='ko':
-                expected_links.append(gamebus)
         else:
             assert '<cite' not in content and '<time' not in content,f
             expected_links=['https://www.producthunt.com/posts/spectrum-meter']
@@ -253,6 +237,13 @@ for f,p in pages.items():
         if slug=='spectrum-meter' and code=='ja':
             expected_links.append('https://www.ideavalu.com/p/spectrum-meter')
         assert re.findall(r'<a [^>]*href="([^"]+)"',row)==expected_links,f
+    if folds:
+        # The fold holds the English articles and nothing else. It starts open only
+        # where the page has no article in its own language.
+        assert set(folds[0])=={'class','open'} if not own else set(folds[0])=={'class'},f
+        fold=row.split('<details class="press-english"',1)[1].split('</details>',1)[0]
+        assert re.findall(r'<a [^>]*href="([^"]+)"',fold)==[item['url'] for item in english],f
+        assert f'<summary>{escape(articles.LABELS[code][1])} ({len(english)})</summary>' in fold,f
     appnavi=[d for k,d in p.tags if k in ('a','img') and 'appnavi.dev' in d.get('href',d.get('src',''))]
     assert len(appnavi)==2*int(slug in app_navi and not topic),f
     if appnavi:
@@ -453,7 +444,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=10')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=11')==int(show_pixelpicked),f
     for locale,version in (('ja',2),('fr',3)):
         assert p.links.count(f'/apps/assets/badges/press-{locale}.css?v={version}')==int(show_pixelpicked and code==locale),f
     assert sum(d.get('class')=='press-pair' for k,d in p.tags)==int(show_pixelpicked and code=='fr'),f
@@ -495,10 +486,10 @@ for f,p in pages.items():
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
-        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=10'),f
-        group=row.split('</div>',1)[0]
+        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=11'),f
+        group=row.split('<div class="screens">',1)[0]
         assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="game-digger"') < group.index('id="coverage-title"') < group.index('id="astig"'),f
-        for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):
+        for key,label in zip(('directory-title','coverage-title'),(solwing.DIRECTORY_LABELS[code],articles.LABELS[code][0]),strict=True):
             assert group.count(f'aria-labelledby="{key}"')==1,f
             assert group.count(f'<span class="link-title" id="{key}">{escape(label)}</span>')==1,f
         assert '<span>Featured in</span>' not in group,f
@@ -603,7 +594,7 @@ for f,p in pages.items():
         assert images[0]['src']=='/apps/assets/badges/'+review['badge'],f
         label=translations[code]['ui']['englishReview'].format(publisher=review['publisher'])
         assert review['publisher'] in label and images[0]['alt']==link['title']==label,f
-    assert tags.count('details')==(17 if slug=='ble-finder' and not topic else 1)+bool(supported)
+    assert tags.count('details')==(17 if slug=='ble-finder' and not topic else 1)+bool(supported)+len(folds),f
     if slug=='ble-finder' and not topic:check_faq(p,code)
     assert len(alts)==len(languages)+1 and alts['en']==alts['x-default']
     for key,language in languages.items():

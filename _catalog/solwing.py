@@ -1,5 +1,6 @@
-"""Localized SOLWING 99 game directories, press coverage and short films."""
+"""Localized SOLWING 99 game directories and short films. Articles come from press.py."""
 from html import escape as e
+import press
 
 # Full versions on @ysangy, not the promotional Shorts.
 FILMS = {
@@ -76,41 +77,31 @@ def render(code, asset, icon):
     return jump, panel
 
 
-LINK_LABELS = {
-    'en': ('Listed on', 'Featured in'),
-    'ko': ('게임 디렉터리', '언론 보도'),
-    'ja': ('ゲーム掲載サイト', 'メディア掲載'),
-    'zh-Hans': ('游戏收录平台', '媒体报道'),
-    'zh-Hant': ('遊戲收錄平台', '媒體報導'),
-    'es': ('Directorios de juegos', 'En la prensa'),
-    'pt-BR': ('Catálogos de jogos', 'Na imprensa'),
-    'fr': ('Catalogues de jeux', 'Dans la presse'),
-    'de': ('Spieleverzeichnisse', 'In der Presse'),
-    'it': ('Cataloghi di giochi', 'Rassegna stampa'),
-    'id': ('Direktori game', 'Liputan media'),
-    'hi': ('गेम डायरेक्टरी', 'मीडिया कवरेज'),
-    'ar': ('أدلة الألعاب', 'التغطية الإعلامية'),
-    'tr': ('Oyun katalogları', 'Basında'),
-    'ro': ('Cataloage de jocuri', 'În presă'),
-    'hu': ('Játékkatalógusok', 'Sajtómegjelenések'),
-    'ru': ('Каталоги игр', 'В прессе'),
-    'th': ('แค็ตตาล็อกเกม', 'ข่าวจากสื่อ'),
-    'vi': ('Danh mục trò chơi', 'Báo chí'),
-    'fa': ('فهرست‌های بازی', 'بازتاب در رسانه‌ها'),
+DIRECTORY_LABELS = {
+    'en': 'Listed on',
+    'ko': '게임 디렉터리',
+    'ja': 'ゲーム掲載サイト',
+    'zh-Hans': '游戏收录平台',
+    'zh-Hant': '遊戲收錄平台',
+    'es': 'Directorios de juegos',
+    'pt-BR': 'Catálogos de jogos',
+    'fr': 'Catalogues de jeux',
+    'de': 'Spieleverzeichnisse',
+    'it': 'Cataloghi di giochi',
+    'id': 'Direktori game',
+    'hi': 'गेम डायरेक्टरी',
+    'ar': 'أدلة الألعاب',
+    'tr': 'Oyun katalogları',
+    'ro': 'Cataloage de jocuri',
+    'hu': 'Játékkatalógusok',
+    'ru': 'Каталоги игр',
+    'th': 'แค็ตตาล็อกเกม',
+    'vi': 'Danh mục trò chơi',
+    'fa': 'فهرست‌های بازی',
 }
 
 
-def press_link(item):
-    caption = f'<small>{e(item["caption"])}</small>' if 'caption' in item else ''
-    return (
-        f'<a class="press-link" id="{e(item["id"])}" lang="{item.get("locale", "en")}" dir="ltr" '
-        f'{"data-locale-only " if "locale" in item else ""}href="{e(item["url"])}" '
-        f'target="_blank" rel="noopener noreferrer">{caption}<strong>{e(item["publisher"])}</strong></a>'
-    )
-
-
-def render_links(code, press):
-    directory, coverage = map(e, LINK_LABELS[code])
+def render_links(code):
     badges = """<a id="pixelpicked" lang="en" dir="ltr" href="https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://api.pixelpicked.com/api/badges/2Reeb3PPV72/live.png?theme=light" width="250" height="54" alt="SOLWING 99 on PixelPicked" referrerpolicy="no-referrer"></a>
 <a id="projpilot" lang="en" dir="ltr" href="https://projpilot.com/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
@@ -119,27 +110,12 @@ def render_links(code, press):
 <img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>
 <a id="game-digger" lang="en" dir="ltr" href="https://thegamedigger.com/game/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://thegamedigger.com/badge/featured-light.svg" width="209" height="56" alt="Featured on Game Digger" referrerpolicy="no-referrer"></a>"""
-    # GameBus lists games for Korean players and has no badge picture: a name
-    # link in the press style, on the Korean page only.
-    listing = '' if code != 'ko' else """
-<span class="press-links">
-<a class="press-link" id="gamebus" lang="ko" dir="ltr" href="https://gamebus.app/new/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer"><strong>게임버스</strong></a>
-</span>"""
-    visible = [item for item in press if item.get('locale', code) == code]
-    pair = [item for item in visible if item['id'] in ('info-lux', 'info-gaming')]
-    articles = '\n'.join(press_link(item) for item in visible if item not in pair)
-    if pair:
-        links = '\n'.join(press_link(item) for item in pair)
-        articles += f'\n<span class="press-pair" role="group" aria-label="Article d’Info-Lux et son adaptation">{links}</span>'
     return f"""<div class="product-links">
 <span class="directory-links" role="group" aria-labelledby="directory-title">
-<span class="link-title" id="directory-title">{directory}</span>
+<span class="link-title" id="directory-title">{e(DIRECTORY_LABELS[code])}</span>
 <span class="directory-badges">
 {badges}
-</span>{listing}
+</span>{press.render_listings('solwing-99', code)}
 </span>
-<span class="press-links" role="group" aria-labelledby="coverage-title">
-<span class="link-title" id="coverage-title">{coverage}</span>
-{articles}
-</span>
+{press.render('solwing-99', code)}
 </div>"""
