@@ -235,7 +235,8 @@ for f,p in pages.items():
             expected_links=[
                 'https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',
                 'https://projpilot.com/games/solwing-99-space-shooter/',
-                'https://frontrow.games/games/solwing-99-space-shooter/'
+                'https://frontrow.games/games/solwing-99-space-shooter/',
+                'https://thegamedigger.com/game/solwing-99-space-shooter'
             ]
         else:
             assert '<cite' not in content and '<time' not in content,f
@@ -446,7 +447,7 @@ for f,p in pages.items():
     pixelpicked=[d for k,d in p.tags if k in ('a','img') and 'pixelpicked.com' in d.get('href',d.get('src',''))]
     show_pixelpicked=slug=='solwing-99' and not topic
     assert len(pixelpicked)==2*int(show_pixelpicked),f
-    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=9')==int(show_pixelpicked),f
+    assert p.links.count('/apps/assets/badges/pixelpicked.css?v=10')==int(show_pixelpicked),f
     for locale,version in (('ja',2),('fr',3)):
         assert p.links.count(f'/apps/assets/badges/press-{locale}.css?v={version}')==int(show_pixelpicked and code==locale),f
     assert sum(d.get('class')=='press-pair' for k,d in p.tags)==int(show_pixelpicked and code=='fr'),f
@@ -468,6 +469,15 @@ for f,p in pages.items():
         assert badge['src']=='https://frontrow.games/badge/listed-light.png',f
         assert 'Front Row' in badge['alt'] and badge['referrerpolicy']=='no-referrer',f
         assert (badge['width'],badge['height'])==('200','56'),f
+    game_digger=[d for k,d in p.tags if k in ('a','img') and 'thegamedigger.com/' in d.get('href',d.get('src',''))]
+    assert len(game_digger)==2*int(show_pixelpicked),f
+    if game_digger:
+        link,badge=game_digger
+        assert link['id']=='game-digger' and link['target']=='_blank',f
+        assert set(link['rel'].split())=={'noopener','noreferrer'},f
+        assert badge['src']=='https://thegamedigger.com/badge/featured-light.svg',f
+        assert badge['alt']=='Featured on Game Digger' and badge['referrerpolicy']=='no-referrer',f
+        assert (badge['width'],badge['height'])==('209','56'),f
     if pixelpicked:
         link,badge=pixelpicked
         assert link['href']=='https://pixelpicked.com/game/2Reeb3PPV72/solwing-99-space-shooter',f
@@ -479,9 +489,9 @@ for f,p in pages.items():
         before,row=intro.split('<div class="product-links">')
         assert before.index('class="btn primary"') < before.index('class="app-languages"') < before.index('<h2>'),f
         assert before.endswith('</p></div>') and '<div class="screens">' in row,f
-        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=9'),f
+        assert p.links.index('/apps/assets/badges/listings.css?v=6') < p.links.index('/apps/assets/badges/pixelpicked.css?v=10'),f
         group=row.split('</div>',1)[0]
-        assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="coverage-title"') < group.index('id="astig"'),f
+        assert group.index('id="directory-title"') < group.index('id="pixelpicked"') < group.index('id="frontrow"') < group.index('id="game-digger"') < group.index('id="coverage-title"') < group.index('id="astig"'),f
         for key,label in zip(('directory-title','coverage-title'),solwing.LINK_LABELS[code],strict=True):
             assert group.count(f'aria-labelledby="{key}"')==1,f
             assert group.count(f'<span class="link-title" id="{key}">{escape(label)}</span>')==1,f

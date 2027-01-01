@@ -482,7 +482,7 @@ def write(lang, app=None, topic=None):
         version = {('en', 'skreela'): 6, ('ja', 'skreela'): 8, ('ja', 'ble-finder'): 9}.get((code, slug), 4)
         head += f'<link rel="stylesheet" href="{asset}badges/text-link.css?v={version}">'
     if is_solwing:
-        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=9">'
+        head += f'<link rel="stylesheet" href="{asset}badges/pixelpicked.css?v=10">'
         if code in ('ja', 'fr'):
             version = 3 if code == 'fr' else 2
             head += f'<link rel="stylesheet" href="{asset}badges/press-{code}.css?v={version}">'

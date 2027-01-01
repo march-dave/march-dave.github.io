@@ -116,7 +116,9 @@ def render_links(code, press):
 <a id="projpilot" lang="en" dir="ltr" href="https://projpilot.com/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
 <img src="https://projpilot.com/badge/solwing-99-space-shooter.svg?theme=light&amp;size=md" width="185" height="50" alt="Solwing 99: Space Shooter on ProjPilot" referrerpolicy="no-referrer"></a>
 <a id="frontrow" lang="en" dir="ltr" href="https://frontrow.games/games/solwing-99-space-shooter/" target="_blank" rel="noopener noreferrer">
-<img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>"""
+<img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>
+<a id="game-digger" lang="en" dir="ltr" href="https://thegamedigger.com/game/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
+<img src="https://thegamedigger.com/badge/featured-light.svg" width="209" height="56" alt="Featured on Game Digger" referrerpolicy="no-referrer"></a>"""
     visible = [item for item in press if item.get('locale', code) == code]
     pair = [item for item in visible if item['id'] in ('info-lux', 'info-gaming')]
     articles = '\n'.join(press_link(item) for item in visible if item not in pair)
@@ -126,7 +128,9 @@ def render_links(code, press):
     return f"""<div class="product-links">
 <span class="directory-links" role="group" aria-labelledby="directory-title">
 <span class="link-title" id="directory-title">{directory}</span>
+<span class="directory-badges">
 {badges}
+</span>
 </span>
 <span class="press-links" role="group" aria-labelledby="coverage-title">
 <span class="link-title" id="coverage-title">{coverage}</span>
