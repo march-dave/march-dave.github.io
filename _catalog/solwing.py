@@ -119,6 +119,12 @@ def render_links(code, press):
 <img src="https://frontrow.games/badge/listed-light.png" width="200" height="56" alt="SOLWING 99 listed on Front Row" referrerpolicy="no-referrer"></a>
 <a id="game-digger" lang="en" dir="ltr" href="https://thegamedigger.com/game/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer">
 <img src="https://thegamedigger.com/badge/featured-light.svg" width="209" height="56" alt="Featured on Game Digger" referrerpolicy="no-referrer"></a>"""
+    # GameBus lists games for Korean players and has no badge picture: a name
+    # link in the press style, on the Korean page only.
+    listing = '' if code != 'ko' else """
+<span class="press-links">
+<a class="press-link" id="gamebus" lang="ko" dir="ltr" href="https://gamebus.app/new/solwing-99-space-shooter" target="_blank" rel="noopener noreferrer"><strong>게임버스</strong></a>
+</span>"""
     visible = [item for item in press if item.get('locale', code) == code]
     pair = [item for item in visible if item['id'] in ('info-lux', 'info-gaming')]
     articles = '\n'.join(press_link(item) for item in visible if item not in pair)
@@ -130,7 +136,7 @@ def render_links(code, press):
 <span class="link-title" id="directory-title">{directory}</span>
 <span class="directory-badges">
 {badges}
-</span>
+</span>{listing}
 </span>
 <span class="press-links" role="group" aria-labelledby="coverage-title">
 <span class="link-title" id="coverage-title">{coverage}</span>

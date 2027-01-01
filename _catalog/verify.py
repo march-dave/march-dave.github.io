@@ -182,7 +182,9 @@ for f,p in pages.items():
             assert tracker['data-page']=='home' and 'data-app' not in tracker and 'data-package-id' not in tracker,f
         scripts=[d['src'] for k,d in p.tags if k=='script' and 'defer' in d]
         assert scripts[0]==tracker['src'],f
-    coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link']
+    coverage=[d for k,d in p.tags if k=='a' and d.get('class')=='press-link' and d.get('id')!='gamebus']
+    gamebus='https://gamebus.app/new/solwing-99-space-shooter'
+    assert p.links.count(gamebus)==int(slug=='solwing-99' and not topic and code=='ko'),f
     press=[item for item in apps.get(slug,{}).get('press',[]) if item.get('locale',code)==code] if not topic else []
     assert len(coverage)==len(press),f
     assert p.links.count('/apps/assets/press.css?v=5')==int(bool(press)),f
@@ -238,6 +240,8 @@ for f,p in pages.items():
                 'https://frontrow.games/games/solwing-99-space-shooter/',
                 'https://thegamedigger.com/game/solwing-99-space-shooter'
             ]
+            if code=='ko':
+                expected_links.append(gamebus)
         else:
             assert '<cite' not in content and '<time' not in content,f
             expected_links=['https://www.producthunt.com/posts/spectrum-meter']
