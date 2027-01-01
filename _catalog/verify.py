@@ -604,7 +604,11 @@ for f,p in pages.items():
         path=('/apps/' if catalog else '/')+(key+'/' if key else '')+(route+'/' if route else '')
         assert alts[language]==domain+path and path in p.links,(f,path)
     if not catalog:
-        assert tags.count('form')==1 and tags.count('article')==4
+        assert tags.count('form') == 1
+        featured_count = 5 if code == 'en' else 4
+        assert tags.count('article') == featured_count, f
+        if code == 'en':
+            assert '/apps/clap-finder/' in p.links, f
         # The nine icon-only homepage links get their accessible names from the image.
         icons=[d for k,d in p.tags if k=='img' and d['src'].startswith('/apps/assets/icons/') and d.get('class')!='appicon']
         assert len(icons)==9,f

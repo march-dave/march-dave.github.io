@@ -111,7 +111,50 @@
     "clap-finder": {
       "summary": "Encontre o celular batendo palmas ou assobiando.",
       "tagline": "Encontre o celular com palmas ou assobio",
-      "how": "Ative a detecção antes de guardar o celular. Ajuste a sensibilidade do microfone e escolha som, luz ou vibração."
+      "how": "Ative a detecção antes de guardar o celular. Ajuste a sensibilidade do microfone e escolha som, luz ou vibração.",
+      "intro": "Encontre seu celular Android batendo palmas ou assobiando. Ative a detecção antes de deixar o celular em algum lugar. Quando detectar o som, o aparelho pode tocar, piscar ou vibrar.",
+      "overview": {
+        "use": "Como encontrar o celular batendo palmas",
+        "steps": [
+          "Abra o Clap Finder no Android. A detecção de palmas vem selecionada. Se preferir, ative também a detecção de assobios.",
+          "Toque em “10-second test” e permita o acesso ao microfone. Bata palmas uma vez. A indicação “Sound detected” confirma que o app ouviu você. O teste é silencioso.",
+          "Toque em “Start Listening” antes de deixar o celular em algum lugar. Confira se a detecção está ativa antes de bloquear a tela.",
+          "Quando não souber onde deixou o celular, bata palmas perto de onde ele pode estar. Siga o som ou procure o flash."
+        ],
+        "shows": "Ajustes para o seu ambiente",
+        "points": [
+          "Há cinco níveis de sensibilidade. Aumente se o app não detectar suas palmas. Diminua se ele reagir a outros sons da casa.",
+          "Escolha um dos 13 sons de alerta, ajuste o volume e defina por quanto tempo o alerta toca.",
+          "Ative o flash e a vibração conforme precisar. O flash depende do aparelho.",
+          "O temporizador vem ajustado para 60 minutos. Depois desse tempo, o celular deixa de ouvir as palmas."
+        ],
+        "questions": [
+          {
+            "question": "Funciona com a tela bloqueada ou o celular no silencioso?",
+            "answer": "A detecção continua com a tela bloqueada enquanto estiver ativa. O som usa o volume de alarme do Android. Confira esse volume e permita alarmes se o modo Não perturbe estiver ativado."
+          },
+          {
+            "question": "Por que o celular não respondeu às palmas?",
+            "answer": "Confira se a detecção continua ativa e se o microfone está desobstruído. Comece perto do celular e teste a sensibilidade antes de tentar de outro cômodo."
+          },
+          {
+            "question": "O app grava o que eu falo?",
+            "answer": "O app analisa o som no próprio celular para detectar palmas e assobios. Ele não grava nem envia o áudio do microfone."
+          },
+          {
+            "question": "E se eu tiver esquecido de ativar a detecção?",
+            "answer": "Nesse caso, use o localizador do Google em outro aparelho ou computador. Para tocar o som remotamente, o celular precisa estar ligado, conectado à internet e vinculado à sua conta do Google.",
+            "link": {
+              "label": "Abrir o localizador do Google",
+              "url": "https://www.google.com/android/find"
+            }
+          },
+          {
+            "question": "É grátis? Tem versão para iPhone?",
+            "answer": "O app é gratuito para instalar e tem anúncios. É compatível com Android 7.0 ou posterior. Não há versão para iPhone."
+          }
+        ]
+      }
     },
     "opendocs": {
       "summary": "Leia PDFs, planilhas e documentos do Office.",

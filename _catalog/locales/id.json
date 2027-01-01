@@ -111,7 +111,50 @@
     "clap-finder": {
       "summary": "Cari ponsel dengan tepuk tangan atau siulan.",
       "tagline": "Cari ponsel dengan tepuk tangan atau siulan",
-      "how": "Aktifkan deteksi terlebih dahulu dan atur sensitivitas mikrofon."
+      "how": "Aktifkan deteksi terlebih dahulu dan atur sensitivitas mikrofon.",
+      "intro": "Temukan ponsel Android dengan tepuk tangan atau siulan. Nyalakan deteksi sebelum meletakkan ponsel. Saat mendengar sinyal, ponsel bisa berbunyi, berkedip, atau bergetar.",
+      "overview": {
+        "use": "Cara menemukan ponsel dengan tepuk tangan",
+        "steps": [
+          "Buka Clap Finder di ponsel Android. Deteksi tepuk tangan sudah dipilih. Aktifkan juga deteksi siulan jika ingin memakai keduanya.",
+          "Ketuk “10-second test”, lalu izinkan akses mikrofon. Tepuk tangan sekali. Tulisan “Sound detected” berarti aplikasi mendengar tepukan. Alarm tidak berbunyi selama tes.",
+          "Ketuk “Start Listening” sebelum meletakkan ponsel. Pastikan deteksi sudah berjalan sebelum mengunci layar.",
+          "Saat lupa menaruh ponsel, tepuk tangan di dekat perkiraan lokasinya. Ikuti bunyi alarm atau cari kedipan lampunya."
+        ],
+        "shows": "Sesuaikan dengan kondisi ruangan",
+        "points": [
+          "Ada lima tingkat sensitivitas. Naikkan jika tepukan sering terlewat. Turunkan jika suara sehari-hari memicu alarm.",
+          "Pilih satu dari 13 bunyi alarm. Atur volume dan berapa lama alarm berbunyi.",
+          "Nyalakan lampu kilat dan getaran jika diperlukan. Lampu kilat bergantung pada dukungan ponsel.",
+          "Secara bawaan deteksi berhenti setelah 60 menit. Ubah durasinya lewat pengatur waktu."
+        ],
+        "questions": [
+          {
+            "question": "Apakah berfungsi saat layar terkunci atau ponsel dalam mode senyap?",
+            "answer": "Deteksi yang aktif tetap berjalan saat layar mati. Bunyi memakai volume alarm Android. Periksa volume itu dan izinkan alarm jika mode Jangan Ganggu aktif."
+          },
+          {
+            "question": "Kenapa ponsel tidak merespons tepukan?",
+            "answer": "Pastikan deteksi masih aktif dan mikrofon tidak tertutup. Coba tepuk tangan dari dekat terlebih dahulu. Naikkan sensitivitas jika tepukan pelan tidak terdeteksi."
+          },
+          {
+            "question": "Apakah aplikasi merekam suara saya?",
+            "answer": "Suara dianalisis langsung di ponsel untuk mengenali tepuk tangan atau siulan. Aplikasi tidak merekam atau mengirim audio mikrofon."
+          },
+          {
+            "question": "Bagaimana jika saya lupa menyalakan deteksi?",
+            "answer": "Coba layanan pencarian perangkat Google dari ponsel lain atau komputer. Agar dapat membunyikannya dari jauh, ponsel harus menyala, terhubung ke internet, dan terkait dengan Akun Google Anda.",
+            "link": {
+              "label": "Buka pencarian perangkat Google",
+              "url": "https://www.google.com/android/find"
+            }
+          },
+          {
+            "question": "Apakah gratis dan bisa dipakai di iPhone?",
+            "answer": "Aplikasi gratis dipasang dan menampilkan iklan. Aplikasi ini mendukung Android 7.0 atau yang lebih baru. Tidak ada versi untuk iPhone."
+          }
+        ]
+      }
     },
     "opendocs": {
       "summary": "Baca PDF, lembar kerja, dan dokumen Office.",

@@ -111,7 +111,50 @@
     "clap-finder": {
       "summary": "Handy durch Klatschen oder Pfeifen finden.",
       "tagline": "Handy durch Klatschen oder Pfeifen finden",
-      "how": "Aktiviere vorher die Erkennung und passe die Mikrofonempfindlichkeit an."
+      "how": "Aktiviere vorher die Erkennung und passe die Mikrofonempfindlichkeit an.",
+      "intro": "Finde dein Android-Handy durch Klatschen oder Pfeifen. Schalte die Erkennung ein, bevor du das Handy weglegst. Bei einem erkannten Signal klingelt es, blinkt oder vibriert.",
+      "overview": {
+        "use": "So findest du dein Handy durch Klatschen",
+        "steps": [
+          "Öffne Clap Finder auf deinem Android-Handy. Die Klatscherkennung ist anfangs ausgewählt. Bei Bedarf kannst du auch Pfeifen als Signal aktivieren.",
+          "Tippe auf „10-second test“ und erlaube den Mikrofonzugriff. Klatsche einmal. Bei „Sound detected“ hat die App dich gehört. Der Test löst keinen Alarm aus.",
+          "Tippe auf „Start Listening“, bevor du das Handy weglegst. Prüfe, ob die Erkennung läuft, und sperre dann den Bildschirm.",
+          "Wenn du das Handy verlegt hast, klatsche in der Nähe des vermuteten Ablageorts. Folge dem Alarmton oder achte auf das Blinklicht."
+        ],
+        "shows": "Einstellungen für deine Umgebung",
+        "points": [
+          "Wähle eine von fünf Empfindlichkeitsstufen. Erhöhe sie, wenn die App dein Klatschen übersieht. Senke sie, wenn Alltagsgeräusche den Alarm auslösen.",
+          "Wähle aus 13 Alarmtönen und stelle Lautstärke und Alarmdauer ein.",
+          "Aktiviere bei Bedarf Blitzlicht und Vibration. Das Blitzlicht setzt ein kompatibles Gerät voraus.",
+          "Standardmäßig endet die Erkennung nach 60 Minuten. Die Laufzeit lässt sich über den Timer ändern."
+        ],
+        "questions": [
+          {
+            "question": "Funktioniert das auch bei gesperrtem Bildschirm oder lautlosem Handy?",
+            "answer": "Die aktive Erkennung läuft mit ausgeschaltetem Bildschirm weiter. Der Ton verwendet die Android-Weckerlautstärke. Prüfe sie und erlaube Wecker, wenn „Nicht stören“ aktiv ist."
+          },
+          {
+            "question": "Was tun, wenn das Handy beim Klatschen nicht reagiert?",
+            "answer": "Prüfe, ob die Erkennung noch läuft und das Mikrofon frei ist. Teste es aus kurzer Entfernung. Erhöhe bei Bedarf die Empfindlichkeit um eine Stufe."
+          },
+          {
+            "question": "Wird Ton vom Mikrofon aufgezeichnet?",
+            "answer": "Die App wertet den Ton auf dem Gerät aus, um Klatschen und Pfeifen zu erkennen. Sie speichert keine Mikrofonaufnahmen und überträgt keinen Mikrofonton."
+          },
+          {
+            "question": "Was, wenn ich die Erkennung vorher nicht gestartet habe?",
+            "answer": "Nutze die Gerätesuche von Google auf einem anderen Handy oder Computer. Um einen Ton aus der Ferne abzuspielen, muss das Handy eingeschaltet, online und mit deinem Google-Konto verbunden sein.",
+            "link": {
+              "label": "Google-Gerätesuche öffnen",
+              "url": "https://www.google.com/android/find"
+            }
+          },
+          {
+            "question": "Ist die App kostenlos und gibt es eine iPhone-Version?",
+            "answer": "Die Installation ist kostenlos. Die App zeigt Werbung und benötigt Android 7.0 oder neuer. Eine iPhone-Version gibt es nicht."
+          }
+        ]
+      }
     },
     "opendocs": {
       "summary": "PDFs, Tabellen und Office-Dateien lesen.",

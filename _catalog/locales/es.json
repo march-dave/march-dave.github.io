@@ -111,7 +111,50 @@
     "clap-finder": {
       "summary": "Localiza tu móvil con una palmada o un silbido.",
       "tagline": "Encuentra tu móvil con palmadas o silbidos",
-      "how": "Activa la detección de antemano. Ajusta la sensibilidad del micrófono y elige sonido, luz o vibración."
+      "how": "Activa la detección de antemano. Ajusta la sensibilidad del micrófono y elige sonido, luz o vibración.",
+      "intro": "Encuentra tu móvil Android con una palmada o un silbido. Activa la detección antes de dejar el móvil. Cuando detecte el sonido, puede avisarte con una alarma, el flash o la vibración.",
+      "overview": {
+        "use": "Cómo encontrar tu móvil con una palmada",
+        "steps": [
+          "Abre Clap Finder en tu móvil Android. La detección de palmadas viene seleccionada. También puedes activar la detección de silbidos.",
+          "Toca «10-second test» y permite el acceso al micrófono. Da una palmada. Si ves «Sound detected», la aplicación te ha oído. La prueba no hace sonar la alarma.",
+          "Toca «Start Listening» antes de dejar el móvil. Comprueba que la detección está activa antes de bloquear la pantalla.",
+          "Si no recuerdas dónde lo dejaste, da una palmada cerca del lugar donde crees que está. Sigue el sonido o busca el destello."
+        ],
+        "shows": "Ajustes para tu entorno",
+        "points": [
+          "Hay cinco niveles de sensibilidad. Sube un nivel si no detecta tus palmadas y bájalo si se activa con otros ruidos.",
+          "Puedes elegir entre 13 sonidos de alerta y ajustar el volumen y la duración.",
+          "Activa el flash y la vibración si te ayudan a localizar el móvil. El flash depende del dispositivo.",
+          "Por defecto, la detección se apaga tras 60 minutos. Puedes cambiar el tiempo en el temporizador."
+        ],
+        "questions": [
+          {
+            "question": "¿Funciona con la pantalla bloqueada o el móvil en silencio?",
+            "answer": "Mientras la detección esté activa, seguirá funcionando con la pantalla apagada. El sonido usa el volumen de las alarmas de Android. Comprueba ese volumen y permite las alarmas si tienes activado No molestar."
+          },
+          {
+            "question": "¿Por qué no responde a mis palmadas?",
+            "answer": "Comprueba que la detección sigue activa y que el micrófono no está tapado. Haz la prueba cerca del móvil y ajusta la sensibilidad antes de probar desde otra habitación."
+          },
+          {
+            "question": "¿Graba el sonido del micrófono?",
+            "answer": "El sonido se analiza en el móvil para detectar palmadas y silbidos. La aplicación no graba ni envía el audio del micrófono."
+          },
+          {
+            "question": "¿Qué pasa si olvidé activar la detección?",
+            "answer": "Prueba el localizador de Google desde otro móvil u ordenador. Para hacer sonar el teléfono a distancia, tiene que estar encendido, conectado a internet y vinculado a tu cuenta de Google.",
+            "link": {
+              "label": "Abrir el localizador de Google",
+              "url": "https://www.google.com/android/find"
+            }
+          },
+          {
+            "question": "¿Es gratis? ¿Hay versión para iPhone?",
+            "answer": "La instalación es gratuita y la aplicación muestra anuncios. Es compatible con Android 7.0 o posterior. No hay versión para iPhone."
+          }
+        ]
+      }
     },
     "opendocs": {
       "summary": "Lee archivos PDF, hojas de cálculo y documentos de Office.",

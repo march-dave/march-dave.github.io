@@ -521,7 +521,11 @@ def landing(lang, card):
     options = ''.join(f'<option value="{k}">{tr(k)}</option>' for k in services)
     fields = ''.join(f'<label for="{k}">{tr(k)}{" *" if k!="company" else ""}<input id="{k}" name="{k}" type="{kind}" autocomplete="{auto}" {"required" if k!="company" else ""}></label>'
                      for k,kind,auto in [('firstName','text','given-name'),('lastName','text','family-name'),('email','email','email'),('company','text','organization')])
-    featured = ''.join(card(a) for a in APPS[:4])
+    featured_apps = APPS[:4]
+    if code == 'en':
+        clap_finder = next(app for app in APPS if app['slug'] == 'clap-finder')
+        featured_apps.insert(1, clap_finder)
+    featured = ''.join(card(app) for app in featured_apps)
     art = ''.join(f'<a href="{catalog}{slug}/"><img src="/apps/assets/icons/{slug}.webp" width="110" height="110" alt="{e(by_slug[slug]["name"])}"></a>'
                   for slug in ('chef-scan','flight-beacon','course-compass','tunowave-radio','ble-finder','ar-measure-toolbox','sumfall-10','echonote','vibe-edgeaura'))
     schema = {'@context':'https://schema.org','@type':'Organization','name':'TechConsult Pro','url':DOMAIN+'/'}
