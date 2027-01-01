@@ -328,6 +328,7 @@
     "title": "Skreela: Floating Screenshot",
     "name": "Skreela",
     "privacy": "https://sites.google.com/view/diamond-dave/skreela",
+    "appRater": "skreela",
     "appNavi": "skreela-floating-screenshot",
     "count": 3,
     "languages": [

@@ -529,7 +529,16 @@ for f,p in pages.items():
     hunt=slug in ('lunacycle','skreela','spectrum-meter','chef-scan') and not topic
     launches=[d for k,d in p.tags if k=='a' and d.get('id')=='producthunt']
     assert len(launches)==int(hunt) and len(referrals)==int(mango),f
-    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+[link['id'] for link in configured_text_links]+['get-indie-apps']*bool(get_indie_apps)
+    app_rater=apps.get(slug,{}).get('appRater') if not topic else None
+    rater=[d for k,d in p.tags if k in ('a','img') and 'apprater.net' in d.get('href',d.get('src',''))]
+    assert len(rater)==2*int(bool(app_rater)),f
+    if rater:
+        link,badge=rater
+        assert link['id']=='apprater' and link['href']==f'https://apprater.net/a/{app_rater}',f
+        assert link['target']=='_blank' and {'noopener','noreferrer'}<=set(link['rel'].split()),f
+        assert badge['src']==f'https://apprater.net/badge/{app_rater}.svg' and badge['referrerpolicy']=='no-referrer',f
+        assert apps[slug]['name'] in badge['alt'] and (badge['width'],badge['height'])==('202','44'),f
+    ids=['mangomarket']*mango+['appnavi']*bool(appnavi)+['producthunt']*hunt+['apprater']*bool(app_rater)+[link['id'] for link in configured_text_links]+['get-indie-apps']*bool(get_indie_apps)
     assert p.links.count('/apps/assets/badges/listings.css?v=6')==int(bool(ids) or show_pixelpicked),f
     if hunt:
         assert launches[0]['href']==f'https://www.producthunt.com/posts/{slug}',f
