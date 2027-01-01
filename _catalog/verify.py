@@ -213,6 +213,8 @@ for f,p in pages.items():
             expected_press.insert(1,{'id':'onedigital','publisher':'OneDigital','locale':code,'url':'https://onedigital.mx/2026/12/27/revision-solwing-99-shooter-android/'})
         if code=='de':
             expected_press.insert(0,{'id':'gamersat','publisher':'Gamers.at','locale':'de','url':'https://www.gamers.at/indie-roundup-week-53-skipisten-koop-chaos-neue-demos/#:~:text=SOLWING%2099'})
+        if code=='en':
+            expected_press.insert([item['id'] for item in expected_press].index('astig'),{'id':'gamersat','publisher':'Gamers.at','locale':'en','url':'https://www.gamers.at/indie-roundup-week-53-skipisten-koop-chaos-neue-demos/#:~:text=SOLWING%2099'})
         if code=='ja':
             expected_press.append({'id':'madonomori','publisher':'窓の杜','locale':'ja','url':'https://forest.watch.impress.co.jp/docs/digest/2168653.html#:~:text=Solwing%2099'})
         if code=='fr':
